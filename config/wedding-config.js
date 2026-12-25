@@ -23,34 +23,34 @@ window.THIEP_VIEW = (function freeze(value) {
     "gift": true,
     "footer": true
   },
-  "weddingDate": "2027-10-24",
+  "weddingDate": "2027-04-04",
   "couple": {
     "groom": {
-      "displayName": "Minh Tuấn",
-      "fullName": "NGUYỄN MINH TUẤN",
+      "displayName": "Văn Thái",
+      "fullName": "LÂM VĂN THÁI",
       "parents": {
-        "fatherName": "Nguyễn Văn Hải",
-        "motherName": "Trần Thị Lan"
+        "fatherName": "Lâm Văn Thủy",
+        "motherName": "Nguyễn Thị Tơ"
       },
-      "hometown": "Hà Nội"
+      "hometown": "Nam Định"
     },
     "bride": {
-      "displayName": "Khánh Linh",
-      "fullName": "TRẦN KHÁNH LINH",
+      "displayName": "Ngọc Thúy",
+      "fullName": "Nguyễn Ngọc Thúy",
       "parents": {
-        "fatherName": "Trần Quốc Bảo",
-        "motherName": "Lê Thị Hương"
+        "fatherName": "Phạm Văn Chiên",
+        "motherName": "Nguyễn Thị Dung"
       },
-      "hometown": "Hải Phòng"
+      "hometown": "Nam Định"
     }
   },
   "sides": {
     "groom": {
       "label": "Nhà trai",
-      "startsAt": "2027-10-24T09:00:00+07:00",
+      "startsAt": "2027-04-04T09:00:00+07:00",
       "venue": {
         "name": "Lễ thành hôn",
-        "address": "Số 12 phố Minh Họa, Thanh Xuân, Hà Nội",
+        "address": "Xóm 18, Vị Khê, Nam Định",
         "mapUrl": "https://maps.google.com/?q=21.0000,105.8000"
       },
       "schedule": [
@@ -246,9 +246,9 @@ window.THIEP_VIEW = (function freeze(value) {
   },
   "gift": {
     "groom": {
-      "bankName": "Ngân hàng Minh Họa",
-      "accountName": "NGUYEN MINH TUAN",
-      "accountNumber": "0000 1111 2222",
+      "bankName": "Ngân hàng Vietinbank",
+      "accountName": "LAM VAN THAI",
+      "accountNumber": "102869221909",
       "qr": {
         "id": "groom-gift-qr",
         "url": "./assets/qr-groom.svg",
@@ -256,8 +256,8 @@ window.THIEP_VIEW = (function freeze(value) {
       }
     },
     "bride": {
-      "bankName": "Ngân hàng Minh Họa",
-      "accountName": "TRAN KHANH LINH",
+      "bankName": "Ngân hàng Vietinbank",
+      "accountName": "NGUYEN THI THUY",
       "accountNumber": "0000 3333 4444",
       "qr": {
         "id": "bride-gift-qr",
@@ -270,7 +270,7 @@ window.THIEP_VIEW = (function freeze(value) {
     "message": "Cảm ơn bạn đã dành thời gian\nvà tình cảm cho hai chúng mình."
   },
   "seo": {
-    "title": "Đưa nàng về dinh — Minh Tuấn \u0026 Khánh Linh",
+    "title": "Wendding — Văn Thái \u0026 Ngọc Thúy",
     "description": "Trân trọng kính mời bạn đến chung vui cùng gia đình chúng mình."
   },
   "templateData": {
