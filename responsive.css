@@ -2,8 +2,8 @@
 .spread-title, .spread-date, .wish-composer { display: none; }
 
 @media (min-width: 768px) {
-  body { align-items: center; }
-  .invitation-book { width: min(92vw, 67svh, 820px); }
+  body { align-items: center; --book-width: min(92vw, 67svh, 820px); }
+  .invitation-book { width: var(--book-width); }
   .invitation {
     height: clamp(680px, 95svh, 1220px);
     box-shadow: 0 2px 2px #45382333, 0 18px 48px #49362230;
@@ -26,7 +26,7 @@
 
 /* A horizontal spread with the binding centered between the two leaves. */
 @media (min-width: 900px) and (orientation: landscape) {
-  .invitation-book { width: min(94vw, max(900px, 150svh), 1440px); }
+  body { --book-width: min(94vw, max(900px, 150svh), 1440px); }
   .invitation {
     height: clamp(660px, min(92svh, 82vw), 990px);
     --title-size: clamp(2rem, min(4cqw, 6.7cqh), 3.7rem);
@@ -209,15 +209,19 @@
     gap: 1.5cqh;
   }
   .album-more { position: absolute; top: 78%; left: 75%; translate: -50% 0; }
-  .dress-heading { inset: 14% 54% auto 4%; }
-  .dress-palette { inset: 46% 56% auto 6%; }
-  .dress-swatches { margin-top: 4cqh; }
-  .dress-note { inset: 72% 55% auto 5%; }
-  .dress-art {
-    --dress-height: min(39cqw,59cqh);
-    inset: 45% auto auto 75%;
-    translate: -50% -50%;
+  .memory-layout {
+    inset: 8% 0 12%;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 100%;
+    gap: 0;
   }
+  .memory-copy { padding-inline: 7%; gap: 5cqh; }
+  .memory-copy .story-title { font-size: min(3.6cqw, 6cqh); }
+  .milestones { --step-gap: 4cqh; gap: var(--step-gap); font-size: min(1.95cqw, 3.4cqh); }
+  .memory-art { width: 94%; height: 94%; }
+  .paper-calendar { width: min(33cqw, 50cqh); }
+  .clock-face { font-size: min(4.3cqw, 7.4cqh); }
+  .count-date, .save-date { font-size: min(1.65cqw, 3cqh); }
   .wish-page { display: block; padding: 0; }
   .wish-heading { position: absolute; inset: 12% 5% auto 55%; }
   .wish-heading .story-title { font-size: min(3.4cqw,5cqh); }
@@ -270,6 +274,40 @@
   .thanks-figures { width: min(75%, 45cqh); }
 }
 
+/* Fit the two illustrated pages within a short viewport. */
+@media (max-height: 715px) {
+  .invitation:has(:is(#chuyen-chung-minh,#dem-nguoc):not([hidden])) {
+    min-height: 0;
+    height: 100svh;
+  }
+  .memory-layout { inset-block: max(46px, 8%) 12%; }
+  .paper-calendar { width: min(70cqw, 35cqh); }
+}
+
+@media (orientation: landscape) and (max-height: 715px) {
+  .invitation-book:has(:is(#chuyen-chung-minh,#dem-nguoc):not([hidden])) {
+    width: min(94vw, 150svh);
+  }
+  .invitation:has(:is(#chuyen-chung-minh,#dem-nguoc):not([hidden])) {
+    height: min(94svh, 100svh - 36px);
+  }
+  .memory-layout {
+    inset: 6% 0 max(52px,12%);
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 100%;
+    gap: 0;
+  }
+  .memory-copy { padding-inline: 5%; gap: 3cqh; }
+  .memory-copy .story-title { font-size: min(4.1cqw,6cqh); }
+  .milestones { --step-gap: 2cqh; gap: var(--step-gap); font-size: max(14px,3.6cqh); }
+  .milestones p { font-size: max(12px,.8em); }
+  .memory-art { width: 88%; }
+  .paper-calendar { width: min(31cqw,46cqh); }
+  .clock-face { font-size: min(4cqw,6cqh); }
+  .clock-face b { font-size: 1.75em; }
+  .count-date, .save-date, .wedding-message { font-size: max(14px,3cqh); }
+}
+
 /* Portrait tablets keep one page. Limit illustration sizes by available height. */
 @media (min-width: 768px) and (orientation: portrait),
        (min-width: 768px) and (max-width: 899px) and (orientation: landscape) {
@@ -285,9 +323,6 @@
   .event-place { top: 77%; }
   .reception-banquet { inset-inline: 20%; }
   .schedule-art { width: min(100%, 50cqh); left: auto; height: 31cqh; container-type: inline-size; }
-  .dress-art { --dress-height: min(40cqw, 24cqh); }
-  .dress-palette { inset-inline: 13%; }
-  .dress-note { top: 55%; }
   .reply-panel { width: min(85%, 28rem); margin-top: 3cqh; }
   .reply-scene { container-type: size; }
   .reply-art { width: min(100%, 104cqh); height: 100%; container-type: inline-size; }

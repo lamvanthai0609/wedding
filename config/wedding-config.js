@@ -16,7 +16,8 @@ window.THIEP_VIEW = (function freeze(value) {
     "venues": true,
     "schedules": true,
     "gallery": true,
-    "dressCode": true,
+    "loveStory": true,
+    "countdown": true,
     "music": true,
     "wishes": true,
     "rsvp": true,
@@ -204,31 +205,12 @@ window.THIEP_VIEW = (function freeze(value) {
       "alt": "Sân nhà ngày cưới"
     }
   ],
-  "dressCode": {
-    "message": "Bạn cứ chọn trang phục khiến mình\nthoải mái và tự tin nhất nhé!",
-    "colors": [
-      {
-        "label": "Ngà",
-        "value": "#f2e8d4"
-      },
-      {
-        "label": "Be vàng",
-        "value": "#d5b58f"
-      },
-      {
-        "label": "Hồng đất",
-        "value": "#be8b83"
-      },
-      {
-        "label": "Xanh rêu nhạt",
-        "value": "#a0a488"
-      },
-      {
-        "label": "Nâu trầm",
-        "value": "#8c7364"
-      }
-    ]
-  },
+  "loveStory": [
+    { "title": "Lần đầu gặp gỡ", "note": "Ngày ấy, mình còn là hai người lạ." },
+    { "title": "Ngày mình yêu nhau", "note": "Từ ấy, mình kể nhau nghe chuyện mỗi ngày." },
+    { "title": "Lời cầu hôn", "note": "Một câu hỏi, một tiếng đồng ý." },
+    { "title": "Về chung một nhà", "note": "" }
+  ],
   "music": {
     "track": {
       "id": "background-song",
@@ -480,62 +462,6 @@ window.THIEP_VIEW = (function freeze(value) {
   window.THIEP_PHOTO_FRAME = { apply: apply, schedule: schedule, key: key, overrides: overrides };
   if (typeof MutationObserver === "function") {
     var watch = { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] };
-    new MutationObserver(schedule).observe(document.documentElement, watch);
-  }
-  document.addEventListener("DOMContentLoaded", schedule);
-  document.addEventListener("thiep:rendered", schedule);
-  window.addEventListener("load", schedule);
-}());
-(function () {
-  if (window.THIEP_MAP_LINK) return;
-  var MARK = "data-thiep-map-hidden";
-  var AUTO = /^https:\/\/(?:www\.)?google\.[a-z.]+\/maps\/(?:search|dir)\/\?api=1&/i;
-  function collect(value, urls, depth) {
-    if (!value || typeof value !== "object" || depth > 8) return;
-    for (var name in value) {
-      if (!Object.prototype.hasOwnProperty.call(value, name)) continue;
-      var item = value[name];
-      if (name === "mapUrl" && typeof item === "string" && item.trim()) urls[item.trim()] = true;
-      else if (item && typeof item === "object") collect(item, urls, depth + 1);
-    }
-  }
-  function hide(link) {
-    if (!link.hasAttribute(MARK)) link.setAttribute(MARK, link.hidden ? "hidden" : "shown");
-    link.hidden = true;
-    link.style.setProperty("display", "none", "important");
-  }
-  function restore(link) {
-    var was = link.getAttribute(MARK);
-    link.removeAttribute(MARK);
-    link.style.removeProperty("display");
-    if (was === "shown" && link.hasAttribute("href")) link.hidden = false;
-  }
-  function apply() {
-    if (typeof document.querySelectorAll !== "function") return;
-    var urls = {};
-    collect(window.THIEP_VIEW, urls, 0);
-    var demo = {};
-    if (window.THIEP_MAP_LINK_DEMO && window.THIEP_MAP_LINK_DEMO !== window.THIEP_VIEW) collect(window.THIEP_MAP_LINK_DEMO, demo, 0);
-    var links = document.querySelectorAll("a[href], a[" + MARK + "]");
-    for (var i = 0; i < links.length; i++) {
-      var link = links[i];
-      var href = String(link.getAttribute("href") || "").trim();
-      if (href && (AUTO.test(href) || demo[href]) && !urls[href]) hide(link);
-      else if (link.hasAttribute(MARK)) restore(link);
-    }
-  }
-  var queued = false;
-  function schedule() {
-    if (queued) return;
-    queued = true;
-    setTimeout(function run() {
-      queued = false;
-      apply();
-    }, 0);
-  }
-  window.THIEP_MAP_LINK = { apply: apply, schedule: schedule };
-  if (typeof MutationObserver === "function") {
-    var watch = { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] };
     new MutationObserver(schedule).observe(document.documentElement, watch);
   }
   document.addEventListener("DOMContentLoaded", schedule);

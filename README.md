@@ -9,14 +9,17 @@ Trong thư mục chứa README này, chạy `python3 -m http.server 8080 --bind 
 ## Chỉnh sửa
 
 - `config/wedding-config.js` chứa dữ liệu hiển thị. Kiểm tra thông tin cá nhân trước khi chia sẻ.
-- `index.html` chứa cấu trúc các trang, một số style và script nội tuyến.
-- `styles.css` chứa CSS đã định dạng. Giữ nguyên thứ tự rule khi chỉnh sửa.
-- `app.js` điều khiển mở thiệp và phát lại.
+- `index.html` chứa 13 trang thiệp, các hộp thoại và ô chọn số người tham dự.
+- `styles.css` và `responsive.css` định dạng giao diện. `responsive.js` chuyển biểu mẫu lời chúc theo hướng màn hình.
+- `theme.js` và `theme-green.css` điều khiển màu thiệp và nền tre sen. Bản hiện tại cố định màu xanh lá mạ và ẩn bộ chọn màu.
+- `app.js`, `book.js` và `book.css` điều khiển mở, lật và khép thiệp.
 - `journey.js` điều khiển menu, chuyển trang, thao tác vuốt và hiệu ứng.
 - `renderer.js` đưa dữ liệu vào giao diện và xử lý các thao tác với album, lời chúc, RSVP và quà mừng.
-- `party-size.js` thêm ô số người nếu biểu mẫu chưa có sẵn.
+- Mục `loveStory` trong cấu hình chứa các mốc của trang Chuyện chúng mình. Bộ đếm và tệp lịch dùng `sides.groom.startsAt`.
 - `catalogue-autoscroll.js` điều khiển cuộn tự động.
 
 ## Giới hạn đã biết
 
-Bản gốc thiếu `assets/moi-duyen-vang.mp3`. HTML đã chứa sẵn ô số người nên hàm attachPartySize thoát sớm. Ô vẫn hiển thị khi chọn không tham dự. Bản này giữ hành vi đó. Chưa kiểm thử gửi dữ liệu tới dịch vụ bên ngoài.
+- Album khai báo 9 ảnh nhưng thư mục `assets/story/` hiện thiếu `anh-06.webp` đến `anh-09.webp`.
+- Trang Quà mừng tham chiếu hai tệp chưa có trong `assets/` là `qr-groom.svg` và `qr-bride.svg`.
+- Ô số người vẫn hiển thị khi chọn không tham dự. Chưa kiểm thử gửi dữ liệu tới dịch vụ bên ngoài.

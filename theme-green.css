@@ -13,7 +13,90 @@
     linear-gradient(145deg, #234f4038, #102f2561),
     var(--forest) var(--red-paper) center / 570px;
 }
-body { background: radial-gradient(ellipse at 40% 15%, #fffcf4, #e3e2d6); }
+body {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 40% 15%, #fffcf4bf, #dadcc790),
+    var(--ivory) center / 580px;
+}
+.garden-margin { display: none; }
+@media (min-width: 768px) {
+  .garden-margin {
+    --margin-size: calc((100vw - var(--book-width)) / 2);
+    --spray: min(34svh, 1.2 * var(--margin-size) + 42px);
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+    opacity: clamp(.45, calc(var(--margin-size) / 150px), 1);
+  }
+  .garden-margin i { position: absolute; }
+  /* The transparent illustration contains bamboo on the left and lotus on the right. */
+  .bamboo, .lotus {
+    width: var(--spray);
+    aspect-ratio: 1 / 2;
+    background: url(assets-green/tre-sen.png) left top / 200% auto no-repeat;
+    transform-origin: 0 0;
+    opacity: .34;
+  }
+  .bamboo { left: -1%; top: -2%; }
+  .bamboo-tip {
+    width: calc(.64 * var(--spray));
+    left: 101%;
+    scale: -1 1;
+    opacity: .23;
+  }
+  .lotus {
+    width: min(34svh, var(--margin-size) + 6px);
+    right: -1%;
+    bottom: -2%;
+    background-position: right bottom;
+    opacity: .4;
+  }
+  .fallen-leaves {
+    left: min(3vw, .22 * var(--margin-size));
+    bottom: 11%;
+    width: calc(.23 * var(--spray));
+    aspect-ratio: 4;
+    background: #798052;
+    border-radius: 100% 0;
+    rotate: -28deg;
+    opacity: .24;
+  }
+  .fallen-leaves::before, .fallen-leaves::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    border-radius: inherit;
+    transform: translate(75%, 170%) rotate(58deg) scale(.77);
+  }
+  .fallen-leaves::after { transform: translate(120%, -360%) rotate(-40deg) scale(.55); }
+  .petal {
+    width: clamp(9px, 1vw, 19px);
+    aspect-ratio: .6;
+    border-radius: 100% 0 80% 35%;
+    background: linear-gradient(45deg, #fef4d7, #d79880);
+    box-shadow: inset 1px 0 #d6ad73;
+    left: calc(.46 * var(--margin-size));
+    top: -36px;
+  }
+  .petal:nth-last-child(2) { left: auto; right: calc(.6 * var(--margin-size)); animation-delay: -7s; }
+  .petal:last-child { left: auto; right: calc(.23 * var(--margin-size)); animation-delay: -15s; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bamboo { animation: bamboo-breeze 9s ease-in-out infinite alternate; }
+  .bamboo-tip { animation-delay: -5s; }
+  .petal { animation: lotus-drift 22s linear infinite; }
+}
+@keyframes bamboo-breeze { from { rotate: -1deg; } to { rotate: 2deg; } }
+@keyframes lotus-drift {
+  0%, 100% { opacity: 0; }
+  15%, 78% { opacity: .44; }
+  50% { translate: 1.5vw 50svh; rotate: 95deg; }
+  100% { translate: -1vw 110svh; rotate: 230deg; }
+}
 .invitation { box-shadow: 0 2px 4px #152c2233, 0 15px 38px #17382824; }
 .red-board, .lid-outside {
   border-color: #38614c;
@@ -54,11 +137,6 @@ body { background: radial-gradient(ellipse at 40% 15%, #fffcf4, #e3e2d6); }
 .entering-bride .entering-foot::after, .couple-hai-bride {
   filter: url(#foil);
 }
-.thiep-preview-back {
-  color: var(--pine) !important;
-  text-shadow: 0 1px 2px #fffaf1 !important;
-  text-decoration-color: var(--champagne) !important;
-}
 
 /* Keep the two lanterns in the original red. Scope paper tones to individual layers. */
 .hero-joinery, .hero-engraving, .photo-corner,
@@ -84,10 +162,6 @@ body { background: radial-gradient(ellipse at 40% 15%, #fffcf4, #e3e2d6); }
 .reception-backdrop { filter: url(#sage-ink); }
 .sleeve-groom, .reach-groom { --art-tone: url(#blue-fabric); }
 .sleeve-bride, .reach-bride { --art-tone: url(#gold-ink); }
-.dress-garment-mens {
-  filter: url(#navy-garment) drop-shadow(1px 4px 4px var(--paper-shadow-soft));
-}
-.dress-garment-womens { --art-tone: url(#ivory-garment); }
 .wish-brush { filter: url(#blue-fabric) drop-shadow(1px 3px 3px var(--paper-shadow-soft)); }
 .hero-joinery, .hero-engraving { filter: url(#green-paper); }
 

@@ -1,15 +1,3 @@
-if (
-  !(function (pageLocation, browser) {
-    var hostname = String(pageLocation.hostname || "").toLowerCase();
-    if (true === true) return true;
-    if (pageLocation.protocol === "file:" && browser && browser.webdriver) return true;
-    try {
-      document.documentElement.style.setProperty("display", "none", "important");
-    } catch (error) {}
-    return false;
-  })(location, typeof navigator !== "undefined" ? navigator : null)
-)
-  throw new Error("loi");
 (function () {
   "use strict";
 
@@ -632,38 +620,93 @@ và tình cảm cho hai chúng mình.`;
         });
     }
   }
-  function renderDressCode(view) {
-    var dressCode = view.dressCode || {};
-    var colors = (Array.isArray(dressCode.colors) ? dressCode.colors : [])
-      .filter(function (color) {
-        return color && /^#[0-9a-fA-F]{3,8}$/u.test(trimText(color.value));
-      })
-      .slice(0, 5);
-    var swatches = query(".dress-swatches");
-    if (swatches) {
-      swatches.replaceChildren.apply(
-        swatches,
-        colors.map(function (color, index) {
-          var item = createElement("li");
-          item.setAttribute("data-dress-swatch", "");
-          item.style.setProperty("--dress-tone", trimText(color.value));
-          item.setAttribute("aria-label", trimText(color.label) || "Màu " + (index + 1));
-          item.title = trimText(color.label);
-          var label = createElement("span");
-          return (label.setAttribute("aria-hidden", "true"), item.appendChild(label), item);
-        }),
-      );
-      swatches.style.gridTemplateColumns = colors.length
-        ? "repeat(" + colors.length + ", minmax(0, " + (colors.length < 5 ? "17%" : "1fr") + "))"
-        : "";
-      swatches.style.justifyContent = "center";
+  function calendarLink(start, names) {
+    function stamp(date) {
+      return date.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
     }
-    var palette = query(".dress-palette");
-    if (palette) {
-      palette.hidden = !colors.length;
+    var title = names.replace(/([\\,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
+    var lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Thiep cuoi//VI",
+      "BEGIN:VEVENT", "UID:" + stamp(start) + "-wedding@thiep.local",
+      "DTSTAMP:" + stamp(new Date()), "DTSTART:" + stamp(start),
+      "SUMMARY:Lễ thành hôn " + title, "END:VEVENT", "END:VCALENDAR", ""
+    ];
+    return "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n"));
+  }
+
+  function renderMemories(view) {
+    var ceremony = view.sides?.groom?.startsAt;
+    var start = new Date(ceremony);
+    var date = parseDateTime(ceremony);
+    var valid = date && Number.isFinite(start.getTime());
+    var label = valid ? [date.day, date.month, date.year].join(" · ") : "";
+    var story = view.loveStory || [];
+    query(".milestones").replaceChildren(...story.map(function (entry, index) {
+      var item = createElement("li", "", entry.title);
+      var note = entry.note || (index === story.length - 1 ? label : "");
+      if (note) item.append(createElement("p", "", note));
+      return item;
+    }));
+    markUnavailable("chuyen-chung-minh", !story.length);
+    markUnavailable("dem-nguoc", !valid);
+    if (!valid) return;
+
+    var time = query(".count-date");
+    time.dateTime = ceremony;
+    time.textContent = date.time + "  ·  " + label;
+    setText(".calendar-month", "Tháng " + date.month + " · " + date.year);
+    var cells = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map(function (day) {
+      return createElement("span", "", day);
+    });
+    var first = new Date(Date.UTC(date.year, date.month - 1, 1));
+    var last = new Date(Date.UTC(date.year, date.month, 0)).getUTCDate();
+    for (var i = 0; i < (first.getUTCDay() + 6) % 7; i++) cells.push(createElement("span"));
+    for (var day = 1; day <= last; day++) {
+      cells.push(createElement("span", day === Number(date.day) ? "chosen-day" : "", String(day)));
     }
-    renderLines(query(".dress-note"), dressCode.message);
-    markUnavailable("trang-phuc", !colors.length && !trimText(dressCode.message));
+    query(".calendar-days").replaceChildren(...cells);
+
+    var link = query(".save-date");
+    link.href = calendarLink(start, view.couple.groom.displayName + " & " + view.couple.bride.displayName);
+    var clock = query(".clock-face");
+    var digits = queryAll("b", clock);
+    var message = query(".wedding-message");
+    var tomorrow = Date.parse(ceremony.slice(0, 10) + "T00:00:00+07:00") + 86400000;
+    var timer;
+    function tick() {
+      var now = Date.now();
+      var seconds = Math.ceil((start.getTime() - now) / 1000);
+      if (seconds <= 0) {
+        clock.hidden = link.hidden = true;
+        message.textContent = now < tomorrow
+          ? "Hôm nay là ngày chúng mình thành đôi!"
+          : "Cảm ơn bạn đã cùng chúng mình đón ngày vui!";
+        if (now < tomorrow) timer = setTimeout(tick, tomorrow - now);
+        return;
+      }
+      var values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+        Math.floor(seconds / 60) % 60, seconds % 60];
+      values.forEach(function (value, index) {
+        var text = String(value).padStart(2, "0");
+        if (digits[index].textContent !== text) digits[index].textContent = text;
+      });
+      timer = setTimeout(tick, 1000);
+    }
+    clock.hidden = link.hidden = false;
+    message.textContent = "";
+    var sheet = query("#dem-nguoc");
+    function syncClock() {
+      clearTimeout(timer);
+      if (!sheet.hidden && !document.hidden) tick();
+    }
+    var observer = new MutationObserver(syncClock);
+    observer.observe(sheet, { attributes: true, attributeFilter: ["hidden"] });
+    document.addEventListener("visibilitychange", syncClock, { signal: listeners.signal });
+    listeners.signal.addEventListener("abort", function () {
+      observer.disconnect();
+      clearTimeout(timer);
+    });
+    syncClock();
   }
   function getWishService() {
     var service = window.__THIEP_WISHES__;
@@ -1149,7 +1192,7 @@ và tình cảm cho hai chúng mình.`;
           return getSchedule(config, side).length > 0;
         });
         renderGallery(view);
-        renderDressCode(view);
+        renderMemories(view);
         renderWishes(view);
         loadWishes();
         renderRsvp(view);

@@ -1,15 +1,3 @@
-if (
-  !(function (pageLocation, browser) {
-    var hostname = String(pageLocation.hostname || "").toLowerCase();
-    if (true === true) return true;
-    if (pageLocation.protocol === "file:" && browser && browser.webdriver) return true;
-    try {
-      document.documentElement.style.setProperty("display", "none", "important");
-    } catch (error) {}
-    return false;
-  })(location, typeof navigator !== "undefined" ? navigator : null)
-)
-  throw new Error("loi");
 (() => {
   const invitation = document.querySelector("#invitation");
   const welcome = document.querySelector("#welcome");
@@ -798,7 +786,23 @@ if (
   }
   openButton.addEventListener("click", openInvitation);
   replayButton.addEventListener("click", replayInvitation);
-  document.querySelector("#back-to-cover").addEventListener("click", replayInvitation);
+  document.querySelector("#back-to-cover").addEventListener("click", async () => {
+    if (invitation.inert || invitation.dataset.bookState || invitation.dataset.phase !== "hero") return;
+    const book = window.invitationBook;
+    if (!book || shouldSkipMotion()) {
+      book?.closeCover();
+      settlePhase("welcome", openButton);
+      return;
+    }
+    invitation.inert = true;
+    try {
+      await book.returnToCover();
+    } finally {
+      invitation.inert = false;
+      book.closeCover();
+      settlePhase("welcome", openButton);
+    }
+  });
   reducedMotion.addEventListener("change", () => {
     if (!reducedMotion.matches) return;
     const phase = invitation.dataset.phase;

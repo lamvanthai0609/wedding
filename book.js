@@ -25,6 +25,7 @@ window.invitationBook = (() => {
   const label = button.firstChild;
   const originalLabel = label.textContent;
   let lifting;
+  let closing;
 
   function closeCover() {
     if (!landscape.matches) return false;
@@ -49,6 +50,59 @@ window.invitationBook = (() => {
     delete cover.dataset.binding;
     label.textContent = landscape.matches ? "Tiếp theo" : originalLabel;
     button.setAttribute("aria-controls", "hero");
+  }
+
+  async function returnToCover() {
+    const effects = [];
+    const ease = "cubic-bezier(.42,0,.22,1)";
+    const play = (element, frames, duration, delay = 0) => {
+      const effect = element.animate(frames, { duration, delay, easing: ease, fill: "both" });
+      effects.push(effect);
+      return effect;
+    };
+    const fade = [{ opacity: 1 }, { opacity: 0 }];
+    const spread = landscape.matches;
+    closing = { finish: () => effects.forEach(effect => effect.finish()) };
+    try {
+      for (const control of cover.querySelectorAll(
+        ".thanks-page .page-nav, .quick-navigation, .music-toggle, .book-folios, .book-corner, .book-ribbon"
+      )) play(control, fade, 240);
+      play(cover, [{ scale: 1 }, { scale: .976, offset: .44 }, { scale: 1 }], spread ? 1650 : 1320);
+      play(root.querySelector(".thanks-figures"), [
+        { transform: "perspective(900px) rotateX(0deg)" },
+        { transform: "perspective(900px) rotateX(-14deg) scaleY(.95)" },
+      ], 380);
+      const heading = play(root.querySelector(".thanks-heading"), fade, 350, 100);
+      play(root.querySelector(".thanks-signature"), fade, 350, 100);
+      if (spread) {
+        await heading.finished;
+        if (!enabled() || closing.interrupted) return;
+        // Keep the inside leaf and the hinge moving together as the book recenters.
+        closeCover();
+        cover.dataset.binding = "closing";
+        play(root.querySelector(".thanks-stage"), fade, 350);
+        play(root.querySelector(".thanks-page"), [{ translate: "0%" }, { translate: "-25%" }], 1030);
+        play(welcome, [{ translate: "0%" }, { translate: "-25%" }], 1030);
+        play(board, [
+          { transform: "perspective(400vw) rotateY(-180deg)", boxShadow: "0 0 0 #35291600" },
+          { transform: "perspective(400vw) rotateY(-90deg)", boxShadow: "24px 8px 36px #35291655" },
+          { transform: "perspective(400vw) rotateY(0deg)", boxShadow: "0 3px 5px #35291622" },
+        ], 1030);
+        await play(button, [{ opacity: 0 }, { opacity: 1 }], 240, 960).finished;
+      } else {
+        root.dataset.bookState = "returning";
+        play(root.querySelector(".thanks-page"), [
+          { transform: "perspective(1800px) rotateY(0deg)" },
+          { transform: "perspective(1800px) rotateY(-92deg)" },
+        ], 850, 440);
+        await play(welcome, [{ filter: "brightness(.72)" }, { filter: "brightness(1)" }], 880, 440).finished;
+      }
+    } finally {
+      for (const effect of effects) effect.cancel();
+      closing = null;
+      if (cover.dataset.binding === "closing") delete cover.dataset.binding;
+      delete root.dataset.bookState;
+    }
   }
 
   landscape.addEventListener("change", () => {
@@ -130,7 +184,7 @@ window.invitationBook = (() => {
         { opacity: 0, clipPath: half, offset: 1 },
       ], { duration: 690 });
       for (const piece of outgoing.querySelectorAll(
-        ".portrait-display,.porch-art,.procession-stage,.event-art,.schedule-art,.album-mount,.dress-art,.wish-stage,.reply-scene,.gift-envelope,.thanks-stage"
+        ".portrait-display,.porch-art,.procession-stage,.event-art,.schedule-art,.album-mount,.wish-stage,.reply-scene,.gift-envelope,.thanks-stage"
       )) {
         animate(piece, [{opacity:1, transform:"perspective(1100px) rotateX(0deg)"},{opacity:0, transform:"perspective(1100px) rotateX(-78deg)"}],
           { duration: fold, easing: "ease-in" });
@@ -188,11 +242,15 @@ window.invitationBook = (() => {
   }
 
   function reset() {
+    if (closing) {
+      closing.interrupted = true;
+      closing.finish();
+    }
     lifting?.finish();
     drag = null;
     activeTurn?.finish();
   }
   landscape.addEventListener("change", reset);
   reduced.addEventListener("change", reset);
-  return { closeCover, liftCover, isClosed: () => !!cover.dataset.binding, enabled, turn, update, reset, onStep(callback) { navigate = callback; } };
+  return { closeCover, liftCover, returnToCover, isClosed: () => !!cover.dataset.binding, enabled, turn, update, reset, onStep(callback) { navigate = callback; } };
 })();

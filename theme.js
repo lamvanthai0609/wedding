@@ -8,7 +8,7 @@
   const riceGreen = ".82 .18 0 0 0  .9 .1 0 0 0  .38 .62 0 0 0  0 0 0 1 0";
 
   function applyTheme(value) {
-    const light = value === "la-ma";
+    const light = true;
     picker.value = light ? "la-ma" : "forest";
     document.documentElement.dataset.theme = picker.value;
     meta.content = light ? "#747d44" : "#234f40";
@@ -24,7 +24,7 @@
   picker.addEventListener("change", () => {
     applyTheme(picker.value);
     const url = new URL(location.href);
-    if (picker.value === "forest") url.searchParams.delete("theme");
+    if (picker.value === "la-ma") url.searchParams.delete("theme");
     else url.searchParams.set("theme", picker.value);
     // Some local file previews restrict history changes.
     try {

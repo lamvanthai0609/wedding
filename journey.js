@@ -1,15 +1,3 @@
-if (
-  !(function (pageLocation, browser) {
-    var hostname = String(pageLocation.hostname || "").toLowerCase();
-    if (true === true) return true;
-    if (pageLocation.protocol === "file:" && browser && browser.webdriver) return true;
-    try {
-      document.documentElement.style.setProperty("display", "none", "important");
-    } catch (error) {}
-    return false;
-  })(location, typeof navigator !== "undefined" ? navigator : null)
-)
-  throw new Error("loi");
 (() => {
   const invitation = document.querySelector("#invitation");
   const book = window.invitationBook;
@@ -23,7 +11,7 @@ if (
   const menuButtons = [...menu.querySelectorAll("button")];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const clipHeadingSheets = new Set(["hero", "loi-moi", "loi-chuc", "loi-cam-on"]);
-  const tiltHeadingSheets = new Set(["gia-dinh", "album-anh", "trang-phuc", "qua-mung"]);
+  const tiltHeadingSheets = new Set(["gia-dinh", "album-anh", "chuyen-chung-minh", "dem-nguoc", "qua-mung"]);
   const visitedSheets = new Set();
   const motionTracks = {
     hero: [
@@ -222,39 +210,17 @@ if (
         distance: 5,
       },
     ],
-    "trang-phuc": [
-      {
-        selector: ".page-nav",
-        leaveAt: 0,
-        arriveAt: 1080,
-        distance: 4,
-      },
-      {
-        selector: ".dress-heading > *",
-        leaveAt: 40,
-        arriveAt: 220,
-        distance: 5,
-        stagger: 70,
-      },
-      {
-        selector: ".dress-palette h3",
-        leaveAt: 75,
-        arriveAt: 420,
-        distance: 5,
-      },
-      {
-        selector: ".dress-hy",
-        leaveAt: 75,
-        arriveAt: 420,
-        distance: 5,
-        artwork: true,
-      },
-      {
-        selector: ".dress-note",
-        leaveAt: 105,
-        arriveAt: 690,
-        distance: 6,
-      },
+    "chuyen-chung-minh": [
+      { selector: ".story-title", leaveAt: 45, arriveAt: 220, distance: 5 },
+      { selector: ".milestones li", leaveAt: 60, arriveAt: 330, distance: 4, stagger: 125 },
+      { selector: ".memory-art", leaveAt: 30, arriveAt: 270, distance: 7 },
+      { selector: ".page-nav", leaveAt: 0, arriveAt: 780, distance: 4 },
+    ],
+    "dem-nguoc": [
+      { selector: ".story-title", leaveAt: 45, arriveAt: 220, distance: 5 },
+      { selector: ".count-date, .clock-face, .save-date", leaveAt: 65, arriveAt: 320, distance: 4, stagger: 100 },
+      { selector: ".paper-calendar", leaveAt: 30, arriveAt: 280, distance: 7 },
+      { selector: ".page-nav", leaveAt: 0, arriveAt: 760, distance: 4 },
     ],
     "loi-chuc": [
       {
@@ -308,6 +274,7 @@ if (
         arriveAt: 350,
         distance: 4,
         stagger: 55,
+        fadeOnly: true,
       },
       {
         selector: ".reply-note, .reply-feedback",
@@ -315,6 +282,7 @@ if (
         arriveAt: 590,
         distance: 5,
         stagger: 45,
+        fadeOnly: true,
       },
     ],
     "qua-mung": [
@@ -461,6 +429,7 @@ if (
           distance: distance,
           stagger = 0,
           artwork = false,
+          fadeOnly = false,
         }) =>
           [...sheet.querySelectorAll(selector)].map((element, index) => {
             const computed = getComputedStyle(element);
@@ -473,7 +442,7 @@ if (
             const enterDistance = isHeading ? 34 : Math.max(20, distance * 3.1);
             const exitDistance = isHeading ? 27 : Math.max(15, distance * 2.4);
             const offset = entering ? enterDistance : -exitDistance;
-            const artworkOffset = artwork ? (entering ? distance : -distance) : offset;
+            const artworkOffset = fadeOnly ? 0 : artwork ? (entering ? distance : -distance) : offset;
             const translate = (displacement) =>
               `translateY(${displacement}px) ${baseTransform}`.trim();
             const hiddenFrame = {
@@ -1097,16 +1066,18 @@ if (
       duration,
       delay,
       stagger = 0,
+      preserveTranslate = false,
     ) {
       for (const [index, element] of [...sheet.querySelectorAll(selector)].entries()) {
+        const hiddenPosition = getHiddenFrame(index);
         const visibleFrame = {
           opacity: 1,
-          translate: "0 0",
+          ...(preserveTranslate ? { transform: "translateY(0)" } : { translate: "0 0" }),
           rotate: "x 0deg",
         };
         const hiddenFrame = {
           opacity: 0,
-          ...getHiddenFrame(index),
+          ...hiddenPosition,
         };
         animations.push(
           element.animate(entering ? [hiddenFrame, visibleFrame] : [visibleFrame, hiddenFrame], {
@@ -1118,58 +1089,7 @@ if (
         );
       }
     }
-    if (
-      (incoming.classList.contains("dress-page") &&
-        (staggerElements(
-          incoming,
-          "[data-dress-swatch]",
-          () => ({
-            translate: "0 9px",
-            rotate: "x 26deg",
-          }),
-          true,
-          545,
-          500,
-          85,
-        ),
-        staggerElements(
-          incoming,
-          ".dress-garment",
-          (index) => ({
-            translate: `${index === 0 ? -14 : 14}px 12px`,
-            rotate: index === 0 ? "3deg" : "-3deg",
-          }),
-          true,
-          745,
-          650,
-          65,
-        )),
-      outgoing.classList.contains("dress-page") &&
-        (staggerElements(
-          outgoing,
-          "[data-dress-swatch]",
-          () => ({
-            translate: "0 6px",
-            rotate: "x -25deg",
-          }),
-          false,
-          430,
-          75,
-          45,
-        ),
-        staggerElements(
-          outgoing,
-          ".dress-art",
-          () => ({
-            translate: "22px 14px",
-            rotate: "0deg",
-          }),
-          false,
-          550,
-          145,
-        )),
-      incoming.classList.contains("wish-page"))
-    ) {
+    if (incoming.classList.contains("wish-page")) {
       staggerElements(
         incoming,
         ".wish-board-art",
@@ -1293,11 +1213,13 @@ if (
         incoming,
         ".reply-panel",
         () => ({
-          translate: "0 10px",
+          transform: "translateY(10px)",
         }),
         true,
         570,
         265,
+        0,
+        true,
       );
       staggerElements(
         incoming,
@@ -1349,11 +1271,13 @@ if (
         outgoing,
         ".reply-panel",
         () => ({
-          translate: "0 8px",
+          transform: "translateY(8px)",
         }),
         false,
         480,
         110,
+        0,
+        true,
       );
       staggerElements(
         outgoing,
@@ -1569,7 +1493,7 @@ if (
       : [];
   }
   function jumpToSheet(index) {
-    if (invitation.dataset.bookState) return;
+    if (invitation.inert || invitation.dataset.bookState) return;
     const target = sheets[index];
     if (!target || invitation.dataset.phase !== "hero") return;
     const changed = index !== currentIndex || transition;
@@ -1594,6 +1518,7 @@ if (
   // Only the active transition may commit its target after animations finish.
   async function transitionToSheet(index, gesture) {
     if (
+      invitation.inert ||
       !sheets[index] ||
       invitation.dataset.phase !== "hero" ||
       transition ||
