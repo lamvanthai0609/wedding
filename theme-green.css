@@ -96,3 +96,60 @@ body { background: radial-gradient(ellipse at 40% 15%, #fffcf4, #e3e2d6); }
 @media (max-width: 590px) {
   .reply-lantern { right: 10%; top: 23%; width: 18%; }
 }
+
+/* Sampled from the central, evenly lit section of the cotton swatch. */
+:root[data-theme="la-ma"] {
+  --forest: #747d44;
+  --pine: #505927;
+  --ink: #444d23;
+  --wine-shadow: #3b3c19;
+  --ink-on-wine: #fffdf3;
+  --wine-surface:
+    linear-gradient(155deg, #939252ce, #797932c7),
+    var(--forest) var(--red-paper) center / 570px;
+}
+[data-theme="la-ma"] .welcome .red-board,
+[data-theme="la-ma"] .lid-outside {
+  border-color: #606833;
+  box-shadow: inset 0 1px #fff4c550, inset 0 -1px #40471b99, 0 2px 3px #45452242;
+}
+[data-theme="la-ma"] .welcome :is(.guest-block .eyebrow, .spread-title .eyebrow, .spread-title em) { color: #fff5d3; }
+[data-theme="la-ma"] .spread-title em::before,
+[data-theme="la-ma"] .spread-title em::after,
+[data-theme="la-ma"] .red-board::before { border-color: #f9e7b9ad; }
+[data-theme="la-ma"] :is(.quick-menu, .wish-open, .wish-save) {
+  background: linear-gradient(#444a2459, #444a2459), var(--wine-surface);
+}
+.theme-picker {
+  position: absolute;
+  z-index: 6;
+  right: 4%;
+  top: 1.4%;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+}
+.theme-picker::before {
+  content: "";
+  position: absolute;
+  left: .75rem;
+  width: .75rem;
+  height: .75rem;
+  border-radius: 50%;
+  background: var(--forest);
+  pointer-events: none;
+}
+.theme-picker select {
+  color: inherit;
+  font: 500 .81rem system-ui, sans-serif;
+  background: #fffaf1e6;
+  border: 1px solid var(--line-faint);
+  border-radius: 2rem;
+  padding: .42rem .45rem .42rem 1.8rem;
+  cursor: pointer;
+}
+.invitation:not([data-phase="welcome"]) .theme-picker { display: none; }
+@media (max-width: 767px) {
+  .theme-picker { top: .8%; right: 2.5%; }
+  .theme-picker select { font-size: .74rem; padding-block: .3rem; }
+}

@@ -44,6 +44,10 @@ if (
     activeAnimations.clear();
   }
   function setPhase(phase) {
+    if (phase !== "exiting") {
+      delete invitation.dataset.bookOpening;
+      delete invitation.dataset.bookState;
+    }
     invitation.dataset.phase = phase;
     welcome.inert = phase !== "welcome";
     hero.inert = phase !== "hero";
@@ -246,8 +250,12 @@ if (
     );
   }
   // A replay increments the revision so a previous run cannot advance the current phase.
-  async function unfoldInvitation(focusOpen = false) {
+  async function unfoldInvitation(focusOpen = false, inside = false) {
     const runId = ++revision;
+    if (!inside && window.invitationBook?.closeCover()) {
+      settlePhase("welcome", focusOpen ? openButton : null);
+      return;
+    }
     if ((settlePhase("closed"), shouldSkipMotion())) {
       settlePhase("welcome", focusOpen ? openButton : null);
       return;
@@ -722,6 +730,11 @@ if (
   }
   async function openInvitation() {
     if (invitation.dataset.phase !== "welcome" || window.__THIEP_AUTOSCROLL_MANUAL_START__) return;
+    if (window.invitationBook?.isClosed()) {
+      if (openButton.disabled) return;
+      await window.invitationBook.liftCover();
+      return unfoldInvitation(true, true);
+    }
     const runId = ++revision;
     if (shouldSkipMotion()) {
       settlePhase("hero", heroNames);
@@ -730,6 +743,9 @@ if (
     invitation.focus({
       preventScroll: true,
     });
+    const book = window.invitationBook;
+    const opening = book?.enabled();
+    if (opening) invitation.dataset.bookOpening = "";
     setPhase("exiting");
     try {
       animateCoverExit({
@@ -737,7 +753,15 @@ if (
         foldAway: 915,
         lowerPage: 1130,
       });
-      revealHero(1345);
+      if (opening) {
+        await Promise.all([...activeAnimations].map(animation => animation.finished));
+        if (runId !== revision) return;
+        if (book.enabled()) await book.turn(1);
+        if (runId !== revision) return;
+        delete invitation.dataset.bookState;
+        delete invitation.dataset.bookOpening;
+        revealHero(0);
+      } else revealHero(1345);
       await Promise.all([...activeAnimations].map((animation) => animation.finished));
     } catch {
       return;

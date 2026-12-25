@@ -12,6 +12,8 @@ if (
   throw new Error("loi");
 (() => {
   const invitation = document.querySelector("#invitation");
+  const book = window.invitationBook;
+  book?.onStep((direction, gesture) => transitionToSheet(currentIndex + direction, gesture));
   const journey = document.querySelector("#journey");
   const allSheets = [...invitation.querySelectorAll("[data-sheet]")];
   let sheets = allSheets.slice();
@@ -414,6 +416,7 @@ if (
   }
   function activateSheet(index, focusHeading = true) {
     currentIndex = index;
+    book?.update(index, sheets.length);
     markCurrentPage(index);
     for (const [sheetIndex, sheet] of sheets.entries()) {
       const isActive = sheetIndex === index;
@@ -1566,6 +1569,7 @@ if (
       : [];
   }
   function jumpToSheet(index) {
+    if (invitation.dataset.bookState) return;
     const target = sheets[index];
     if (!target || invitation.dataset.phase !== "hero") return;
     const changed = index !== currentIndex || transition;
@@ -1588,7 +1592,7 @@ if (
     }
   }
   // Only the active transition may commit its target after animations finish.
-  async function transitionToSheet(index) {
+  async function transitionToSheet(index, gesture) {
     if (
       !sheets[index] ||
       invitation.dataset.phase !== "hero" ||
@@ -1620,6 +1624,36 @@ if (
     }
     const outgoing = sheets[currentIndex];
     const incoming = sheets[index];
+    if (book?.enabled()) {
+      const pending = { next: index, animations: [] };
+      transition = pending;
+      outgoing.inert = true;
+      const committed = await book.turn(Math.sign(index - currentIndex), outgoing, gesture);
+      if (transition !== pending) return;
+      if (committed) {
+        outgoing.hidden = true;
+        incoming.hidden = false;
+        invitation.dataset.bookState = "arriving";
+        if (book.enabled()) {
+          // The outgoing artwork is already folded. Build only the incoming effects.
+          const blank = document.createElement("div");
+          pending.animations = [
+            ...animateSheetContent(incoming, true),
+            ...buildTransitionEffects(blank, incoming),
+            ...animateThanks(incoming),
+            incoming.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280 }),
+          ];
+          for (const animation of pending.animations) animation.playbackRate = 1.4;
+          revealGestures(incoming);
+          await Promise.allSettled(pending.animations.map(animation => animation.finished));
+        }
+        if (transition !== pending) return;
+        activateSheet(index, menu.hidden);
+      } else outgoing.inert = false;
+      cancelTransition();
+      delete invitation.dataset.bookState;
+      return;
+    }
     const visited = visitedSheets.has(incoming);
     outgoing.inert = true;
     incoming.hidden = false;
@@ -1713,6 +1747,7 @@ if (
     sheets[0].hidden = false;
     sheets[0].classList.remove("page-outgoing");
     currentIndex = 0;
+    book?.update(0, sheets.length);
   });
   menuToggle.addEventListener("click", (event) => setMenuOpen(menu.hidden, event.detail === 0));
   menu.addEventListener("click", (event) => {
@@ -1720,7 +1755,8 @@ if (
     if (!button) return;
     const index = sheets.findIndex((sheet) => sheet.id === button.getAttribute("aria-controls"));
     setMenuOpen(false);
-    jumpToSheet(index);
+    if (book?.enabled()) transitionToSheet(index);
+    else jumpToSheet(index);
   });
   quickNav.addEventListener("keydown", (event) => {
     if (!(menu.hidden || event.key !== "Escape")) {
@@ -1813,6 +1849,7 @@ if (
     const newIndex = sheets.indexOf(current);
     if (newIndex >= 0) {
       currentIndex = newIndex;
+      book?.update(newIndex, sheets.length);
       return;
     }
     cancelTransition();

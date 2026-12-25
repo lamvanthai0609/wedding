@@ -1,0 +1,155 @@
+/* Forest green and ivory edition. Keep the source artwork and original layout intact. */
+:root {
+  --forest: #234f40;
+  --pine: #163b30;
+  --champagne: #c9a66b;
+  --ink: var(--forest);
+  --wine-red: var(--pine);
+  --wine-shadow: #0c291f;
+  --ink-on-wine: #fff5e7;
+  --red-paper: url("assets-green/forest-paper.png");
+  --wine-surface:
+    radial-gradient(ellipse at 22% 6%, #afc7a320, transparent 70%),
+    linear-gradient(145deg, #234f4038, #102f2561),
+    var(--forest) var(--red-paper) center / 570px;
+}
+body { background: radial-gradient(ellipse at 40% 15%, #fffcf4, #e3e2d6); }
+.invitation { box-shadow: 0 2px 4px #152c2233, 0 15px 38px #17382824; }
+.red-board, .lid-outside {
+  border-color: #38614c;
+  box-shadow: inset 0 1px #e7c68c57, inset 0 -1px #0a241ccc, 0 2px 3px #10291e52;
+}
+.cover-hy, .cover-eave {
+  filter: url(#foil) drop-shadow(0 1px 1px #10291e99);
+}
+.cover-rule { stroke: #efd39c; filter: drop-shadow(0 1px #142d24); }
+.floor-ink { stroke: var(--forest); }
+.eave { filter: url(#forest-ink) drop-shadow(1px 3px 1px #45362042); }
+.tray-stand { filter: url(#forest-ink); }
+.tray-cover { filter: url(#forest-ink) brightness(1.12) drop-shadow(1px 2px 1px #292d204a); }
+.entering-bride .entering-body { filter: url(#walnut) drop-shadow(1px 2px 1px #49332442); }
+.entering-groom .entering-body, .couple-cutout {
+  filter: url(#navy-ink) drop-shadow(1px 2px 1px #49332442);
+}
+.groom-tail, .couple-cuff, .entering-groom .entering-foot::before {
+  filter: url(#navy-ink);
+}
+.entering-groom .entering-foot::after, .couple-hai:not(.couple-hai-bride) {
+  filter: url(#navy-shoes);
+}
+.guest-block .eyebrow { color: #ecd3a1; }
+.open {
+  border-color: #e9ce9a;
+  box-shadow: inset 0 0 0 1px #b795557d, 0 2px 5px #0d261e6b;
+}
+.open:is(:hover,:active,:focus-visible) {
+  color: var(--pine);
+  box-shadow: inset 0 0 0 1px var(--champagne), 0 3px 8px #122d2470;
+}
+/* The linked pose shares a single cutout. Only restore the bride's hair over the navy layer. */
+.couple-cutout.bride-hair {
+  clip-path: inset(0 40% 74% 30%);
+  filter: url(#walnut);
+}
+.entering-bride .entering-foot::after, .couple-hai-bride {
+  filter: url(#foil);
+}
+.thiep-preview-back {
+  color: var(--pine) !important;
+  text-shadow: 0 1px 2px #fffaf1 !important;
+  text-decoration-color: var(--champagne) !important;
+}
+
+/* Keep the two lanterns in the original red. Scope paper tones to individual layers. */
+.hero-joinery, .hero-engraving, .photo-corner,
+.porch-eave, .porch-leaf img, .palanquin, .palanquin-pole,
+.banquet-tabletop, .banquet-legs, .wish-board-art,
+.reply-eave, .reply-porch-step, .gift-envelope img, .thanks-step {
+  --art-tone: url(#green-paper);
+}
+.porch-road, .reply-road {
+  filter: url(#green-paper) drop-shadow(0 3px 2px var(--paper-shadow-soft));
+}
+.porch-jamb, .porch-lintel, .procession-road img, .scene-bridge-fold img {
+  filter: url(#green-paper);
+}
+.procession-home { --procession-ivory: url(#green-paper); }
+.porch-couple, .reply-couple, .thanks-figures {
+  --art-tone: url(#blue-fabric);
+  filter: var(--art-tone) drop-shadow(1px 3px 2px var(--paper-shadow-soft));
+}
+.reply-guests {
+  filter: url(#sage-ink) drop-shadow(1px 2px 2px var(--paper-shadow-soft));
+}
+.reception-backdrop { filter: url(#sage-ink); }
+.sleeve-groom, .reach-groom { --art-tone: url(#blue-fabric); }
+.sleeve-bride, .reach-bride { --art-tone: url(#gold-ink); }
+.dress-garment-mens {
+  filter: url(#navy-garment) drop-shadow(1px 4px 4px var(--paper-shadow-soft));
+}
+.dress-garment-womens { --art-tone: url(#ivory-garment); }
+.wish-brush { filter: url(#blue-fabric) drop-shadow(1px 3px 3px var(--paper-shadow-soft)); }
+.hero-joinery, .hero-engraving { filter: url(#green-paper); }
+
+/* Suspend the red lantern beside the couple, clear of the bride's face. */
+.reply-lantern { right: 5%; width: 7.5%; }
+@media (max-width: 590px) {
+  .reply-lantern { right: 10%; top: 23%; width: 18%; }
+}
+
+/* Sampled from the central, evenly lit section of the cotton swatch. */
+:root[data-theme="la-ma"] {
+  --forest: #747d44;
+  --pine: #505927;
+  --ink: #444d23;
+  --wine-shadow: #3b3c19;
+  --ink-on-wine: #fffdf3;
+  --wine-surface:
+    linear-gradient(155deg, #939252ce, #797932c7),
+    var(--forest) var(--red-paper) center / 570px;
+}
+[data-theme="la-ma"] .welcome .red-board,
+[data-theme="la-ma"] .lid-outside {
+  border-color: #606833;
+  box-shadow: inset 0 1px #fff4c550, inset 0 -1px #40471b99, 0 2px 3px #45452242;
+}
+[data-theme="la-ma"] .welcome :is(.guest-block .eyebrow, .spread-title .eyebrow, .spread-title em) { color: #fff5d3; }
+[data-theme="la-ma"] .spread-title em::before,
+[data-theme="la-ma"] .spread-title em::after,
+[data-theme="la-ma"] .red-board::before { border-color: #f9e7b9ad; }
+[data-theme="la-ma"] :is(.quick-menu, .wish-open, .wish-save) {
+  background: linear-gradient(#444a2459, #444a2459), var(--wine-surface);
+}
+.theme-picker {
+  position: absolute;
+  z-index: 6;
+  right: 4%;
+  top: 1.4%;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+}
+.theme-picker::before {
+  content: "";
+  position: absolute;
+  left: .75rem;
+  width: .75rem;
+  height: .75rem;
+  border-radius: 50%;
+  background: var(--forest);
+  pointer-events: none;
+}
+.theme-picker select {
+  color: inherit;
+  font: 500 .81rem system-ui, sans-serif;
+  background: #fffaf1e6;
+  border: 1px solid var(--line-faint);
+  border-radius: 2rem;
+  padding: .42rem .45rem .42rem 1.8rem;
+  cursor: pointer;
+}
+.invitation:not([data-phase="welcome"]) .theme-picker { display: none; }
+@media (max-width: 767px) {
+  .theme-picker { top: .8%; right: 2.5%; }
+  .theme-picker select { font-size: .74rem; padding-block: .3rem; }
+}

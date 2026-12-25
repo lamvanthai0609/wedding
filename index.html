@@ -36,6 +36,10 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="theme-green.css" />
+    <link rel="stylesheet" href="responsive.css" />
+    <script src="theme.js" defer></script>
+    <link rel="stylesheet" href="book.css" />
+    <script src="book.js" defer></script>
     <script src="app.js" defer=""></script>
     <script src="journey.js" defer=""></script>
     <link rel="preload" as="image" href="assets/giay-soi-nga.webp" />
@@ -615,6 +619,16 @@
           aria-hidden="false"
         >
           <div class="red-board" aria-hidden="true"></div>
+          <label class="theme-picker">
+            <select id="invitation-theme" aria-label="Màu thiệp">
+              <option value="forest">Xanh rừng</option>
+              <option value="la-ma">Xanh lá mạ</option>
+            </select>
+          </label>
+          <header class="spread-title">
+            <p class="eyebrow">Thiệp cưới</p>
+            <h1><span data-groom></span><em aria-hidden="true">&amp;</em><span data-bride></span></h1>
+          </header>
           <div class="scene" style="">
             <div class="card-shadow"></div>
             <div class="paper-camera">
@@ -835,6 +849,7 @@
             </div>
           </div>
 
+          <time class="spread-date"></time>
           <div class="guest-block">
             <p class="eyebrow">Trân trọng kính mời</p>
             <p id="guest" class="custom-guest-name">Quý khách</p>
@@ -1744,6 +1759,7 @@
                 Lời chúc dành cho chúng mình
               </h2>
             </header>
+            <div class="wish-composer"></div>
             <div class="wish-content">
               <div class="wish-stage">
                 <img
@@ -2348,6 +2364,7 @@
       <img class="gift-qr" alt="" hidden="" />
     </dialog>
     <script src="renderer.js"></script>
+    <script src="responsive.js" defer></script>
     <script src="party-size.js" defer=""></script>
     <script src="catalogue-autoscroll.js" defer=""></script>
   </body>

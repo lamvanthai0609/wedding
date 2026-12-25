@@ -1,0 +1,296 @@
+/* The figures share a narrow coordinate system even when the paper is wider. */
+.spread-title, .spread-date, .wish-composer { display: none; }
+
+@media (min-width: 768px) {
+  body { align-items: center; }
+  .invitation-book { width: min(92vw, 67svh, 820px); }
+  .invitation {
+    height: clamp(680px, 95svh, 1220px);
+    box-shadow: 0 2px 2px #45382333, 0 18px 48px #49362230;
+  }
+  .paper-props {
+    width: min(100%, 42cqh);
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+  .paper-camera { --piece-unit: min(1cqw, .47cqh); }
+  .quick-navigation { top: 1.4cqh; right: 1.7%; }
+  .quick-menu { inline-size: 13rem; max-block-size: min(77cqh, 36rem); }
+  .quick-menu button { min-height: 36px; font-size: 1rem; }
+  .page-nav { inset-inline: 6%; bottom: 1.8%; }
+  .page-nav button { font-size: clamp(1rem, 2cqh, 1.28rem); }
+  .open { max-width: 19rem; }
+  .event-art { container-type: inline-size; }
+  .event-road { --road-height: 17cqw; }
+}
+
+/* A horizontal spread with the binding centered between the two leaves. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .invitation-book { width: min(94vw, max(900px, 150svh), 1440px); }
+  .invitation {
+    height: clamp(660px, min(92svh, 82vw), 990px);
+    --title-size: clamp(2rem, min(4cqw, 6.7cqh), 3.7rem);
+  }
+  .invitation-back { inset: 0 4px 5px 0; }
+  .invitation::after {
+    content: "";
+    position: absolute;
+    z-index: 7;
+    inset: 0 4px 5px 0;
+    background: linear-gradient(90deg, transparent 46%, #62452809 48.5%, #49342126 49.88%,
+      #4a392033 50%, #fff9ef70 50.14%, #6c56350b 51.2%, transparent 54%);
+    pointer-events: none;
+  }
+  .welcome { overflow: hidden; }
+  .red-board {
+    inset: 0 50% 0 0;
+    border: 0;
+  }
+  .red-board::before {
+    content: "";
+    position: absolute;
+    inset: 4.2%;
+    border: 1px solid #d5b57b99;
+    outline: 1px solid #d5b57b45;
+    outline-offset: 5px;
+  }
+  .spread-title {
+    position: absolute;
+    display: block;
+    inset: 13% 54% auto 4%;
+    color: var(--paper-white);
+    text-align: center;
+    pointer-events: none;
+  }
+  [data-phase=closed] .spread-title { visibility: hidden; }
+  [data-phase=unfolding] .spread-title { animation: reveal-title .36s .58s both; }
+  @keyframes reveal-title { from { opacity: 0; } to { opacity: 1; } }
+  .spread-title .eyebrow { color: #edcf99; letter-spacing: .32em; }
+  .spread-title h1 {
+    margin: 6cqh 0 0;
+    font-weight: 400;
+    line-height: 1.09;
+    font-size: min(5.85cqw, 9cqh);
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .spread-title em {
+    display: block;
+    margin: 1.4cqh 0;
+    font-size: .59em;
+    color: #e4c383;
+  }
+  .spread-title em::before, .spread-title em::after {
+    content: "";
+    display: inline-block;
+    width: 5cqw;
+    margin: 0 .55em;
+    border-top: 1px solid #d5b57b85;
+    vertical-align: middle;
+  }
+  .guest-block { inset: 61% 54% auto 4%; }
+  #guest { font-size: min(3.6cqw, 5.4cqh); margin-top: .32em; }
+  .open { top: 81%; left: 25%; width: 24%; min-height: 52px; }
+  .scene {
+    inset: 0 0 0 50%;
+    container-type: size;
+    overflow: clip;
+  }
+  .paper-camera { width: 91cqw; }
+  .paper-back .welcome-heading { display: none; }
+  .paper-back::before {
+    content: "";
+    position: absolute;
+    inset: 15% 0 auto;
+    height: 21%;
+    background: var(--forest);
+    mask: url(assets/f45a1fb09a780840.svg) center / contain no-repeat;
+    opacity: var(--title-progress);
+  }
+  .paper-back, .paper-floor { border-color: #c9a66b85; }
+  [data-phase=exiting] :is(.spread-title,.spread-date) {
+    opacity: 0;
+    transition: opacity .48s;
+  }
+  .portrait-display { inset: 8% 55% 10% 5%; }
+  .portrait-mount { padding: .55cqw; }
+  .hero-meta { inset: 24% 4% auto 54%; justify-content: center; }
+  .hero-names { inset: 37% 3% auto 53%; text-align: center; font-size: min(5.5cqw,9cqh); }
+  .hero-names span { white-space: normal; }
+  .hero-names span+span { margin: .19em 0 0; }
+  .hero-engraving { left: 50%; width: 21%; }
+  .hero-actions { inset: auto 5% 16% 55%; }
+  .journey-page { border-width: 0 4px 5px 0; }
+  .journey-page .page-nav {
+    position: absolute;
+    inset: auto 5% 1.6%;
+    margin: 0;
+  }
+  .porch-page { padding: 0; }
+  .porch-copy { position: absolute; inset: 29% 50% auto 0; padding-inline: 4%; }
+  .porch-art { position: absolute; inset: 6% 0 12% 50%; }
+  .porch-stage { height: min(48cqw, 72cqh); }
+
+  .event-title, .schedule-heading {
+    inset: 12% 52% auto 2%;
+    font-size: var(--title-size);
+    text-align: center;
+  }
+  .event-tabs, .reception-page .event-tabs {
+    inset: 27% 57% auto 7%;
+    column-gap: 12%;
+  }
+  .event-tabs button { font-size: min(1.85cqw,1.35rem); }
+  .reception-invite { font-size: min(2.2cqw, 3.1cqh); inset: 21% 52% auto 2%; }
+  .event-when { inset: 39% 53% auto 3%; text-align: center; }
+  .ceremony-date-set { justify-content: center; text-align: left; }
+  .ceremony-day { font-size: min(10cqw, 13cqh); }
+  .reception-hour { font-size: min(8cqw, 12cqh); }
+  .event-place { inset: 69% 54% auto 4%; }
+  .event-place h3 { font-size: min(2.3cqw, 3.5cqh); }
+  .ceremony-art, .reception-art { inset: 9% 0 19% 50%; overflow: clip; }
+  .reception-art { bottom: 22%; }
+  .reception-backdrop { top: auto; bottom: 22%; }
+
+  .spread-date:not(:empty) {
+    display: block;
+    position: absolute;
+    inset: 82% 0 auto 50%;
+    text-align: center;
+    font-size: min(2.5cqw, 4cqh);
+    letter-spacing: .14em;
+    font-variant-numeric: lining-nums;
+  }
+  .family-title { top: 7%; font-size: var(--title-size); }
+  .family-house {
+    inset: 20% auto auto 4%;
+    width: 42%;
+    text-align: center;
+    font-size: min(2.4cqw, 3.3cqh);
+    line-height: 1.28;
+  }
+  .family-bride { left: 54%; }
+  .procession-stage {
+    inset: auto 0 11%;
+    width: min(100%, 90cqh);
+    height: 45cqh;
+    margin: auto;
+    container-type: inline-size;
+  }
+  .schedule-heading .story-title, .guest-heading .story-title, .album-title {
+    font-size: var(--title-size);
+  }
+  .schedule-details { inset: 39% 56% 13% 6%; overflow: auto; }
+  .schedule-rows li { font-size: min(2.2cqw, 3.45cqh); min-height: 8cqh; }
+  .schedule-art {
+    container-type: inline-size;
+    inset: 31% 0 auto 50%;
+    height: 61%;
+    overflow: clip;
+  }
+
+  .album-page { display: block; padding: 0; }
+  .album-title { position: absolute; inset: 10% 3% auto 53%; }
+  .album-mount { position: absolute; inset: 0; pointer-events: none; }
+  .album-mount button { pointer-events: auto; }
+  .album-print {
+    position: absolute;
+    width: min(40cqw, 60cqh);
+    inset: 45% auto auto 25%;
+    translate: -50% -50%;
+  }
+  .album-strip {
+    position: absolute;
+    inset: 24% auto auto 75%;
+    translate: -50% 0;
+    width: min(37cqw, 51cqh);
+    height: 49cqh;
+    grid-template: repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr));
+    gap: 1.5cqh;
+  }
+  .album-more { position: absolute; top: 78%; left: 75%; translate: -50% 0; }
+  .dress-heading { inset: 14% 54% auto 4%; }
+  .dress-palette { inset: 46% 56% auto 6%; }
+  .dress-swatches { margin-top: 4cqh; }
+  .dress-note { inset: 72% 55% auto 5%; }
+  .dress-art {
+    --dress-height: min(39cqw,59cqh);
+    inset: 45% auto auto 75%;
+    translate: -50% -50%;
+  }
+  .wish-page { display: block; padding: 0; }
+  .wish-heading { position: absolute; inset: 12% 5% auto 55%; }
+  .wish-heading .story-title { font-size: min(3.4cqw,5cqh); }
+  .wish-content { position: absolute; inset: 6% 54% 12% 4%; }
+  .wish-stage {
+    --wish-board-width: min(94cqw, 84cqh);
+    height: var(--wish-board-width);
+  }
+  .wish-open { display: none; }
+  .wish-composer {
+    position: absolute;
+    display: block;
+    inset: 30% 6% auto 56%;
+    max-height: 57%;
+    overflow: auto;
+    font-size: 1.18rem;
+    padding: 6px;
+  }
+  .wish-form textarea { height: 18cqh; }
+  .reply-page { padding: 0; }
+  .reply-page .reply-heading { position: absolute; inset: 9% 52% auto 2%; }
+  .reply-heading .story-title { font-size: min(3.6cqw, 6cqh); }
+  .reply-panel {
+    position: absolute;
+    inset: 27% auto auto 25%;
+    translate: -50% 0;
+    margin: 0;
+    width: min(40cqw, 29rem);
+    max-height: 60%;
+    overflow: auto;
+    padding: 4px;
+  }
+  .reply-scene {
+    position: absolute;
+    inset: 5% 0 12% 50%;
+    margin: 0;
+    padding: 0;
+    container-type: inline-size;
+  }
+  .reply-art { height: min(100cqw, 75cqh); }
+  .gift-page { padding: 7cqh 0 0; }
+  .gift-envelopes { gap: 0; margin: 5cqh 0 0; }
+  .gift-envelope { row-gap: 2cqh; }
+  .gift-envelope img { width: min(27cqw, 29cqh); }
+  .thanks-heading { inset: 20% 55% auto 5%; }
+  .thanks-heading .story-title { font-size: min(6cqw,9cqh); }
+  .thanks-message, .thanks-farewell { font-size: min(2.25cqw,3.4cqh); }
+  .thanks-signature { inset: 73% 52% auto 2%; font-size: min(2.7cqw,4cqh); }
+  .thanks-stage { inset: 10% 4% 18% 54%; container-type: inline-size; }
+  .thanks-figures { width: min(75%, 45cqh); }
+}
+
+/* Portrait tablets keep one page. Limit illustration sizes by available height. */
+@media (min-width: 768px) and (orientation: portrait),
+       (min-width: 768px) and (max-width: 899px) and (orientation: landscape) {
+  .hero-names { text-align: center; inset-inline: 5%; }
+  .hero-names span+span { margin-left: 0; }
+  .portrait-display { inset-inline: 12%; }
+  .ceremony-date { top: 22%; }
+  .ceremony-day { font-size: min(20cqw, 11cqh); }
+  .ceremony-kind { font-size: min(5cqw, 3cqh); }
+  .family-house { font-size: min(4.2cqw, 2.45cqh); }
+  .family-bride { top: 69%; }
+  .ceremony-art .event-couple { width: min(51%, 31cqh); left: 28%; }
+  .event-place { top: 77%; }
+  .reception-banquet { inset-inline: 20%; }
+  .schedule-art { width: min(100%, 50cqh); left: auto; height: 31cqh; container-type: inline-size; }
+  .dress-art { --dress-height: min(40cqw, 24cqh); }
+  .dress-palette { inset-inline: 13%; }
+  .dress-note { top: 55%; }
+  .reply-panel { width: min(85%, 28rem); margin-top: 3cqh; }
+  .reply-scene { container-type: size; }
+  .reply-art { width: min(100%, 104cqh); height: 100%; container-type: inline-size; }
+  .gift-envelope img { width: min(100%, 27cqh); }
+  .thanks-stage { inset-inline: 16%; container-type: inline-size; }
+}

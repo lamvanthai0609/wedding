@@ -1,0 +1,2371 @@
+<html lang="vi">
+  <head>
+    <meta
+      property="og:description"
+      content="Thiệp giấy pop-up: đoàn rước dâu qua cầu, đưa nàng về dinh"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="description"
+      content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng mình."
+    />
+    <title>Đưa nàng về dinh — Văn Thái &amp; Ngọc Thuý</title>
+    <script>
+      window.THIEP_MAP_LINK = window.THIEP_MAP_LINK || {
+        apply: function () {},
+        schedule: function () {},
+      };
+    </script>
+    <script
+      src="config/wedding-config.js"
+      data-thiep-wedding-config="v2"
+    ></script>
+    <script src="config/green-dress-code.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#234f40" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/bonvoyage.woff2"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme-green.css" />
+    <link rel="stylesheet" href="responsive.css" />
+    <script src="theme.js" defer></script>
+    <link rel="stylesheet" href="book.css" />
+    <script src="book.js" defer></script>
+    <script src="app.js" defer=""></script>
+    <script src="journey.js" defer=""></script>
+    <link rel="preload" as="image" href="assets/giay-soi-nga.webp" />
+    <link rel="preload" as="image" href="assets/911f344ab8493611.webp" />
+    <style id="thiep-party-style">
+      [data-thiep-party-field][hidden] {
+        display: none !important;
+      }
+      [data-thiep-party-field] select {
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        resize: none;
+      }
+      [data-thiep-party-field] select:focus {
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      @media (max-width: 760px) {
+        .thiep-preview-back {
+          display: inline-flex !important;
+        }
+      }
+      @media (display-mode: standalone) and (min-width: 761px) {
+        .thiep-preview-back {
+          display: inline-flex !important;
+          padding: 0 14px !important;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.9) !important;
+          color: #5a3d33 !important;
+          text-decoration: none !important;
+          text-shadow: none !important;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+        }
+      }
+    </style>
+    <script>
+      (function () {
+        var ua = navigator.userAgent || "";
+        var ios =
+          /iP(hone|ad|od)/.test(ua) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (ios) {
+          var m = document.querySelector('meta[name="viewport"]');
+          if (!m) {
+            m = document.createElement("meta");
+            m.name = "viewport";
+            m.content = "width=device-width,initial-scale=1";
+            document.head.appendChild(m);
+          }
+          if (!/maximum-scale/i.test(m.content))
+            m.content += ",maximum-scale=1";
+        }
+        window.addEventListener("load", function () {
+          function show() {
+            var a = document.querySelectorAll("img[data-extra-photo]");
+            for (var i = 0; i < a.length; i++) {
+              var x = a[i],
+                p = x.parentElement;
+              if (x.style.display === "none") x.style.display = "";
+              var d = x.getAttribute("data-default-src");
+              if (d && !x.getAttribute("src")) x.setAttribute("src", d);
+              if (x.hidden) x.hidden = false;
+              for (
+                var q = p;
+                q && q !== document.body && !/^(SECTION|MAIN)$/.test(q.tagName);
+                q = q.parentElement
+              ) {
+                if (q.style.display !== "none" && !q.hidden) continue;
+                var n = q.querySelectorAll("img").length;
+                if (
+                  n &&
+                  n === q.querySelectorAll("img[data-extra-photo]").length
+                ) {
+                  if (q.style.display === "none") q.style.display = "";
+                  q.hidden = false;
+                }
+              }
+              var e = x.closest(".is-empty");
+              if (e) e.classList.remove("is-empty");
+            }
+          }
+          show();
+          var R = window.THIEP_RENDER;
+          if (typeof R === "function")
+            window.THIEP_RENDER = function () {
+              var r = R.apply(this, arguments);
+              show();
+              return r;
+            };
+        });
+        var b = document.querySelector(".thiep-preview-back");
+        if (!b) return;
+        var done = false,
+          timer = 0,
+          sx = 0,
+          sy = 0,
+          moved = false;
+        function host() {
+          var d = document.querySelectorAll("dialog[open]"),
+            t = d.length ? d[d.length - 1] : document.body;
+          if (b.parentNode !== t) t.appendChild(b);
+        }
+        host();
+        new MutationObserver(host).observe(document.documentElement, {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["open"],
+        });
+        function back() {
+          try {
+            var r = new URL(document.referrer);
+            return (
+              r.origin === location.origin &&
+              (r.pathname.indexOf("/templates/") === 0 ||
+                r.pathname.indexOf("/mau-thiep") === 0)
+            );
+          } catch (e) {
+            return false;
+          }
+        }
+        function go(e) {
+          if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          if (done) return;
+          done = true;
+          b.style.opacity = ".55";
+          var href = b.getAttribute("href");
+          if (back() && history.length > 1) {
+            history.back();
+            timer = setTimeout(function () {
+              if (!document.hidden) location.replace(href);
+            }, 2500);
+          } else location.replace(href);
+        }
+        window.addEventListener("pageshow", function () {
+          clearTimeout(timer);
+          done = false;
+          b.style.opacity = "";
+        });
+        b.addEventListener(
+          "touchstart",
+          function (e) {
+            var t = e.touches[0];
+            sx = t.clientX;
+            sy = t.clientY;
+            moved = false;
+            e.stopPropagation();
+          },
+          { passive: true },
+        );
+        b.addEventListener(
+          "touchmove",
+          function (e) {
+            var t = e.touches[0];
+            if (Math.abs(t.clientX - sx) + Math.abs(t.clientY - sy) > 12)
+              moved = true;
+          },
+          { passive: true },
+        );
+        b.addEventListener(
+          "touchend",
+          function (e) {
+            if (moved) {
+              e.preventDefault();
+              return;
+            }
+            go(e);
+          },
+          { passive: false },
+        );
+        b.addEventListener("click", go);
+      })();
+    </script>
+    <svg
+      class="paper-filters"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <filter id="forest-ink" color-interpolation-filters="sRGB">
+          <!-- Restrict ink to saturated red paper, leaving ivory, skin and translucent edges intact. -->
+          <feColorMatrix
+            in="SourceGraphic"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 -7 0 0 -0.7"
+            result="inkMask"
+          />
+          <feColorMatrix
+            in="SourceGraphic"
+            values=".11 .89 0 0 0  .48 .52 0 0 0  .34 .66 0 0 0  0 0 0 1 0"
+            result="tinted"
+          />
+          <feComposite in="tinted" in2="inkMask" operator="in" result="ink" />
+          <feComposite
+            in="SourceGraphic"
+            in2="inkMask"
+            operator="out"
+            result="paper"
+          />
+          <feComposite
+            in="ink"
+            in2="paper"
+            operator="arithmetic"
+            k2="1"
+            k3="1"
+          />
+        </filter>
+        <filter id="sage-ink" color-interpolation-filters="sRGB">
+          <!-- Restrict ink to saturated red paper, leaving ivory, skin and translucent edges intact. -->
+          <feColorMatrix
+            in="SourceGraphic"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  9 -16 0 0 -.55"
+            result="inkMask"
+          />
+          <feColorMatrix
+            in="SourceGraphic"
+            values=".65 .35 0 0 .09  .83 .17 0 0 .10  .72 .28 0 0 .09  0 0 0 1 0"
+            result="tinted"
+          />
+          <feComposite in="tinted" in2="inkMask" operator="in" result="ink" />
+          <feComposite
+            in="SourceGraphic"
+            in2="inkMask"
+            operator="out"
+            result="paper"
+          />
+          <feComposite
+            in="ink"
+            in2="paper"
+            operator="arithmetic"
+            k2="1"
+            k3="1"
+          />
+        </filter>
+        <filter id="gold-ink" color-interpolation-filters="sRGB">
+          <!-- Restrict ink to saturated red paper, leaving ivory, skin and translucent edges intact. -->
+          <feColorMatrix
+            in="SourceGraphic"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  8 -9.5 0 0 -.4"
+            result="inkMask"
+          />
+          <feColorMatrix
+            in="SourceGraphic"
+            values="1.02 0 0 0 .17  .85 0 0 0 .12  .56 0 0 0 .08  0 0 0 1 0"
+            result="tinted"
+          />
+          <feComposite in="tinted" in2="inkMask" operator="in" result="ink" />
+          <feComposite
+            in="SourceGraphic"
+            in2="inkMask"
+            operator="out"
+            result="paper"
+          />
+          <feComposite
+            in="ink"
+            in2="paper"
+            operator="arithmetic"
+            k2="1"
+            k3="1"
+          />
+        </filter>
+        <filter id="blue-fabric" color-interpolation-filters="sRGB">
+          <!-- Restrict ink to saturated red paper, leaving ivory, skin and translucent edges intact. -->
+          <feColorMatrix
+            in="SourceGraphic"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  9 -16 0 0 -.51"
+            result="inkMask"
+          />
+          <feColorMatrix
+            in="SourceGraphic"
+            values=".08 .92 0 0 0  .35 .65 0 0 0  .75 .25 0 0 0  0 0 0 1 0"
+            result="tinted"
+          />
+          <feComposite in="tinted" in2="inkMask" operator="in" result="ink" />
+          <feComposite
+            in="SourceGraphic"
+            in2="inkMask"
+            operator="out"
+            result="paper"
+          />
+          <feComposite
+            in="ink"
+            in2="paper"
+            operator="arithmetic"
+            k2="1"
+            k3="1"
+          />
+        </filter>
+        <filter id="green-paper" color-interpolation-filters="sRGB">
+          <!-- Restrict ink to saturated red paper, leaving ivory, skin and translucent edges intact. -->
+          <feColorMatrix
+            in="SourceGraphic"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 -12 0 0 -.95"
+            result="inkMask"
+          />
+          <feColorMatrix
+            in="SourceGraphic"
+            values=".1 .90 0 0 0  .5 .5 0 0 0  .36 .64 0 0 0  0 0 0 1 0"
+            result="tinted"
+          />
+          <feComposite in="tinted" in2="inkMask" operator="in" result="ink" />
+          <feComposite
+            in="SourceGraphic"
+            in2="inkMask"
+            operator="out"
+            result="paper"
+          />
+          <feComposite
+            in="ink"
+            in2="paper"
+            operator="arithmetic"
+            k2="1"
+            k3="1"
+          />
+        </filter>
+        <filter id="navy-garment" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            values=".24 0 0 0 -.09  .45 0 0 0 -.14  .67 0 0 0 -.16  0 0 0 1 0"
+          />
+        </filter>
+        <filter id="ivory-garment" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            values=".72 .12 0 0 .47  .68 .12 0 0 .43  .61 .12 0 0 .40  0 0 0 1 0"
+          />
+        </filter>
+        <filter id="walnut" color-interpolation-filters="sRGB">
+          <!-- Restrict ink to saturated red paper, leaving ivory, skin and translucent edges intact. -->
+          <feColorMatrix
+            in="SourceGraphic"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 -7 0 0 -0.7"
+            result="inkMask"
+          />
+          <feColorMatrix
+            in="SourceGraphic"
+            values=".62 .38 0 0 0  .28 .72 0 0 0  .12 .88 0 0 0  0 0 0 1 0"
+            result="tinted"
+          />
+          <feComposite in="tinted" in2="inkMask" operator="in" result="ink" />
+          <feComposite
+            in="SourceGraphic"
+            in2="inkMask"
+            operator="out"
+            result="paper"
+          />
+          <feComposite
+            in="ink"
+            in2="paper"
+            operator="arithmetic"
+            k2="1"
+            k3="1"
+          />
+        </filter>
+        <filter id="navy-ink" color-interpolation-filters="sRGB">
+          <!-- Restrict ink to saturated red paper, leaving ivory, skin and translucent edges intact. -->
+          <feColorMatrix
+            in="SourceGraphic"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 -7 0 0 -0.7"
+            result="inkMask"
+          />
+          <feColorMatrix
+            in="SourceGraphic"
+            values=".065 .935 0 0 0  .33 .67 0 0 0  .72 .28 0 0 0  0 0 0 1 0"
+            result="tinted"
+          />
+          <feComposite in="tinted" in2="inkMask" operator="in" result="ink" />
+          <feComposite
+            in="SourceGraphic"
+            in2="inkMask"
+            operator="out"
+            result="paper"
+          />
+          <feComposite
+            in="ink"
+            in2="paper"
+            operator="arithmetic"
+            k2="1"
+            k3="1"
+          />
+        </filter>
+        <filter id="navy-shoes" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            values=".15 0 0 0 0  .29 0 0 0 0  .47 0 0 0 0  0 0 0 1 0"
+          />
+        </filter>
+        <filter id="foil" color-interpolation-filters="sRGB">
+          <feFlood flood-color="#e4c383" />
+          <feComposite in2="SourceAlpha" operator="in" />
+        </filter>
+        <filter id="paper-tone-ivory" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values=".94 .06 0 0 0  0 1.30 -.30 0 0  .02 .68 .30 0 0  0 0 0 1 0"
+          ></feColorMatrix>
+        </filter>
+        <filter id="paper-tone-wine" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values=".99 .01 0 0 0  -.045 1.215 -.17 0 0  -.035 .70 .335 0 0  0 0 0 1 0"
+          ></feColorMatrix>
+        </filter>
+        <filter id="ceremony-tone-couple" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values=".91 .09 0 0 0  -.018 1.218 -.2 0 0  .015 .71 .275 0 0  0 0 0 1 0"
+          ></feColorMatrix>
+        </filter>
+        <filter id="ceremony-tone-road" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values=".62 .38 0 0 0  -.095 1.443 -.31 0 0  -.085 .945 .14 0 0  0 0 0 1 0"
+          ></feColorMatrix>
+        </filter>
+        <filter id="ceremony-tone-cream" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values=".88 .12 0 0 0  0 1.23 -.23 0 0  .06 .63 .31 0 0  0 0 0 1 0"
+          ></feColorMatrix>
+        </filter>
+      </defs>
+    </svg>
+    <main class="invitation-book">
+      <div
+        id="invitation"
+        class="invitation"
+        data-phase="welcome"
+        tabindex="-1"
+        aria-label="Thiệp cưới Minh Tuấn và Khánh Linh"
+      >
+        <div class="invitation-back" aria-hidden="true"></div>
+        <button
+          id="music-toggle"
+          class="music-toggle"
+          type="button"
+          data-action="music.toggle"
+          hidden=""
+          aria-label="Nhạc nền"
+          aria-pressed="false"
+          title="Bật nhạc"
+        >
+          <span aria-hidden="true">♫</span>
+        </button>
+        <audio
+          id="wedding-music"
+          preload="none"
+          loop=""
+          src="./assets/moi-duyen-vang.mp3"
+        ></audio>
+        <div class="quick-navigation" hidden="">
+          <button
+            class="quick-menu-toggle"
+            type="button"
+            aria-label="Chọn khối"
+            aria-expanded="false"
+            aria-controls="quick-menu"
+          >
+            <span class="quick-menu-icon" aria-hidden="true"
+              ><span></span><span></span><span></span
+            ></span>
+          </button>
+          <nav
+            id="quick-menu"
+            class="quick-menu"
+            aria-label="Chọn nhanh nội dung thiệp"
+            hidden=""
+          >
+            <button type="button" aria-controls="hero" aria-current="page">
+              Ảnh cưới
+            </button>
+            <button type="button" aria-controls="loi-moi">Lời mời</button>
+            <button type="button" aria-controls="gia-dinh">Gia đình</button>
+            <button type="button" aria-controls="thoi-gian-dia-diem">
+              Lễ cưới
+            </button>
+            <button type="button" aria-controls="thong-tin-tiec-cuoi">
+              Tiệc cưới
+            </button>
+            <button type="button" aria-controls="lich-trinh">Lịch trình</button>
+            <button type="button" aria-controls="album-anh">Album ảnh</button>
+            <button type="button" aria-controls="trang-phuc">Trang phục</button>
+            <button type="button" aria-controls="loi-chuc">Lời chúc</button>
+            <button type="button" aria-controls="xac-nhan-tham-du">
+              Xác nhận tham dự
+            </button>
+            <button type="button" aria-controls="qua-mung">Quà mừng</button>
+            <button type="button" aria-controls="loi-cam-on">Cảm ơn</button>
+          </nav>
+        </div>
+        <section
+          id="hero"
+          class="screen hero"
+          data-sheet=""
+          data-module="intro"
+          aria-label="Ảnh cưới"
+          aria-hidden="true"
+          inert=""
+        >
+          <header class="hero-meta">
+            <p>SAVE THE DATE</p>
+          </header>
+          <div class="portrait-display">
+            <figure class="portrait-mount">
+              <img
+                id="portrait"
+                data-hero=""
+                src="./assets/anh-cuoi.webp"
+                alt="Ảnh cưới cô dâu chú rể"
+                width="1024"
+                height="1536"
+                fetchpriority="high"
+                style="--portrait-position: 50% 49%; object-position: 50% 49%"
+                data-thiep-frame="point"
+              />
+            </figure>
+            <img
+              class="hero-joinery"
+              data-paper-tone=""
+              src="assets/632675d4426ced04.webp"
+              alt=""
+              width="960"
+              height="246"
+            />
+          </div>
+
+          <img
+            class="hero-engraving"
+            data-paper-tone=""
+            src="assets/f92bceedc4331887.webp"
+            alt=""
+          />
+          <h2
+            class="names hero-names"
+            tabindex="-1"
+            aria-label="Minh Tuấn và Khánh Linh"
+          >
+            <span data-name="first" data-groom="">Minh Tuấn</span>
+            <span data-name="second" data-bride="">Khánh Linh</span>
+          </h2>
+          <nav class="hero-actions" aria-label="Điều hướng thiệp">
+            <button
+              id="replay"
+              class="replay"
+              type="button"
+              aria-label="Xem lại hiệu ứng mở thiệp"
+            >
+              <svg
+                class="replay-icon"
+                viewBox="0 0 18 18"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M3.5 7A5.6 5.6 0 1 1 5 13.4M3.5 3.8v3.5H7"></path>
+              </svg>
+              Xem lại
+            </button>
+            <button
+              class="hero-next"
+              type="button"
+              data-page-step="1"
+              aria-controls="loi-moi"
+            >
+              Mở lời mời →
+            </button>
+          </nav>
+        </section>
+
+        <section
+          id="welcome"
+          class="screen welcome"
+          aria-label="Lời mời"
+          aria-hidden="false"
+        >
+          <div class="red-board" aria-hidden="true"></div>
+          <label class="theme-picker">
+            <select id="invitation-theme" aria-label="Màu thiệp">
+              <option value="forest">Xanh rừng</option>
+              <option value="la-ma">Xanh lá mạ</option>
+            </select>
+          </label>
+          <header class="spread-title">
+            <p class="eyebrow">Thiệp cưới</p>
+            <h1><span data-groom></span><em aria-hidden="true">&amp;</em><span data-bride></span></h1>
+          </header>
+          <div class="scene" style="">
+            <div class="card-shadow"></div>
+            <div class="paper-camera">
+              <div class="paper-hinge">
+                <div class="paper-lid">
+                  <div class="lid-face lid-outside" aria-hidden="true">
+                    <img
+                      class="cover-eave"
+                      src="assets/f92bceedc4331887.webp"
+                      alt=""
+                      fetchpriority="high"
+                    />
+                    <svg
+                      class="cover-rule cover-rule-top"
+                      viewBox="0 0 160 100"
+                      fill="none"
+                    >
+                      <path
+                        d="M1 99V12h24V1h134 M7 62V19h12V7h114 M13 13h10v10H13z"
+                      ></path>
+                    </svg>
+                    <svg
+                      class="cover-rule cover-rule-bottom"
+                      viewBox="0 0 160 100"
+                      fill="none"
+                    >
+                      <path
+                        d="M1 99V12h24V1h134 M7 62V19h12V7h114 M13 13h10v10H13z"
+                      ></path>
+                    </svg>
+                    <img
+                      class="cover-hy"
+                      src="assets/f45a1fb09a780840.svg"
+                      alt=""
+                      fetchpriority="high"
+                    />
+                  </div>
+                  <div class="floor-fold">
+                    <div class="paper-surface">
+                      <div class="paper-edge" aria-hidden="true">
+                        <div class="paper-edge-shadow"></div>
+                      </div>
+                      <div class="paper-floor" data-piece="de-nga">
+                        <svg
+                          class="floor-ink"
+                          viewBox="0 0 400 34"
+                          preserveAspectRatio="none"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path d="M9 7v23h382V7"></path>
+                          <path
+                            class="fine-line"
+                            d="M14 12v13h372V12M9 19h24v11m358-11h-24v11M14 12h12v13m360-13h-12v13"
+                          ></path>
+                        </svg>
+                      </div>
+                      <div class="paper-underlay" data-piece="bia-do"></div>
+                      <div class="hinge-crease"></div>
+                    </div>
+                    <div class="floor-shadow"></div>
+
+                    <div class="trays-layer">
+                      <div class="tray-fold tray-left">
+                        <img
+                          class="model tray-stand"
+                          data-piece="chan-mam-trai"
+                          src="assets/tray-stand.webp"
+                          alt=""
+                        />
+                        <img
+                          class="model tray-cover"
+                          data-piece="khan-mam-trai"
+                          src="assets/e67c9b8fec609c56.webp"
+                          alt=""
+                        />
+                      </div>
+                      <div class="tray-fold tray-right">
+                        <img
+                          class="model tray-stand"
+                          data-piece="chan-mam-phai"
+                          src="assets/tray-stand.webp"
+                          alt=""
+                        />
+                        <img
+                          class="model tray-cover"
+                          data-piece="khan-mam-phai"
+                          src="assets/e67c9b8fec609c56.webp"
+                          alt=""
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="paper-back">
+                  <header class="welcome-heading">
+                    <p class="eyebrow">Thiệp cưới</p>
+                    <h1
+                      class="names welcome-names"
+                      aria-label="Minh Tuấn và Khánh Linh"
+                    >
+                      <span data-name="first" data-groom="">Minh Tuấn</span>
+                      <span data-name="second" data-bride="">Khánh Linh</span>
+                    </h1>
+                  </header>
+                </div>
+                <div class="paper-props">
+                  <div class="couple-shadow" aria-hidden="true"></div>
+                  <div class="eave-hinge">
+                    <img
+                      class="model eave"
+                      data-piece="hien-nha"
+                      src="assets/45d73b6d83023a86.webp"
+                      alt=""
+                    />
+                  </div>
+                  <div class="couple-layer">
+                    <div class="figure-fold couple-fold">
+                      <div class="linked-couple">
+                        <img
+                          class="model veil"
+                          data-piece="voan"
+                          src="assets/veil.webp"
+                          alt=""
+                        />
+                        <img
+                          class="model bride-tail"
+                          data-piece="vat-ao-nga"
+                          src="assets/bride-tail.webp"
+                          alt=""
+                        />
+                        <img
+                          class="model groom-tail"
+                          data-piece="vat-ao-do"
+                          src="assets/groom-tail.webp"
+                          alt=""
+                        />
+                        <span
+                          class="model couple-hai couple-hai-bride couple-hai-bride-far"
+                          aria-hidden="true"
+                        ></span>
+                        <span
+                          class="model couple-hai couple-hai-bride couple-hai-bride-near"
+                          aria-hidden="true"
+                        ></span>
+                        <div class="couple-step couple-step-back">
+                          <img
+                            class="model couple-cuff"
+                            src="assets/4dd3c208691f4b9c.webp"
+                            width="760"
+                            height="1077"
+                            alt=""
+                          />
+                          <span
+                            class="model couple-hai couple-hai-back"
+                            aria-hidden="true"
+                          ></span>
+                        </div>
+                        <div class="couple-step couple-step-front">
+                          <img
+                            class="model couple-cuff"
+                            src="assets/4dd3c208691f4b9c.webp"
+                            width="760"
+                            height="1077"
+                            alt=""
+                          />
+                          <span
+                            class="model couple-hai couple-hai-front"
+                            aria-hidden="true"
+                          ></span>
+                        </div>
+                        <img
+                          class="model couple-cutout"
+                          src="assets/4dd3c208691f4b9c.webp"
+                          width="760"
+                          height="1077"
+                          alt=""
+                        />
+                        <img
+                          class="model couple-cutout bride-hair"
+                          src="assets/4dd3c208691f4b9c.webp"
+                          width="760"
+                          height="1077"
+                          alt=""
+                        />
+                      </div>
+                      <div class="entering-figure entering-bride">
+                        <img class="model veil" src="assets/veil.webp" alt="" />
+                        <div class="entering-pose">
+                          <span class="entering-foot far-foot"></span>
+                          <span class="entering-foot near-foot"></span>
+                          <img
+                            class="model entering-body"
+                            src="assets/64f81f0f1e0d7702.webp"
+                            width="512"
+                            height="1050"
+                            alt=""
+                          />
+                        </div>
+                      </div>
+                      <div class="entering-figure entering-groom">
+                        <div class="entering-pose">
+                          <span class="entering-foot far-foot"></span>
+                          <span class="entering-foot near-foot"></span>
+                          <img
+                            class="model entering-body"
+                            src="assets/ca406a5aa2570d1b.webp"
+                            width="400"
+                            height="1050"
+                            alt=""
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <time class="spread-date"></time>
+          <div class="guest-block">
+            <p class="eyebrow">Trân trọng kính mời</p>
+            <p id="guest" class="custom-guest-name">Quý khách</p>
+          </div>
+          <button
+            id="open"
+            class="open"
+            type="button"
+            aria-controls="hero"
+            data-action="invitation.start"
+          >
+            Mở thiệp
+            <svg viewBox="0 0 25 13" fill="none" aria-hidden="true">
+              <path d="M1 6.5h21.5m-6-5.25 6 5.25-6 5.25"></path>
+            </svg>
+          </button>
+        </section>
+        <div id="journey" class="journey journey-motion" hidden="">
+          <section
+            id="loi-moi"
+            data-module="invitation"
+            class="journey-page porch-page"
+            data-sheet=""
+            aria-labelledby="loi-moi-title"
+            hidden=""
+            inert=""
+          >
+            <header class="porch-copy">
+              <h2 id="loi-moi-title" class="eyebrow" tabindex="-1">
+                Trân trọng kính mời
+              </h2>
+              <p class="porch-guest" data-guest="">Quý khách</p>
+              <p class="porch-message">
+                Đến chung vui cùng gia đình trong ngày trọng đại này
+              </p>
+            </header>
+            <figure class="porch-art" aria-hidden="true">
+              <div class="porch-stage" data-gesture="">
+                <img
+                  class="porch-road"
+                  src="assets/6c65bc241218ef29.webp"
+                  alt=""
+                />
+                <div class="porch-lantern-glow"></div>
+                <img
+                  class="porch-eave"
+                  data-paper-tone=""
+                  src="assets/6a4a68a1313eaeb3.webp"
+                  alt=""
+                />
+                <div class="porch-door-light"></div>
+                <div class="porch-doorway">
+                  <img
+                    class="porch-jamb porch-jamb-left"
+                    src="assets/74b3ed78a4104906.webp"
+                    alt=""
+                  />
+                  <img
+                    class="porch-jamb porch-jamb-right"
+                    src="assets/74b3ed78a4104906.webp"
+                    alt=""
+                  />
+                  <img
+                    class="porch-lintel"
+                    src="assets/0ff382f077c3432a.webp"
+                    alt=""
+                  />
+                  <div class="porch-leaf">
+                    <img
+                      data-paper-tone="deep"
+                      src="assets/e70ae34fcd6b2e84.webp"
+                      alt=""
+                    />
+                  </div>
+                </div>
+                <img
+                  class="porch-lantern"
+                  data-paper-tone="deep"
+                  src="assets/d35a39081a5b839c.webp"
+                  alt=""
+                />
+                <img
+                  class="porch-couple"
+                  src="assets/433eafc0df4d923b.webp"
+                  alt=""
+                />
+              </div>
+            </figure>
+            <nav class="page-nav" aria-label="Trang lời mời">
+              <button type="button" data-page-step="-1" aria-controls="hero">
+                Ảnh cưới
+              </button>
+              <button type="button" data-page-step="1" aria-controls="gia-dinh">
+                Hai bên gia đình
+              </button>
+            </nav>
+          </section>
+
+          <section
+            id="gia-dinh"
+            data-module="families"
+            class="journey-page family-page"
+            data-sheet=""
+            aria-labelledby="gia-dinh-title"
+            hidden=""
+            inert=""
+          >
+            <h2 id="gia-dinh-title" class="family-title" tabindex="-1">
+              Hai bên gia đình
+            </h2>
+            <div class="family-house family-groom" data-side="groom">
+              <h3>Nhà trai</h3>
+              <p data-parent="groom.father">Nguyễn Văn Hải</p>
+              <p data-parent="groom.mother">Trần Thị Lan</p>
+              <p class="family-origin" data-parent="groom.hometown">Hà Nội</p>
+            </div>
+            <div class="procession-stage" data-gesture="" aria-hidden="true">
+              <img
+                class="procession-bank"
+                src="assets/d43163949b272c5e.webp"
+                alt=""
+                data-piece="nen-cau"
+              />
+              <div class="procession-road">
+                <img
+                  data-paper-tone="deep"
+                  src="assets/158f674eefe31760.webp"
+                  alt=""
+                  data-piece="loi-ruoc-01"
+                />
+                <img
+                  data-paper-tone="deep"
+                  src="assets/0045350fd4d39f5c.webp"
+                  alt=""
+                  data-piece="loi-ruoc-02"
+                />
+                <img
+                  data-paper-tone="deep"
+                  src="assets/69ad9e0603cce1b6.webp"
+                  alt=""
+                  data-piece="loi-ruoc-03"
+                />
+              </div>
+              <img
+                class="procession-scenery procession-home procession-home-left"
+                src="assets/f7cfcc38504dc3f3.webp"
+                alt=""
+                width="560"
+                height="415"
+                data-piece="nha-gai"
+              />
+              <img
+                class="procession-scenery procession-home procession-home-right"
+                src="assets/0a681b7d3adde724.webp"
+                alt=""
+                width="580"
+                height="441"
+                data-piece="nha-trai"
+              />
+              <img
+                class="procession-scenery procession-trees procession-tree-left"
+                src="assets/journey/cau-nha-gai.webp"
+                alt=""
+                width="219"
+                height="452"
+                data-piece="cau-nha-gai"
+              />
+              <img
+                class="procession-scenery procession-trees procession-tree-right"
+                src="assets/journey/cau-nha-trai.webp"
+                alt=""
+                width="253"
+                height="478"
+                data-piece="cau-nha-trai"
+              />
+              <img
+                class="procession-scenery procession-bridge"
+                src="assets/a060d5a2224074c5.webp"
+                alt=""
+                width="600"
+                height="175"
+                data-piece="cau-vom"
+              />
+              <div class="procession-group">
+                <span class="procession-shadow"></span>
+                <img
+                  class="carrier carrier-back"
+                  src="assets/d838128850ed8b7d.webp"
+                  alt=""
+                  data-piece="nguoi-khieng-sau"
+                />
+                <div class="palanquin-group">
+                  <img
+                    class="palanquin-pole"
+                    data-paper-tone="deep"
+                    src="assets/journey/don-khieng.webp"
+                    alt=""
+                    data-piece="don-khieng"
+                  />
+                  <div class="palanquin-cabin">
+                    <img
+                      class="palanquin"
+                      data-paper-tone="deep"
+                      src="assets/71e5d732b536caa2.webp"
+                      alt=""
+                      width="430"
+                      height="480"
+                      data-piece="kieu-cuoi"
+                    />
+                    <img
+                      class="palanquin-curtain curtain-left"
+                      src="assets/d2c0e57a01eb0476.webp"
+                      alt=""
+                      data-piece="rem-trai"
+                    />
+                    <img
+                      class="palanquin-curtain curtain-right"
+                      src="assets/554c755c617eb70c.webp"
+                      alt=""
+                      data-piece="rem-phai"
+                    />
+                  </div>
+                </div>
+                <img
+                  class="carrier carrier-front"
+                  src="assets/6b8da86f64af8676.webp"
+                  alt=""
+                  data-piece="nguoi-khieng-truoc"
+                />
+              </div>
+            </div>
+            <div class="family-house family-bride" data-side="bride">
+              <h3>Nhà gái</h3>
+              <p data-parent="bride.father">Trần Quốc Bảo</p>
+              <p data-parent="bride.mother">Lê Thị Hương</p>
+              <p class="family-origin" data-parent="bride.hometown">
+                Hải Phòng
+              </p>
+            </div>
+            <nav class="page-nav" aria-label="Trang hai bên gia đình">
+              <button type="button" data-page-step="-1" aria-controls="loi-moi">
+                Lời mời
+              </button>
+              <button
+                type="button"
+                data-page-step="1"
+                aria-controls="thoi-gian-dia-diem"
+              >
+                Thời gian &amp; địa điểm
+              </button>
+            </nav>
+          </section>
+          <section
+            id="thoi-gian-dia-diem"
+            data-module="venues"
+            class="journey-page wedding-event ceremony-page"
+            data-sheet=""
+            data-event="ceremony"
+            aria-labelledby="ceremony-title"
+            hidden=""
+            inert=""
+          >
+            <h2 id="ceremony-title" class="event-title" tabindex="-1">
+              Thời gian &amp; địa điểm
+            </h2>
+            <div class="event-tabs" role="tablist" aria-label="Chọn nhà làm lễ">
+              <button
+                id="ceremony-groom"
+                type="button"
+                role="tab"
+                aria-controls="ceremony-details"
+                aria-selected="true"
+                data-house="groom"
+                data-venue-side="groom"
+                tabindex="0"
+              >
+                Nhà trai</button
+              ><button
+                id="ceremony-bride"
+                type="button"
+                role="tab"
+                aria-controls="ceremony-details"
+                aria-selected="false"
+                tabindex="-1"
+                data-house="bride"
+                data-venue-side="bride"
+              >
+                Nhà gái
+              </button>
+            </div>
+            <div
+              id="ceremony-details"
+              class="event-details"
+              role="tabpanel"
+              aria-labelledby="ceremony-groom"
+            >
+              <div class="ceremony-date event-when">
+                <p class="ceremony-kind" data-event-field="title">
+                  Lễ thành hôn
+                </p>
+                <div class="ceremony-date-set">
+                  <time class="ceremony-day" data-event-field="day">24</time>
+                  <div class="ceremony-date-info">
+                    <p data-event-field="weekday">Chủ nhật</p>
+                    <p data-event-field="month">Tháng 10 · 2027</p>
+                    <time data-event-field="hour">09:00</time>
+                  </div>
+                </div>
+              </div>
+              <div class="ceremony-art event-art" aria-hidden="true">
+                <svg
+                  class="event-eave"
+                  viewBox="0 0 209 647"
+                  width="209"
+                  height="647"
+                >
+                  <image
+                    href="assets/d942ff0b7e846f23.webp"
+                    width="209"
+                    height="647"
+                    filter="url(#green-paper)"
+                  ></image>
+                </svg>
+                <svg
+                  class="event-road ceremony-road"
+                  viewBox="0 0 670 156"
+                  width="670"
+                  height="156"
+                  preserveAspectRatio="none"
+                  data-fold-road=""
+                >
+                  <image
+                    href="assets/e7f11e91b17974b9.webp"
+                    width="670"
+                    height="156"
+                    filter="url(#green-paper)"
+                  ></image>
+                </svg>
+                <div class="event-couple">
+                  <svg
+                    class="event-veil"
+                    viewBox="0 0 534 456"
+                    width="534"
+                    height="456"
+                  >
+                    <image
+                      href="assets/events/voan.webp"
+                      width="534"
+                      height="456"
+                      filter="url(#ceremony-tone-cream)"
+                    ></image>
+                  </svg>
+                  <svg
+                    class="event-figures"
+                    viewBox="0 0 631 565"
+                    width="631"
+                    height="565"
+                  >
+                    <defs>
+                      <filter
+                        id="ceremony-sleeve-feather"
+                        x="-10%"
+                        y="-10%"
+                        width="120%"
+                        height="120%"
+                      >
+                        <feGaussianBlur stdDeviation="4"></feGaussianBlur>
+                      </filter>
+                      <mask
+                        id="ceremony-sleeve-mask"
+                        maskUnits="userSpaceOnUse"
+                        x="208"
+                        y="145"
+                        width="100"
+                        height="228"
+                      >
+                        <path
+                          fill="white"
+                          filter="url(#ceremony-sleeve-feather)"
+                          d="M226 160 Q249 148 268 158 Q286 171 283 197 L280 254 L288 344 Q284 361 253 358 L226 322 L218 262 L219 193 Z"
+                        ></path>
+                      </mask>
+                    </defs>
+                    <g filter="url(#blue-fabric)">
+                      <image
+                        href="assets/aefba078b05cb5f0.webp"
+                        width="631"
+                        height="565"
+                      ></image>
+                      <image
+                        href="assets/1d6c2abb0a3a26a2.webp"
+                        x="208"
+                        y="145"
+                        width="100"
+                        height="228"
+                        mask="url(#ceremony-sleeve-mask)"
+                      ></image>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="event-place">
+                <h3 data-event-field="venue" hidden=""></h3>
+                <p data-event-field="address">
+                  Số 12 phố Minh Họa, Thanh Xuân, Hà Nội
+                </p>
+                <a
+                  class="event-directions"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-event-directions=""
+                  href="https://maps.google.com/?q=21.0000,105.8000"
+                  data-action="map.open.groom"
+                >
+                  <span>Xem đường đi</span>
+                  <svg
+                    viewBox="0 0 20 12"
+                    width="20"
+                    height="12"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1 6h17m-5-4 5 4-5 4"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <nav class="page-nav" aria-label="Trang thời gian và địa điểm">
+              <button
+                type="button"
+                data-page-step="-1"
+                aria-controls="gia-dinh"
+              >
+                Hai bên gia đình
+              </button>
+              <button
+                type="button"
+                data-page-step="1"
+                aria-controls="thong-tin-tiec-cuoi"
+              >
+                Thông tin tiệc cưới
+              </button>
+            </nav>
+          </section>
+
+          <section
+            id="thong-tin-tiec-cuoi"
+            data-module="venues"
+            class="journey-page wedding-event reception-page"
+            data-sheet=""
+            data-event="reception"
+            aria-labelledby="reception-title"
+            hidden=""
+            inert=""
+          >
+            <h2 id="reception-title" class="event-title" tabindex="-1">
+              Thông tin tiệc cưới
+            </h2>
+            <p class="reception-invite">Trân trọng kính mời</p>
+            <div
+              class="event-tabs"
+              role="tablist"
+              aria-label="Chọn nhà đãi tiệc"
+            >
+              <button
+                id="reception-groom"
+                type="button"
+                role="tab"
+                aria-controls="reception-details"
+                aria-selected="true"
+                data-house="groom"
+                data-reception-side="groom"
+                tabindex="0"
+              >
+                Nhà trai</button
+              ><button
+                id="reception-bride"
+                type="button"
+                role="tab"
+                aria-controls="reception-details"
+                aria-selected="false"
+                tabindex="-1"
+                data-house="bride"
+                data-reception-side="bride"
+              >
+                Nhà gái
+              </button>
+            </div>
+            <div
+              id="reception-details"
+              class="event-details"
+              role="tabpanel"
+              aria-labelledby="reception-groom"
+            >
+              <div class="reception-date event-when">
+                <div class="reception-calendar">
+                  <p class="reception-weekday" data-event-field="weekday">
+                    Chủ nhật
+                  </p>
+                  <time class="reception-calendar-date" data-event-field="date"
+                    >24.10.2027</time
+                  >
+                  <p class="reception-lunar" data-event-field="lunar">
+                    Nhằm ngày 25 tháng 9 năm Đinh Mùi
+                  </p>
+                </div>
+                <time class="reception-hour" data-event-field="hour"
+                  >11:00</time
+                >
+              </div>
+              <div class="reception-art event-art" aria-hidden="true">
+                <img
+                  class="reception-backdrop"
+                  src="assets/3af82ee9cf3fbade.webp"
+                  alt=""
+                  width="1250"
+                  height="307"
+                />
+                <div class="reception-banquet">
+                  <img
+                    class="banquet-legs"
+                    data-paper-tone="deep"
+                    src="assets/a6fb22b4f48766ec.webp"
+                    alt=""
+                    width="383"
+                    height="334"
+                  />
+                  <img
+                    class="banquet-tabletop"
+                    data-paper-tone="deep"
+                    src="assets/00b347e2a585277a.webp"
+                    alt=""
+                    width="880"
+                    height="322"
+                  />
+                  <img
+                    class="banquet-card"
+                    src="assets/b89c538b7ac129c8.webp"
+                    alt=""
+                    width="430"
+                    height="194"
+                  />
+                  <img
+                    class="banquet-setting banquet-setting-left"
+                    src="assets/508953f1cfecc7bd.webp"
+                    alt=""
+                    width="430"
+                    height="226"
+                  />
+                  <img
+                    class="banquet-setting banquet-setting-right"
+                    src="assets/03618c2ff761404f.webp"
+                    alt=""
+                    width="430"
+                    height="217"
+                  />
+                </div>
+              </div>
+              <div class="event-place">
+                <h3 data-event-field="venue">Trung tâm tiệc cưới Ánh Dương</h3>
+                <p data-event-field="address">
+                  Số 12 phố Minh Họa, Thanh Xuân, Hà Nội
+                </p>
+                <a
+                  class="event-directions"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-event-directions=""
+                  href="https://maps.google.com/?q=21.0000,105.8000"
+                  data-action="map.open.groom"
+                >
+                  <span>Xem đường đi</span>
+                  <svg
+                    viewBox="0 0 20 12"
+                    width="20"
+                    height="12"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1 6h17m-5-4 5 4-5 4"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <nav class="page-nav" aria-label="Trang thông tin tiệc cưới">
+              <button
+                type="button"
+                data-page-step="-1"
+                aria-controls="thoi-gian-dia-diem"
+              >
+                Thời gian &amp; địa điểm
+              </button>
+              <button
+                type="button"
+                data-page-step="1"
+                aria-controls="lich-trinh"
+              >
+                Lịch trình
+              </button>
+            </nav>
+          </section>
+          <section
+            id="lich-trinh"
+            data-module="schedules"
+            class="journey-page story-page schedule-page"
+            data-sheet=""
+            data-schedule=""
+            aria-labelledby="schedule-title"
+            hidden=""
+            inert=""
+          >
+            <header class="schedule-heading">
+              <h2 id="schedule-title" class="story-title" tabindex="-1">
+                Lịch trình ngày vui
+              </h2>
+            </header>
+            <div
+              class="event-tabs schedule-tabs"
+              role="tablist"
+              aria-label="Chọn lịch trình"
+            >
+              <button
+                id="schedule-groom"
+                type="button"
+                role="tab"
+                aria-controls="schedule-details"
+                aria-selected="true"
+                data-house="groom"
+                data-schedule-side="groom"
+                tabindex="0"
+              >
+                Nhà trai</button
+              ><button
+                id="schedule-bride"
+                type="button"
+                role="tab"
+                aria-controls="schedule-details"
+                aria-selected="false"
+                tabindex="-1"
+                data-house="bride"
+                data-schedule-side="bride"
+              >
+                Nhà gái
+              </button>
+            </div>
+            <div
+              id="schedule-details"
+              class="schedule-details"
+              role="tabpanel"
+              aria-labelledby="schedule-groom"
+            >
+              <ol class="schedule-rows">
+                <li data-schedule-row="">
+                  <time>09:00</time><span>Đón khách</span>
+                </li>
+                <li data-schedule-row="">
+                  <time>09:30</time><span>Lễ ăn hỏi</span>
+                </li>
+                <li data-schedule-row="">
+                  <time>10:00</time><span>Lễ gia tiên</span>
+                </li>
+                <li data-schedule-row="">
+                  <time>10:30</time><span>Chụp ảnh lưu niệm</span>
+                </li>
+                <li data-schedule-row="">
+                  <time>11:00</time><span>Tiệc thân mật</span>
+                </li>
+              </ol>
+            </div>
+            <div class="schedule-art" aria-hidden="true">
+              <div class="schedule-arm schedule-bride">
+                <img
+                  class="reach-paper reach-bride"
+                  data-paper-tone=""
+                  src="assets/0c2935df6833a59b.webp"
+                  alt=""
+                />
+                <img
+                  class="sleeve-paper sleeve-bride"
+                  data-paper-tone=""
+                  src="assets/437b30a899e992db.webp"
+                  alt=""
+                />
+              </div>
+              <div class="schedule-arm schedule-groom">
+                <img
+                  class="reach-paper reach-groom"
+                  data-paper-tone=""
+                  src="assets/c2705bef85a93bb0.webp"
+                  alt=""
+                />
+                <img
+                  class="sleeve-paper sleeve-groom"
+                  data-paper-tone="deep"
+                  src="assets/bf718fb424edab66.webp"
+                  alt=""
+                />
+              </div>
+              <img
+                class="clasp-paper"
+                data-paper-tone=""
+                src="assets/a54421965d5c3b01.webp"
+                alt=""
+              />
+              <img
+                class="clasp-paper clasp-in-cuff clasp-in-groom-cuff"
+                data-paper-tone=""
+                src="assets/a54421965d5c3b01.webp"
+                alt=""
+              />
+              <img
+                class="clasp-paper clasp-in-cuff clasp-in-bride-cuff"
+                data-paper-tone=""
+                src="assets/a54421965d5c3b01.webp"
+                alt=""
+              />
+            </div>
+            <nav class="page-nav" aria-label="Trang lịch trình ngày vui">
+              <button
+                type="button"
+                data-page-step="-1"
+                aria-controls="thong-tin-tiec-cuoi"
+              >
+                Tiệc cưới
+              </button>
+              <button
+                type="button"
+                data-page-step="1"
+                aria-controls="album-anh"
+              >
+                Album ảnh
+              </button>
+            </nav>
+          </section>
+
+          <section
+            id="album-anh"
+            data-module="gallery"
+            class="journey-page story-page album-page"
+            data-sheet=""
+            aria-labelledby="album-title"
+            hidden=""
+            inert=""
+          >
+            <h2 id="album-title" class="story-title album-title" tabindex="-1">
+              Album ảnh
+            </h2>
+            <div class="album-mount">
+              <div class="album-print">
+                <button class="main-photo" type="button" data-album-photo="0">
+                  <img
+                    src="./assets/story/anh-01.webp"
+                    width="1040"
+                    height="1300"
+                    alt="Cùng bước qua ngưỡng cửa"
+                  />
+                </button>
+                <img
+                  class="photo-corner corner-top"
+                  data-paper-tone=""
+                  src="assets/66cbd172542e4a2a.webp"
+                  alt=""
+                />
+                <img
+                  class="photo-corner corner-bottom"
+                  data-paper-tone=""
+                  src="assets/66cbd172542e4a2a.webp"
+                  alt=""
+                />
+              </div>
+              <div class="album-strip" data-count="4">
+                <button class="album-tile" type="button" data-album-photo="1">
+                  <img src="./assets/story/anh-02.webp" alt="Cười bên nhau" />
+                </button>
+                <button class="album-tile" type="button" data-album-photo="2">
+                  <img
+                    src="./assets/story/anh-03.webp"
+                    alt="Khoảnh khắc trao nhẫn"
+                  />
+                </button>
+                <button class="album-tile" type="button" data-album-photo="3">
+                  <img
+                    src="./assets/story/anh-04.webp"
+                    alt="Dạo bước qua sân"
+                  />
+                </button>
+                <button class="album-tile" type="button" data-album-photo="4">
+                  <img
+                    src="./assets/story/anh-05.webp"
+                    alt="Nắm tay bước vào nhà"
+                  />
+                </button>
+              </div>
+              <button
+                class="album-more"
+                id="albumMore"
+                type="button"
+                data-album-photo="5"
+                data-action="gallery.open"
+              >
+                Xem thêm ảnh <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <nav class="page-nav" aria-label="Trang album ảnh">
+              <button
+                type="button"
+                data-page-step="-1"
+                aria-controls="lich-trinh"
+              >
+                Lịch trình
+              </button>
+              <button
+                type="button"
+                data-page-step="1"
+                aria-controls="trang-phuc"
+              >
+                Trang phục
+              </button>
+            </nav>
+          </section>
+          <section
+            id="trang-phuc"
+            data-module="dressCode"
+            class="journey-page story-page dress-page"
+            data-sheet=""
+            aria-labelledby="dress-title"
+            hidden=""
+            inert=""
+          >
+            <header class="guest-heading dress-heading">
+              <h2 id="dress-title" class="story-title" tabindex="-1">
+                Trang phục dự tiệc
+              </h2>
+              <p>
+                Một vài sắc màu gợi ý để chúng ta<br />có những bộ ảnh tuyệt vời
+                hơn.
+              </p>
+            </header>
+            <div class="dress-palette">
+              <span class="dress-hy" aria-hidden="true"></span>
+              <h3 id="dress-palette-title">Gợi ý sắc màu</h3>
+              <ul
+                aria-labelledby="dress-palette-title"
+                class="dress-swatches"
+                style="
+                  grid-template-columns: repeat(5, minmax(0px, 1fr));
+                  justify-content: center;
+                "
+              ></ul>
+            </div>
+            <p class="dress-note">
+              Bạn cứ chọn trang phục khiến mình<br />thoải mái và tự tin nhất
+              nhé!
+            </p>
+            <div class="dress-art" aria-hidden="true">
+              <img
+                class="dress-garment dress-garment-mens"
+                src="assets/a3b2738934b489db.webp"
+                alt=""
+                width="416"
+                height="760"
+              />
+              <img
+                class="dress-garment dress-garment-womens"
+                data-paper-tone="deep"
+                src="assets/0466a03c71466a8e.webp"
+                alt=""
+                width="411"
+                height="760"
+              />
+            </div>
+            <nav class="page-nav" aria-label="Trang phục dự tiệc">
+              <button
+                type="button"
+                data-page-step="-1"
+                aria-controls="album-anh"
+              >
+                Album ảnh
+              </button>
+              <button type="button" data-page-step="1" aria-controls="loi-chuc">
+                Lời chúc
+              </button>
+            </nav>
+          </section>
+
+          <section
+            id="loi-chuc"
+            data-module="wishes"
+            class="journey-page story-page wish-page"
+            data-sheet=""
+            aria-labelledby="wish-title"
+            hidden=""
+            inert=""
+          >
+            <header class="guest-heading wish-heading">
+              <h2 id="wish-title" class="story-title" tabindex="-1">
+                Lời chúc dành cho chúng mình
+              </h2>
+            </header>
+            <div class="wish-composer"></div>
+            <div class="wish-content">
+              <div class="wish-stage">
+                <img
+                  class="wish-board-art"
+                  data-paper-tone="deep"
+                  src="assets/8b5891207f761211.webp"
+                  alt=""
+                  width="1024"
+                  height="820"
+                />
+                <div class="wish-paper">
+                  <figure
+                    class="wish-card wish-empty"
+                    data-wish-swipe=""
+                    aria-label="Tờ lời chúc"
+                    tabindex="0"
+                  >
+                    <div class="wish-note">
+                      <span class="wish-quote-mark" aria-hidden="true">“</span>
+                      <blockquote id="wish-copy">
+                        Hãy gửi những lời chúc tốt đẹp nhất tới cô dâu chú rể
+                        nhé!
+                      </blockquote>
+                    </div>
+                    <figcaption id="wish-author"></figcaption>
+                  </figure>
+                </div>
+                <div class="wish-writing" aria-hidden="true">
+                  <svg class="wish-ink" viewBox="0 0 32 32">
+                    <path d="M2 5H14" pathLength="1"></path>
+                    <path d="M8 2V9M3 9H13" pathLength="1"></path>
+                    <path d="M4 12H12V16H4Z" pathLength="1"></path>
+                    <path d="M5 18L6 21M11 18L10 21" pathLength="1"></path>
+                    <path d="M1 22H15" pathLength="1"></path>
+                    <path d="M4 25H12V30H4Z" pathLength="1"></path>
+                    <path d="M18 5H30" pathLength="1"></path>
+                    <path d="M24 2V9M19 9H29" pathLength="1"></path>
+                    <path d="M20 12H28V16H20Z" pathLength="1"></path>
+                    <path d="M21 18L22 21M27 18L26 21" pathLength="1"></path>
+                    <path d="M17 22H31" pathLength="1"></path>
+                    <path d="M20 25H28V30H20Z" pathLength="1"></path>
+                  </svg>
+                  <img
+                    class="wish-brush"
+                    src="assets/cedbb54e029a84cb.webp"
+                    alt=""
+                    width="720"
+                    height="595"
+                  />
+                </div>
+              </div>
+              <div class="wish-actions">
+                <div
+                  class="wish-controls"
+                  aria-label="Chọn lời chúc"
+                  role="group"
+                  hidden=""
+                >
+                  <button
+                    class="wish-arrow"
+                    type="button"
+                    data-wish-shift="-1"
+                    aria-label="Lời chúc trước"
+                  >
+                    ←
+                  </button>
+                  <div class="wish-pages"></div>
+                  <button
+                    class="wish-arrow"
+                    type="button"
+                    data-wish-shift="1"
+                    aria-label="Lời chúc sau"
+                  >
+                    →
+                  </button>
+                </div>
+                <button
+                  class="wish-open"
+                  type="button"
+                  aria-controls="wish-dialog"
+                  data-action="wishes.open"
+                >
+                  Gửi lời chúc
+                </button>
+              </div>
+            </div>
+            <p id="wish-status" class="guest-status" role="status"></p>
+            <nav class="page-nav" aria-label="Trang lời chúc">
+              <button
+                type="button"
+                data-page-step="-1"
+                aria-controls="trang-phuc"
+              >
+                Trang phục
+              </button>
+              <button
+                type="button"
+                data-page-step="1"
+                aria-controls="xac-nhan-tham-du"
+              >
+                Xác nhận tham dự
+              </button>
+            </nav>
+          </section>
+
+          <section
+            id="xac-nhan-tham-du"
+            data-module="rsvp"
+            class="journey-page story-page reply-page"
+            data-sheet=""
+            aria-labelledby="reply-title"
+            hidden=""
+            inert=""
+          >
+            <header class="guest-heading reply-heading">
+              <h2 id="reply-title" class="story-title" tabindex="-1">
+                Xác nhận tham dự
+              </h2>
+              <p>Bạn sẽ tham dự lễ cưới chứ?</p>
+            </header>
+            <div class="reply-panel">
+              <form
+                class="reply-form rsvp-live-form"
+                id="rsvpForm"
+                data-form="rsvp"
+              >
+                <fieldset class="reply-options">
+                  <legend class="reply-visually-hidden">Tham dự lễ cưới</legend>
+                  <label
+                    ><input
+                      type="radio"
+                      name="response"
+                      value="yes"
+                      checked=""
+                      required=""
+                    />
+                    Sẽ tham dự</label
+                  >
+                  <label
+                    ><input type="radio" name="response" value="no" /> Xin phép
+                    vắng</label
+                  >
+                </fieldset>
+                <div
+                  class="reply-message"
+                  data-thiep-party-field=""
+                  style="
+                    display: grid;
+                    flex-flow: row;
+                    align-items: normal;
+                    justify-content: normal;
+                    gap: 5.6px;
+                    margin: 0px;
+                    padding: 0px;
+                    font-family: &quot;Bon Voyage&quot;, Georgia, serif;
+                    font-size: 16px;
+                    font-weight: 400;
+                    font-style: normal;
+                    line-height: normal;
+                    letter-spacing: normal;
+                    text-transform: none;
+                    text-align: start;
+                    color: var(--ink);
+                    border-width: 0px;
+                    border-style: none;
+                    border-color: var(--ink);
+                    border-radius: 0px;
+                    background-color: rgba(0, 0, 0, 0);
+                    box-shadow: none;
+                    text-shadow: none;
+                    max-width: none;
+                    box-sizing: border-box;
+                  "
+                >
+                  <label
+                    for="thiep-party-size"
+                    style="
+                      display: block;
+                      flex-flow: row;
+                      align-items: normal;
+                      justify-content: normal;
+                      gap: normal;
+                      margin: 0px;
+                      padding: 0px;
+                      font-family: &quot;Bon Voyage&quot;, Georgia, serif;
+                      font-size: 16.5293px;
+                      font-weight: 400;
+                      font-style: normal;
+                      line-height: 19.8352px;
+                      letter-spacing: normal;
+                      text-transform: none;
+                      text-align: start;
+                      color: var(--ink);
+                      border-width: 0px;
+                      border-style: none;
+                      border-color: var(--ink);
+                      border-radius: 0px;
+                      background-color: rgba(0, 0, 0, 0);
+                      box-shadow: none;
+                      text-shadow: none;
+                      max-width: none;
+                      box-sizing: border-box;
+                    "
+                    >Số người tham dự
+                    <span
+                      style="
+                        display: inline;
+                        flex-flow: row;
+                        align-items: normal;
+                        justify-content: normal;
+                        gap: normal;
+                        margin: 0px;
+                        padding: 0px;
+                        font-family: &quot;Bon Voyage&quot;, Georgia, serif;
+                        font-size: 15.207px;
+                        font-weight: 400;
+                        font-style: italic;
+                        line-height: 18.2483px;
+                        letter-spacing: normal;
+                        text-transform: none;
+                        text-align: start;
+                        color: var(--ink);
+                        border-width: 0px;
+                        border-style: none;
+                        border-color: var(--ink);
+                        border-radius: 0px;
+                        background-color: rgba(0, 0, 0, 0);
+                        box-shadow: none;
+                        text-shadow: none;
+                        max-width: none;
+                        box-sizing: border-box;
+                      "
+                      >(tính cả bạn)</span
+                    ></label
+                  >
+                  <select
+                    name="thiepPartySize"
+                    id="thiep-party-size"
+                    style="
+                      display: block;
+                      flex-flow: row;
+                      align-items: normal;
+                      justify-content: normal;
+                      gap: normal;
+                      margin: 0px;
+                      padding: 6.95078px 34px 6.95078px 9.55732px;
+                      font-family: &quot;Bon Voyage&quot;, Georgia, serif;
+                      font-size: 17.377px;
+                      font-weight: 400;
+                      font-style: normal;
+                      line-height: 21.7212px;
+                      letter-spacing: normal;
+                      text-transform: none;
+                      text-align: start;
+                      color: var(--ink);
+                      border-width: 1px;
+                      border-style: solid;
+                      border-color: var(--line-medium);
+                      border-radius: 4.8px;
+                      background-color: color(srgb 1 0.980392 0.945098 / 0.32);
+                      box-shadow: none;
+                      text-shadow: none;
+                      max-width: none;
+                      box-sizing: border-box;
+                      width: 100%;
+                      height: auto;
+                      min-height: 0px;
+                      background-image: url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'12'%20height%3D'8'%20viewBox%3D'0%200%2012%208'%3E%3Cpath%20d%3D'M1%201.5l5%205%205-5'%20fill%3D'none'%20stroke%3D'%23234f40'%20stroke-width%3D'1.6'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E&quot;);
+                      background-repeat: no-repeat;
+                      background-position: right 12px center;
+                    "
+                  >
+                    <option value="1" selected="">1 người</option>
+                    <option value="2">2 người</option>
+                    <option value="3">3 người</option>
+                    <option value="4">4 người</option>
+                    <option value="5">5 người</option>
+                    <option value="6">6 người</option>
+                    <option value="7">7 người</option>
+                    <option value="8">8 người</option>
+                    <option value="9">9 người</option>
+                    <option value="10">10 người</option>
+                  </select>
+                </div>
+                <div class="reply-message" id="rsvpMessageField">
+                  <label for="reply-message"
+                    >Lời nhắn <span>(không bắt buộc)</span></label
+                  >
+                  <textarea
+                    id="reply-message"
+                    name="message"
+                    rows="2"
+                    maxlength="300"
+                  ></textarea>
+                </div>
+                <button
+                  class="reply-submit"
+                  type="submit"
+                  data-action="rsvp.submit"
+                >
+                  Gửi hồi đáp
+                </button>
+              </form>
+              <p
+                class="reply-feedback"
+                id="rsvpStatus"
+                role="status"
+                data-thiep-rsvp-status=""
+              ></p>
+            </div>
+            <div class="reply-scene" aria-hidden="true">
+              <div class="reply-art">
+                <div class="reply-house">
+                  <img
+                    class="reply-eave"
+                    data-paper-tone=""
+                    src="assets/45d73b6d83023a86.webp"
+                    alt=""
+                    width="636"
+                    height="1050"
+                  />
+                  <div class="reply-lantern">
+                    <img
+                      class="reply-lantern-paper"
+                      data-paper-tone="deep"
+                      src="assets/f000461a3d0305d6.webp"
+                      alt=""
+                      width="440"
+                      height="860"
+                    />
+                    <img
+                      class="reply-lantern-hy"
+                      src="assets/f45a1fb09a780840.svg"
+                      alt=""
+                    />
+                  </div>
+                </div>
+                <div class="reply-ground">
+                  <img
+                    class="reply-road"
+                    src="assets/1e869ce0f771b5ff.webp"
+                    alt=""
+                    width="1100"
+                    height="157"
+                  />
+                  <img
+                    class="reply-porch-step"
+                    data-paper-tone=""
+                    src="assets/813d39eeecb87440.webp"
+                    alt=""
+                    width="893"
+                    height="117"
+                  />
+                </div>
+                <img
+                  class="reply-figures reply-guests"
+                  src="assets/8212be7aa8935a79.webp"
+                  alt=""
+                  width="431"
+                  height="686"
+                />
+                <img
+                  class="reply-figures reply-couple"
+                  src="assets/bde236f7e347ffb7.webp"
+                  alt=""
+                  width="587"
+                  height="672"
+                />
+              </div>
+            </div>
+            <nav class="page-nav" aria-label="Trang xác nhận tham dự">
+              <button
+                type="button"
+                data-page-step="-1"
+                aria-controls="loi-chuc"
+              >
+                Lời chúc
+              </button>
+              <button type="button" data-page-step="1" aria-controls="qua-mung">
+                Quà mừng
+              </button>
+            </nav>
+          </section>
+
+          <section
+            id="qua-mung"
+            data-module="gift"
+            class="journey-page story-page gift-page"
+            data-sheet=""
+            aria-labelledby="gift-title"
+            hidden=""
+            inert=""
+          >
+            <header class="guest-heading gift-heading">
+              <h2 id="gift-title" class="story-title" tabindex="-1">
+                Quà mừng cưới
+              </h2>
+              <p>Thông tin nhận quà mừng của hai gia đình.</p>
+            </header>
+            <div class="gift-envelopes" id="gifts" data-count="2">
+              <button
+                class="gift-envelope"
+                type="button"
+                data-gift-side="groom"
+                data-action="gift.open.groom"
+                aria-label="Mở phong bì nhà trai"
+                aria-haspopup="dialog"
+                aria-controls="gift-dialog"
+              >
+                <span>Nhà trai</span>
+                <img
+                  data-paper-tone="deep"
+                  src="assets/b0abb8961184f671.webp"
+                  width="400"
+                  height="719"
+                  alt=""
+                /></button
+              ><button
+                class="gift-envelope"
+                type="button"
+                data-gift-side="bride"
+                data-action="gift.open.bride"
+                aria-label="Mở phong bì nhà gái"
+                aria-haspopup="dialog"
+                aria-controls="gift-dialog"
+              >
+                <span>Nhà gái</span>
+                <img
+                  data-paper-tone=""
+                  src="assets/155be08f15d39f45.webp"
+                  width="412"
+                  height="716"
+                  alt=""
+                />
+              </button>
+            </div>
+            <nav class="page-nav" aria-label="Trang quà mừng cưới">
+              <button
+                type="button"
+                data-page-step="-1"
+                aria-controls="xac-nhan-tham-du"
+              >
+                Xác nhận tham dự
+              </button>
+              <button
+                type="button"
+                data-page-step="1"
+                aria-controls="loi-cam-on"
+              >
+                Cảm ơn
+              </button>
+            </nav>
+          </section>
+
+          <section
+            id="loi-cam-on"
+            data-module="footer"
+            class="journey-page story-page thanks-page"
+            data-sheet=""
+            aria-labelledby="thanks-title"
+            hidden=""
+            inert=""
+          >
+            <header class="thanks-heading">
+              <h2 id="thanks-title" class="story-title" tabindex="-1">
+                Lời cảm ơn
+              </h2>
+              <p class="thanks-message">
+                Cảm ơn bạn đã dành thời gian<br />và tình cảm cho hai chúng
+                mình.
+              </p>
+              <p class="thanks-farewell">Hẹn gặp bạn trong ngày vui!</p>
+            </header>
+            <figure class="thanks-stage" aria-hidden="true">
+              <img
+                class="thanks-step"
+                data-paper-tone=""
+                src="assets/d9148926409ecae6.webp"
+                width="908"
+                height="467"
+                alt=""
+              />
+              <img
+                class="thanks-figures"
+                data-paper-tone=""
+                src="assets/6c6b165f3dd6248b.webp"
+                width="830"
+                height="952"
+                alt=""
+              />
+            </figure>
+            <p class="thanks-signature">
+              <span data-name="first" data-groom="">Minh Tuấn</span>
+              <span class="thanks-dot" aria-hidden="true">·</span>
+              <span data-name="second" data-bride="">Khánh Linh</span>
+            </p>
+            <nav class="page-nav" aria-label="Trang lời cảm ơn">
+              <button
+                type="button"
+                data-page-step="-1"
+                aria-controls="qua-mung"
+              >
+                Quà mừng
+              </button>
+              <button id="back-to-cover" type="button" aria-controls="welcome">
+                Về đầu thiệp
+              </button>
+            </nav>
+          </section>
+        </div>
+      </div>
+    </main>
+    <dialog
+      class="event-map"
+      aria-labelledby="map-venue"
+      aria-describedby="map-address"
+    >
+      <h2 id="map-venue"></h2>
+      <p id="map-address"></p>
+      <form method="dialog"><button type="submit">Đóng</button></form>
+    </dialog>
+    <dialog class="album-viewer" id="album-viewer" aria-label="Xem ảnh cưới">
+      <div class="album-viewer-toolbar">
+        <p>Album ảnh</p>
+        <form method="dialog">
+          <button type="submit" aria-label="Đóng album">Đóng</button>
+        </form>
+      </div>
+      <div class="album-viewer-stage">
+        <img id="album-photo" alt="" />
+      </div>
+      <div class="album-viewer-controls">
+        <button
+          type="button"
+          data-album-move="-1"
+          data-action="gallery.previous"
+        >
+          Ảnh trước
+        </button>
+        <p id="album-position" aria-live="polite"></p>
+        <button type="button" data-album-move="1" data-action="gallery.next">
+          Ảnh sau
+        </button>
+      </div>
+    </dialog>
+    <dialog
+      class="wish-dialog"
+      id="wish-dialog"
+      aria-labelledby="wish-dialog-title"
+      aria-describedby="wish-dialog-note"
+    >
+      <header>
+        <h2 id="wish-dialog-title">Gửi lời chúc</h2>
+        <button type="button" class="wish-close">Đóng</button>
+      </header>
+      <p id="wish-dialog-note">Lời chúc sẽ được gửi tới cô dâu chú rể.</p>
+      <form class="wish-form" data-form="wishes">
+        <label for="wish-name">Họ và tên</label>
+        <input
+          id="wish-name"
+          name="wishName"
+          maxlength="60"
+          autocomplete="name"
+          required=""
+        />
+        <label for="wish-message">Lời chúc</label>
+        <textarea
+          id="wish-message"
+          name="wishMessage"
+          rows="4"
+          maxlength="300"
+          required=""
+        ></textarea>
+        <p class="wish-error" role="alert"></p>
+        <button type="submit" class="wish-save" data-action="wishes.submit">
+          Gửi lời chúc
+        </button>
+      </form>
+    </dialog>
+    <dialog
+      class="gift-dialog"
+      id="gift-dialog"
+      aria-labelledby="gift-household-title"
+    >
+      <header>
+        <h2 id="gift-household-title"></h2>
+        <form method="dialog">
+          <button type="submit" autofocus="">Đóng</button>
+        </form>
+      </header>
+      <p class="gift-pending">
+        Thông tin nhận quà mừng sẽ được gia đình bổ sung.
+      </p>
+      <dl class="gift-details" hidden="">
+        <dt>Ngân hàng</dt>
+        <dd data-gift-bank=""></dd>
+        <dt>Chủ tài khoản</dt>
+        <dd data-gift-holder=""></dd>
+        <dt>Số tài khoản</dt>
+        <dd data-gift-account=""></dd>
+      </dl>
+      <img class="gift-qr" alt="" hidden="" />
+    </dialog>
+    <script src="renderer.js"></script>
+    <script src="responsive.js" defer></script>
+    <script src="party-size.js" defer=""></script>
+    <script src="catalogue-autoscroll.js" defer=""></script>
+  </body>
+</html>
