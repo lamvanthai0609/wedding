@@ -68,7 +68,7 @@
   [data-phase=hero] .book-corner:not([hidden]) {
     position: absolute;
     display: block;
-    width: min(5cqw,68px);
+    width: min(calc(5 * var(--cw)),68px);
     height: 58px;
     bottom: 0;
     padding: 0;

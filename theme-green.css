@@ -7,7 +7,7 @@
   --wine-red: var(--pine);
   --wine-shadow: #0c291f;
   --ink-on-wine: #fff5e7;
-  --red-paper: url("assets-green/forest-paper.png");
+  --red-paper: url("assets-green/forest-paper.webp");
   --wine-surface:
     radial-gradient(ellipse at 22% 6%, #afc7a320, transparent 70%),
     linear-gradient(145deg, #234f4038, #102f2561),
@@ -22,7 +22,7 @@ body {
 @media (min-width: 768px) {
   .garden-margin {
     --margin-size: calc((100vw - var(--book-width)) / 2);
-    --spray: min(34svh, 1.2 * var(--margin-size) + 42px);
+    --spray: min(calc(34 * var(--screen-h)), 1.2 * var(--margin-size) + 42px);
     display: block;
     position: fixed;
     inset: 0;
@@ -36,7 +36,7 @@ body {
   .bamboo, .lotus {
     width: var(--spray);
     aspect-ratio: 1 / 2;
-    background: url(assets-green/tre-sen.png) left top / 200% auto no-repeat;
+    background: url(assets-green/tre-sen.webp) left top / 200% auto no-repeat;
     transform-origin: 0 0;
     opacity: .34;
   }
@@ -48,7 +48,7 @@ body {
     opacity: .23;
   }
   .lotus {
-    width: min(34svh, var(--margin-size) + 6px);
+    width: min(calc(34 * var(--screen-h)), var(--margin-size) + 6px);
     right: -1%;
     bottom: -2%;
     background-position: right bottom;
@@ -94,8 +94,8 @@ body {
 @keyframes lotus-drift {
   0%, 100% { opacity: 0; }
   15%, 78% { opacity: .44; }
-  50% { translate: 1.5vw 50svh; rotate: 95deg; }
-  100% { translate: -1vw 110svh; rotate: 230deg; }
+  50% { translate: 1.5vw calc(50 * var(--screen-h)); rotate: 95deg; }
+  100% { translate: -1vw calc(110 * var(--screen-h)); rotate: 230deg; }
 }
 .invitation { box-shadow: 0 2px 4px #152c2233, 0 15px 38px #17382824; }
 .red-board, .lid-outside {

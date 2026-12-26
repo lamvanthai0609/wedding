@@ -175,9 +175,12 @@ và tình cảm cho hai chúng mình.`;
     var couple = view.couple || {};
     var groom = trimText(couple.groom && couple.groom.displayName) || "Chú rể";
     var bride = trimText(couple.bride && couple.bride.displayName) || "Cô dâu";
-    setText("[data-groom]", groom);
-    setText("[data-bride]", bride);
-    var names = groom + " và " + bride;
+    var settings = view.personalization || {};
+    var side = guest?.invitationSide;
+    var reverse = side === "bride" && settings.reverseNames !== false;
+    setText("[data-groom]", reverse ? bride : groom);
+    setText("[data-bride]", reverse ? groom : bride);
+    var names = reverse ? bride + " và " + groom : groom + " và " + bride;
     var invitation = query("#invitation");
     if (invitation) {
       invitation.setAttribute("aria-label", "Thiệp cưới " + names);
@@ -186,7 +189,21 @@ và tình cảm cho hai chúng mình.`;
       element.setAttribute("aria-label", names);
     });
     var guestLabel = (guest && trimText(guest.label)) || "Quý khách";
-    setText(".custom-guest-name, [data-guest]", guestLabel);
+    var host = side && view.sides[side];
+    var house = host && (host.greeting || "Gia đình " + getSideLabel(view, side).toLocaleLowerCase("vi") + " kính mời");
+    var coverName = settings.showName === false ? "Quý khách" : guestLabel;
+    setText(".custom-guest-name", coverName);
+    query("#guest").classList.toggle("long-name", coverName.length > 19);
+    setText("[data-guest]", guestLabel);
+    var greeting = view.invitation.greeting || "Trân trọng kính mời";
+    setText(".guest-block .eyebrow", house || view.intro.welcomePrefix || greeting);
+    setText("#loi-moi-title, .reception-invite", house || greeting);
+    renderLines(query(".porch-message"), guest?.message || host?.message || view.invitation.message);
+    var person = guest?.name || guest?.label || "";
+    var wishName = query("#wish-name");
+    if (settings.prefill !== false && person) wishName.defaultValue = person;
+    query("#rsvpForm").elements.guestName.value = person;
+    setText(".reply-heading p", person ? guestLabel + " sẽ tham dự lễ cưới chứ?" : "Bạn sẽ tham dự lễ cưới chứ?");
     var guestElement = query(".porch-guest");
     if (guestElement) {
       guestElement.classList.toggle("porch-guest-long", guestLabel.length > 23);
@@ -429,7 +446,9 @@ và tình cảm cho hai chúng mình.`;
     var order = getSideOrder(guest);
     if (
       ((state.avail[section] = order.filter(function (side) {
-        return isAvailable(view, side);
+          var option = section === "schedule" ? "onlySchedule" : "onlyVenue";
+          if (guest?.invitationSide && view.personalization?.[option] !== false && side !== guest.invitationSide) return false;
+          return isAvailable(view, side);
       })),
       !!sheet)
     ) {
@@ -474,12 +493,15 @@ và tình cảm cho hai chúng mình.`;
       if (image) {
         if (!photo) {
           image.removeAttribute("src");
+          image.removeAttribute("data-art-src");
           return;
         }
-        var thumbnail = trimText(photo.thumbnailUrl) || trimText(photo.url);
-        if (image.getAttribute("src") !== thumbnail) {
-          image.src = thumbnail;
-        }
+        const full = trimText(photo.url);
+        const thumbnail = trimText(photo.thumbnailUrl) ||
+          full.replace(/^((?:\.\/)?assets\/story\/anh-0[1-5])\.webp$/, "$1-thumb.webp");
+        if (image.closest("[data-art-loaded]")) {
+          if (image.getAttribute("src") !== thumbnail) image.src = thumbnail;
+        } else image.dataset.artSrc = thumbnail;
         image.alt = trimText(photo.alt) || "Ảnh cưới " + (index + 1);
         var focalPoint = photo.focalPoint;
         image.style.objectPosition =
@@ -620,7 +642,7 @@ và tình cảm cho hai chúng mình.`;
         });
     }
   }
-  function calendarLink(start, names) {
+  function calendarLink(start, names, ceremonyTitle) {
     function stamp(date) {
       return date.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
     }
@@ -629,13 +651,14 @@ và tình cảm cho hai chúng mình.`;
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Thiep cuoi//VI",
       "BEGIN:VEVENT", "UID:" + stamp(start) + "-wedding@thiep.local",
       "DTSTAMP:" + stamp(new Date()), "DTSTART:" + stamp(start),
-      "SUMMARY:Lễ thành hôn " + title, "END:VEVENT", "END:VCALENDAR", ""
+      "SUMMARY:" + ceremonyTitle + " " + title, "END:VEVENT", "END:VCALENDAR", ""
     ];
     return "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n"));
   }
 
   function renderMemories(view) {
-    var ceremony = view.sides?.groom?.startsAt;
+    var side = state.guest?.invitationSide || "groom";
+    var ceremony = view.sides?.[side]?.startsAt;
     var start = new Date(ceremony);
     var date = parseDateTime(ceremony);
     var valid = date && Number.isFinite(start.getTime());
@@ -667,7 +690,9 @@ và tình cảm cho hai chúng mình.`;
     query(".calendar-days").replaceChildren(...cells);
 
     var link = query(".save-date");
-    link.href = calendarLink(start, view.couple.groom.displayName + " & " + view.couple.bride.displayName);
+    var names = [view.couple.groom.displayName, view.couple.bride.displayName];
+    if (side === "bride" && view.personalization?.reverseNames !== false) names.reverse();
+    link.href = calendarLink(start, names.join(" & "), ceremonyTitles[side]);
     var clock = query(".clock-face");
     var digits = queryAll("b", clock);
     var message = query(".wedding-message");
@@ -850,6 +875,14 @@ và tình cảm cho hai chúng mình.`;
       queryAll('input[name="response"]', form).forEach(function (radio) {
         radio.checked = saved.response ? saved.response === radio.value : radio.value === "yes";
       });
+      const size = form.elements.thiepPartySize;
+      if (Number(saved.count)) size.value = String(saved.count);
+      const updateSize = () => {
+        size.disabled = form.elements.response.value === "no";
+        size.closest(".party-size").hidden = size.disabled;
+      };
+      form.onchange = updateSize;
+      updateSize();
       var allowMessage = !(view.rsvp && view.rsvp.allowMessage === false);
       var messageField = query("#rsvpMessageField");
       if (messageField) {
@@ -861,18 +894,18 @@ và tình cảm cho hai chúng mình.`;
         textarea.value = allowMessage && trimText(saved.message) ? trimText(saved.message) : "";
       }
       var status = query("#rsvpStatus");
-      if (status && !saved.response) {
-        status.textContent = "";
-      }
+      if (status) status.textContent = saved.response ? "Đã ghi nhận hồi đáp của bạn." : "";
     }
   }
   function renderGifts(view, guest) {
     var gifts = view.gift || {};
+    var only = view.personalization?.onlyGift !== false && guest?.invitationSide;
+    setText(".gift-heading p", only ? "Thông tin nhận quà mừng của " + getSideLabel(view, only).toLowerCase() + "." : "Thông tin nhận quà mừng của hai gia đình.");
     var container = query("#gifts");
     state.gift = {};
     var count = 0;
     getSideOrder(guest).forEach(function (side) {
-      var gift = gifts[side];
+      var gift = !only || only === side ? gifts[side] : null;
       var available = gift && (trimText(gift.accountNumber) || (gift.qr && trimText(gift.qr.url)));
       if (available) {
         state.gift[side] = gift;
@@ -950,6 +983,9 @@ và tình cảm cho hai chúng mình.`;
     var toggle = query("#music-toggle");
     var track = isModuleEnabled(view, "music") && view.music && view.music.track;
     var url = track ? trimText(track.url) : "";
+    if (audio && audio.canPlayType('audio/mp4; codecs="mp4a.40.2"') &&
+        ["assets/moi-duyen-vang.mp3", "./assets/moi-duyen-vang.mp3"].includes(url))
+      url = "./assets/moi-duyen-vang.m4a";
     if ((toggle && (toggle.hidden = !url || !isInvitationOpen()), !!audio)) {
       if (!url) {
         audio.pause();
@@ -1092,7 +1128,7 @@ và tình cảm cho hai chúng mình.`;
       nextIndex.focus();
     }
   }
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     var form = event.target;
     var kind = form && form.getAttribute ? form.getAttribute("data-form") : "";
     if (kind) {
@@ -1106,63 +1142,64 @@ và tình cảm cho hai chúng mình.`;
           setText(".wish-error", "Vui lòng điền tên và lời chúc.");
           return;
         }
-        var wish = {
-          name: name,
-          message: message,
-          local: true,
-        };
-        state.wishes.push(wish);
-        showWish(state.wishes.length - 1);
-        var dialog = form.closest("dialog");
-        if (dialog && dialog.open) {
-          dialog.close();
-        }
-        form.reset();
-        var service = getWishService();
-        if (!service) {
-          showStatus(
-            "#wish-status",
-            state.mode === "demo"
-              ? "Đây là bản xem trước nên lời chúc chưa được gửi."
-              : "Cảm ơn bạn vì lời chúc yêu thương!",
-          );
+        if (window.invitationReady && !window.sendRsvp) {
+          setText(".wish-error", "Vui lòng dùng link mời riêng để gửi lời chúc.");
           return;
         }
-        if (form.elements.wishName && trimText(service.guestLabel)) {
-          form.elements.wishName.value = trimText(service.guestLabel);
+        const service = getWishService();
+        const wish = { name, message, local: true };
+        if (service) {
+          const submit = form.querySelector('[type="submit"]');
+          if (submit.disabled) return;
+          submit.disabled = true;
+          setText(".wish-error", "Đang gửi…");
+          try {
+            const result = await service.submit({ name, message });
+            if (!result?.ok) {
+              setText(".wish-error", result?.reason === "limit"
+                ? "Bạn đã gửi đủ số lời chúc cho thiệp này."
+                : "Chưa gửi được lời chúc. Bạn thử lại nhé.");
+              return;
+            }
+            wish.id = result.wish?.id;
+          } catch (error) {
+            setText(".wish-error", "Chưa xác nhận được lời chúc. Bạn nhấn gửi lại nhé.");
+            return;
+          } finally {
+            submit.disabled = false;
+          }
         }
-        service
-          .submit({
-            name: name,
-            message: message,
-          })
-          .then(
-            function (result) {
-              if (result && result.ok) {
-                if (result.wish && result.wish.id) {
-                  wish.id = result.wish.id;
-                }
-                showStatus("#wish-status", "Cảm ơn bạn vì lời chúc yêu thương!");
-                return;
-              }
-              state.wishes = state.wishes.filter(function (item) {
-                return item !== wish;
-              });
-              showWish(state.wishes.length - 1);
-              showStatus(
-                "#wish-status",
-                result && result.reason === "limit"
-                  ? "Bạn đã gửi đủ số lời chúc cho thiệp này."
-                  : "Chưa gửi được lời chúc. Bạn thử lại nhé.",
-              );
-            },
-            function () {
-              showStatus("#wish-status", "Chưa gửi được lời chúc. Bạn thử lại nhé.");
-            },
-          );
+        setText(".wish-error", "");
+        const existing = wish.id ? state.wishes.findIndex(item => item.id === wish.id) : -1;
+        if (existing < 0) state.wishes.push(wish);
+        showWish(existing < 0 ? state.wishes.length - 1 : existing);
+        const dialog = form.closest("dialog");
+        if (dialog?.open) dialog.close();
+        form.reset();
+        if (service?.guestLabel) form.elements.wishName.value = service.guestLabel;
+        showStatus("#wish-status", service ? "Cảm ơn bạn vì lời chúc yêu thương!" :
+          state.mode === "demo" ? "Đây là bản xem trước nên lời chúc chưa được gửi." :
+          "Lời chúc chỉ hiển thị trên máy này.");
         return;
       }
       var status = query("#rsvpStatus");
+      if (window.sendRsvp && state.mode !== "demo") {
+        const button = form.querySelector('[type="submit"]');
+        if (button.disabled) return;
+        button.disabled = true;
+        status.textContent = "Đang gửi…";
+        window.sendRsvp({
+          response: form.elements.response.value,
+          count: Number(form.elements.thiepPartySize.value),
+          message: form.elements.message.disabled ? "" : form.elements.message.value.trim(),
+        }).then(saved => {
+          window.__THIEP_DELIVERY__.rsvp = saved;
+          status.textContent = "Cảm ơn bạn! Đã ghi nhận hồi đáp.";
+        }).catch(error => {
+          status.textContent = error.message;
+        }).finally(() => { button.disabled = false; });
+        return;
+      }
       if (status) {
         status.textContent =
           state.mode === "demo"
@@ -1344,9 +1381,52 @@ và tình cảm cho hai chúng mình.`;
       document.dispatchEvent(new CustomEvent("thiep:rendered"));
     }
   };
-  function renderInitialView() {
-    if (window.THIEP_VIEW) {
-      window.THIEP_RENDER(window.THIEP_VIEW);
+  function showConnectionNote() {
+    const note = query("#connection-note");
+    note.hidden = !window.invitationNotice;
+    note.querySelector("span").textContent = window.invitationNotice || "";
+    const retry = note.querySelector("button");
+    retry.hidden = window.invitationNotice === "Đang cập nhật thiệp…";
+    retry.onclick = () => location.reload();
+  }
+  async function renderInitialView() {
+    if (!window.invitationReady) {
+      if (window.THIEP_VIEW) window.THIEP_RENDER(window.THIEP_VIEW);
+      return;
+    }
+    const intro = query("#crane-intro");
+    if (!(await window.invitationReady)) {
+      query("#crane-status").textContent = window.invitationError;
+      const retry = query("#crane-retry");
+      retry.hidden = false;
+      retry.onclick = () => location.reload();
+      return;
+    }
+    const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Complete the greeting faster on warm loads. Never wait for looping wing beats.
+    if (motion && !window.simpleInvitationMotion && intro.getAnimations) {
+      const flights = intro.getAnimations({ subtree: true }).filter(
+        animation => animation.animationName === "fly-together" || animation.animationName === "stamp",
+      );
+      for (const animation of intro.getAnimations({ subtree: true })) {
+        if (animation.effect.getTiming().iterations === 1) animation.playbackRate = 3;
+      }
+      await Promise.allSettled(flights.map(animation => animation.finished));
+    }
+    document.documentElement.dataset.loading = "leaving";
+    window.THIEP_RENDER(window.THIEP_VIEW);
+    if (motion && intro.animate) {
+      const fade = intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: window.simpleInvitationMotion ? 240 : 460, easing: "ease-in-out" });
+      await fade.finished.catch(() => {});
+    }
+    delete document.documentElement.dataset.loading;
+    intro.remove();
+    showConnectionNote();
+    if (window.refreshInvitation) {
+      const previous = window.THIEP_VIEW;
+      await window.refreshInvitation;
+      if (previous !== window.THIEP_VIEW) window.THIEP_RENDER(window.THIEP_VIEW);
+      showConnectionNote();
     }
   }
   document.readyState === "loading"

@@ -8,7 +8,7 @@
   const riceGreen = ".82 .18 0 0 0  .9 .1 0 0 0  .38 .62 0 0 0  0 0 0 1 0";
 
   function applyTheme(value) {
-    const light = true;
+    const light = window.THIEP_VIEW.theme !== "forest";
     picker.value = light ? "la-ma" : "forest";
     document.documentElement.dataset.theme = picker.value;
     meta.content = light ? "#747d44" : "#234f40";
@@ -34,5 +34,6 @@
     }
   });
   window.addEventListener("pageshow", readTheme);
+  document.addEventListener("thiep:rendered", readTheme);
   readTheme();
 })();

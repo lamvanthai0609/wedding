@@ -10,6 +10,7 @@
   const menu = quickNav.querySelector(".quick-menu");
   const menuButtons = [...menu.querySelectorAll("button")];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const simpleMotion = () => reducedMotion.matches || window.simpleInvitationMotion;
   const clipHeadingSheets = new Set(["hero", "loi-moi", "loi-chuc", "loi-cam-on"]);
   const tiltHeadingSheets = new Set(["gia-dinh", "album-anh", "chuyen-chung-minh", "dem-nguoc", "qua-mung"]);
   const visitedSheets = new Set();
@@ -382,7 +383,17 @@
           preventScroll: true,
         });
   }
+  function loadArtwork(sheet) {
+    if (!sheet) return;
+    for (const image of sheet.querySelectorAll("[data-art-src]")) {
+      image.setAttribute(image.localName === "image" ? "href" : "src", image.dataset.artSrc);
+      image.removeAttribute("data-art-src");
+    }
+    sheet.dataset.artLoaded = "";
+  }
   function activateSheet(index, focusHeading = true) {
+    loadArtwork(sheets[index]);
+    if (!navigator.connection?.saveData) loadArtwork(sheets[index + 1]);
     currentIndex = index;
     book?.update(index, sheets.length);
     markCurrentPage(index);
@@ -415,7 +426,7 @@
     }
   }
   function syncMotionPreference() {
-    if ((journey.classList.toggle("journey-motion", !reducedMotion.matches), reducedMotion.matches))
+    if ((journey.classList.toggle("journey-motion", !simpleMotion()), simpleMotion()))
       for (const animation of transition?.animations ?? []) animation.finish();
   }
   function animateSheetContent(sheet, entering, skipArtwork = false, revisiting = false) {
@@ -1502,7 +1513,7 @@
       (cancelTransition(),
       cancelExtraAnimations(),
       activateSheet(index),
-      !(!changed || reducedMotion.matches || typeof invitation.animate != "function"))
+      !(!changed || simpleMotion() || typeof invitation.animate != "function"))
     ) {
       extraAnimations = [
         ...animateSheetContent(target, true, true, visited),
@@ -1525,11 +1536,12 @@
       index === currentIndex
     )
       return;
+    loadArtwork(sheets[index]);
     if ((cancelExtraAnimations(), typeof invitation.animate != "function")) {
       activateSheet(index);
       return;
     }
-    if (reducedMotion.matches) {
+    if (simpleMotion()) {
       activateSheet(index);
       sheets[index].animate(
         [

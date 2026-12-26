@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Thiệp cưới</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f6f1e5;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      border: 0;
+    }
+  </style>
+  <body>
+    <script>
+      const match = location.pathname.match(/\/(nha-trai|nha-gai)\/([a-f0-9]{20})\/?$/);
+      if (match) {
+        const guest = { invitationSide: match[1] === "nha-trai" ? "groom" : "bride", id: match[2] };
+        const frame = document.createElement("iframe");
+        frame.title = "Thiệp cưới";
+        frame.name = "thiep:" + encodeURIComponent(JSON.stringify({ guest }));
+        frame.src = location.pathname.slice(0, match.index) + "/index.html";
+        document.body.append(frame);
+      } else document.body.textContent = "Đường dẫn thiệp không hợp lệ.";
+    </script>
+  </body>
+</html>

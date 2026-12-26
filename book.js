@@ -4,7 +4,7 @@ window.invitationBook = (() => {
   const cover = root.closest(".invitation-book");
   const landscape = matchMedia("(min-width: 900px) and (orientation: landscape)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const enabled = () => landscape.matches && !reduced.matches && !!root.animate;
+  const enabled = () => landscape.matches && !window.simpleInvitationMotion && !reduced.matches && !!root.animate;
   const make = (parent, name, tag = "div") => {
     const element = document.createElement(tag);
     element.className = name;
@@ -234,7 +234,7 @@ window.invitationBook = (() => {
         if (activeTurn?.finish === finish) root.dataset.bookState = "turning";
       });
     }
-    await animations.at(-1).finished;
+    await animations[animations.length - 1].finished;
     activeTurn = null;
     layer.remove();
     for (const animation of animations) animation.cancel();

@@ -7,6 +7,11 @@
 }
 
 :root {
+  /* Unregistered variables keep native units relative to each consuming element.
+     Older WebKit receives measured pixel values from compatibility.js. */
+  --cw: 1cqw;
+  --ch: 1cqh;
+  --screen-h: 1svh;
   color-scheme: light;
   --ink: #861b27;
   --cream: #f5e9db;
@@ -60,7 +65,7 @@
 }
 
 body {
-  min-height: 100svh;
+  min-height: calc(100 * var(--screen-h));
   margin: 0;
   display: grid;
   justify-items: center;
@@ -82,13 +87,13 @@ button:focus-visible {
 }
 
 .invitation-book {
-  width: min(100%,clamp(326px,44.85svh,507px));
+  width: min(100%,clamp(326px,calc(44.85 * var(--screen-h)),507px));
   min-width: 0;
 }
 
 .invitation {
   width: 100%;
-  height: min(100svh,1130px);
+  height: min(calc(100 * var(--screen-h)),1130px);
   min-height: 680px;
   position: relative;
   container-type: size;
@@ -109,8 +114,8 @@ button:focus-visible {
 .music-toggle {
   position: absolute;
   z-index: 9;
-  inset-block-end: max(4.25rem,calc(48px + 3.1cqh));
-  inset-inline-end: clamp(9px,2.8cqw,15px);
+  inset-block-end: max(4.25rem,calc(48px + calc(3.1 * var(--ch))));
+  inset-inline-end: clamp(9px,calc(2.8 * var(--cw)),15px);
   display: grid;
   place-items: center;
   inline-size: 44px;
@@ -196,7 +201,7 @@ button:focus-visible {
 }
 
 .eyebrow,.hero-meta {
-  font-size: clamp(.7rem,3.43cqw,.99rem);
+  font-size: clamp(.7rem,calc(3.43 * var(--cw)),.99rem);
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: .227em;
@@ -204,7 +209,7 @@ button:focus-visible {
 }
 
 .names {
-  font-size: clamp(2.04rem,12.6cqw,4.05rem);
+  font-size: clamp(2.04rem,calc(12.6 * var(--cw)),4.05rem);
   line-height: 1.1;
   font-weight: 400;
   letter-spacing: -.021em;
@@ -216,7 +221,7 @@ button:focus-visible {
 }
 
 .welcome-names {
-  margin-top: clamp(25px,4.05svh,46px);
+  margin-top: clamp(25px,calc(4.05 * var(--screen-h)),46px);
 }
 
 .welcome-names span:first-child {
@@ -239,13 +244,13 @@ button:focus-visible {
 }
 
 .guest-block .eyebrow {
-  font-size: clamp(.69rem,3.48cqw,1rem);
+  font-size: clamp(.69rem,calc(3.48 * var(--cw)),1rem);
   letter-spacing: .214em;
 }
 
 #guest {
   margin-top: .51em;
-  font-size: clamp(1.65rem,9.2cqw,2.92rem);
+  font-size: clamp(1.65rem,calc(9.2 * var(--cw)),2.92rem);
   letter-spacing: -.046em;
   line-height: 1.06;
   font-style: italic;
@@ -271,7 +276,7 @@ button:focus-visible {
   background: linear-gradient(144deg,#fff7ecac,#f1dbbc37),#f9eddb var(--ivory);
   background-size: auto,320px;
   box-shadow: inset 0 0 0 1px #a2575b8f,0 2px 4px #42142642;
-  font-size: clamp(.76rem,3.78cqw,1.05rem);
+  font-size: clamp(.76rem,calc(3.78 * var(--cw)),1.05rem);
   letter-spacing: .117em;
   text-transform: uppercase;
   transition: background-color .2s ease,color .2s ease,box-shadow .2s ease;
@@ -312,7 +317,7 @@ button:focus-visible {
   align-items: baseline;
   gap: .7em;
   white-space: nowrap;
-  font-size: clamp(.65rem,3.62cqw,1rem);
+  font-size: clamp(.65rem,calc(3.62 * var(--cw)),1rem);
   letter-spacing: .18em;
 }
 
@@ -331,7 +336,7 @@ button:focus-visible {
   position: absolute;
   z-index: 1;
   inset: 0;
-  padding: max(3.5px,.98cqw);
+  padding: max(3.5px,calc(.98 * var(--cw)));
   background: var(--ivory-surface);
   border: 1px solid var(--paper-white);
   box-shadow: 1px 2px 0 1px var(--wine-red),1px 4px 1px color-mix(in srgb,var(--wine-shadow) 65%,transparent),2px 6px 10px color-mix(in srgb,var(--paper-shadow) 26%,transparent),inset 0 0 1px var(--line-faint);
@@ -353,7 +358,7 @@ button:focus-visible {
   top: 75.15%;
   left: 15.95%;
   right: 4.2%;
-  font-size: clamp(2.02rem,12.5cqw,4.02rem);
+  font-size: clamp(2.02rem,calc(12.5 * var(--cw)),4.02rem);
 }
 
 .hero-names span+span {
@@ -407,7 +412,7 @@ button:focus-visible {
   background: transparent;
   border: none;
   color: var(--ink);
-  font-size: clamp(.82rem,3.15cqw,.95rem);
+  font-size: clamp(.82rem,calc(3.15 * var(--cw)),.95rem);
 }
 
 .replay-icon {
@@ -442,14 +447,14 @@ button:focus-visible {
     max-width: 540px;
   }
   .invitation {
-    height: min(100svh,224vw,1130px);
+    height: min(calc(100 * var(--screen-h)),224vw,1130px);
     min-height: max(602px,168vw);
   }
 }
 
 @media(max-height:720px) {
   .welcome-names {
-    margin-top: clamp(22px,3.5svh,36px);
+    margin-top: clamp(22px,calc(3.5 * var(--screen-h)),36px);
   }
   .names {
     line-height: 1.06;
@@ -501,15 +506,15 @@ button:focus-visible {
   --camera-progress: clamp(0, calc((var(--opening) - .17) / .83), 1);
   --view-shift: calc(var(--camera-progress) * var(--camera-progress) * (3 - 2 * var(--camera-progress)));
   --sheet-scale: calc(1 + (6.8 / 90) * (1 - var(--view-shift)));
-  --sheet-length: 60.6cqh;
+  --sheet-length: calc(60.6 * var(--ch));
   --camera-angle: 82.8deg;
   --camera-distance: 6900;
   --leaf-angle: calc((180deg - var(--camera-angle)) * (1 - var(--opening)));
-  --spine-y: calc(78.35cqh - 16.75cqh * var(--view-shift));
+  --spine-y: calc(calc(78.35 * var(--ch)) - calc(16.75 * var(--ch)) * var(--view-shift));
   --ink-progress: clamp(0, calc((.81 - var(--opening)) / .18), 1);
   --cover-ink: calc(var(--ink-progress) * var(--ink-progress) * (3 - 2 * var(--ink-progress)));
   --title-progress: clamp(0, calc((var(--opening) - .47) / .32), 1);
-  --piece-unit: min(1cqw, .47cqh);
+  --piece-unit: min(var(--cw), calc(.47 * var(--ch)));
   --couple-track: calc(31.5 * var(--piece-unit));
   position: absolute;
   z-index: 3;
@@ -533,11 +538,11 @@ button:focus-visible {
 
 .paper-camera {
   position: absolute;
-  top: 61.6cqh;
+  top: calc(61.6 * var(--ch));
   left: 49.55%;
-  width: 90cqw;
+  width: calc(90 * var(--cw));
   height: 0;
-  transform: translate(-50%,calc(var(--spine-y) - 61.6cqh)) scaleX(var(--sheet-scale)) rotateX(var(--camera-angle));
+  transform: translate(-50%,calc(var(--spine-y) - calc(61.6 * var(--ch)))) scaleX(var(--sheet-scale)) rotateX(var(--camera-angle));
 }
 
 .paper-hinge {
@@ -586,7 +591,7 @@ button:focus-visible {
   top: var(--sheet-length);
   right: 0;
   left: 0;
-  height: clamp(4px,1.55cqw,8px);
+  height: clamp(4px,calc(1.55 * var(--cw)),8px);
   transform-origin: center top;
   transform: rotateX(-90deg) translateY(.6px);
   backface-visibility: hidden;
@@ -600,7 +605,7 @@ button:focus-visible {
   top: calc(100% - .2px);
   right: -.8%;
   left: -.8%;
-  height: clamp(14px,7cqw,34px);
+  height: clamp(14px,calc(7 * var(--cw)),34px);
   background: linear-gradient(#2b071ba6,#350a1d61 20%,#3c101d30 48%,transparent);
   mask-image: linear-gradient(to right,transparent,#000 1.7%,#000 98.3%,transparent);
   opacity: clamp(0,calc((var(--opening) - .81) / .19),1);
@@ -710,12 +715,12 @@ button:focus-visible {
   left: 4%;
   right: 4%;
   --floor-reach: max(0px, calc(var(--sheet-length) * cos(calc(var(--camera-angle) + var(--leaf-angle)))));
-  top: 61.6cqh;
-  height: 4.5cqh;
+  top: calc(61.6 * var(--ch));
+  height: calc(4.5 * var(--ch));
   border-radius: 50%;
   background: radial-gradient(ellipse,#5b2b3d37,transparent 72%);
   filter: blur(4px);
-  transform: translateY(calc(var(--spine-y) - 63.2cqh + var(--floor-reach)));
+  transform: translateY(calc(var(--spine-y) - calc(63.2 * var(--ch)) + var(--floor-reach)));
 }
 
 .floor-shadow {
@@ -1049,8 +1054,8 @@ button:focus-visible {
 .quick-navigation {
   position: absolute;
   z-index: 10;
-  inset-block-start: .3cqh;
-  inset-inline-end: clamp(5px,1.6cqw,10px);
+  inset-block-start: calc(.3 * var(--ch));
+  inset-inline-end: clamp(5px,calc(1.6 * var(--cw)),10px);
 }
 
 .quick-navigation[hidden],.quick-menu[hidden] {
@@ -1108,12 +1113,12 @@ button:focus-visible {
 
 .quick-menu {
   position: absolute;
-  inset-block-start: calc(48px + max(4px,6.4cqh - 34px));
+  inset-block-start: calc(48px + max(4px,calc(6.4 * var(--ch)) - 34px));
   inset-inline-end: 7px;
   display: grid;
   grid-template-columns: minmax(0,1fr);
-  inline-size: clamp(9.65rem,46cqw,10.25rem);
-  max-block-size: min(56cqh,68svh,22rem);
+  inline-size: clamp(9.65rem,calc(46 * var(--cw)),10.25rem);
+  max-block-size: min(calc(56 * var(--ch)),calc(68 * var(--screen-h)),22rem);
   padding: .45rem .43rem .5rem;
   overflow-y: auto;
   overscroll-behavior-y: contain;
@@ -1134,7 +1139,7 @@ button:focus-visible {
   border: 0;
   background: transparent;
   text-align: start;
-  font-size: clamp(.875rem,3.35cqw,.96rem);
+  font-size: clamp(.875rem,calc(3.35 * var(--cw)),.96rem);
   line-height: 1.16;
 }
 
@@ -1218,8 +1223,8 @@ button:focus-visible {
   isolation: isolate;
   overflow: hidden;
   color: var(--ink);
-  border-right: clamp(3px,.88cqw,5px) solid transparent;
-  border-bottom: clamp(4px,1.1cqw,6px) solid transparent;
+  border-right: clamp(3px,calc(.88 * var(--cw)),5px) solid transparent;
+  border-bottom: clamp(4px,calc(1.1 * var(--cw)),6px) solid transparent;
 }
 
 .journey-page h2:focus {
@@ -1244,7 +1249,7 @@ button:focus-visible {
   padding: 0 .25em;
   background: transparent;
   border: 0;
-  font-size: clamp(.85rem,3.7cqw,1.05rem);
+  font-size: clamp(.85rem,calc(3.7 * var(--cw)),1.05rem);
   color: var(--ink);
   text-underline-offset: .24em;
 }
@@ -1260,7 +1265,7 @@ button:focus-visible {
 .porch-page {
   display: flex;
   flex-direction: column;
-  padding-top: 7cqh;
+  padding-top: calc(7 * var(--ch));
   text-align: center;
 }
 
@@ -1276,9 +1281,9 @@ button:focus-visible {
 }
 
 .porch-guest {
-  margin-top: 5.8cqh;
+  margin-top: calc(5.8 * var(--ch));
   padding: .05em .07em;
-  font-size: clamp(2.4rem,12.9cqw,4.5rem);
+  font-size: clamp(2.4rem,calc(12.9 * var(--cw)),4.5rem);
   line-height: 1.04;
   font-style: italic;
   letter-spacing: -.043em;
@@ -1287,13 +1292,13 @@ button:focus-visible {
 }
 
 .porch-guest-long {
-  font-size: clamp(1.55rem,7.9cqw,2.65rem);
+  font-size: clamp(1.55rem,calc(7.9 * var(--cw)),2.65rem);
 }
 
 .porch-message {
   max-width: 32ch;
-  margin: 3.25cqh auto 0;
-  font-size: clamp(.97rem,4.35cqw,1.38rem);
+  margin: calc(3.25 * var(--ch)) auto 0;
+  font-size: clamp(.97rem,calc(4.35 * var(--cw)),1.38rem);
   line-height: 1.42;
   text-wrap: balance;
 }
@@ -1305,7 +1310,7 @@ button:focus-visible {
   grid-template-rows: minmax(0,1fr);
   place-items: center;
   min-height: 0;
-  padding-block: 2.2cqh 1.6cqh;
+  padding-block: calc(2.2 * var(--ch)) calc(1.6 * var(--ch));
   pointer-events: none;
 }
 
@@ -1313,7 +1318,7 @@ button:focus-visible {
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: min(100%,95cqw,46cqh);
+  height: min(100%,calc(95 * var(--cw)),calc(46 * var(--ch)));
 }
 
 .porch-stage img {
@@ -1346,7 +1351,7 @@ button:focus-visible {
   position: absolute;
   z-index: 2;
   inset: 37.5% 2.2% 22.4% 84%;
-  perspective: max(300px,84cqw);
+  perspective: max(300px,calc(84 * var(--cw)));
   perspective-origin: 45% 55%;
   background: radial-gradient(ellipse at 30% 89%,#fddda8bd,transparent 67%),linear-gradient(120deg,#87332283,#e8a87540 42%,transparent),var(--paper-face) center / 220px;
   box-shadow: inset 3px 2px 7px var(--paper-shadow-soft),0 1px 1px var(--paper-shadow-soft);
@@ -1399,7 +1404,7 @@ button:focus-visible {
 .porch-leaf:after {
   position: absolute;
   inset: 1% auto 1% 1%;
-  width: clamp(2px,.8cqw,4px);
+  width: clamp(2px,calc(.8 * var(--cw)),4px);
   transform: translate(-50%) rotateY(-90deg);
   background: var(--wine-red) var(--red-paper) center / auto 90%;
   content: "";
@@ -1454,7 +1459,7 @@ button:focus-visible {
 
 .porch-page .page-nav {
   position: static;
-  margin: 3cqh 6% 3.2cqh;
+  margin: calc(3 * var(--ch)) 6% calc(3.2 * var(--ch));
 }
 
 .procession-road img {
@@ -1467,7 +1472,7 @@ button:focus-visible {
 }
 
 .family-page {
-  border: clamp(5px,1.65cqw,10px) solid var(--wine-red);
+  border: clamp(5px,calc(1.65 * var(--cw)),10px) solid var(--wine-red);
 }
 
 .family-title {
@@ -1475,7 +1480,7 @@ button:focus-visible {
   top: 9.6%;
   left: 4%;
   right: 4%;
-  font-size: clamp(2.2rem,11.3cqw,3.65rem);
+  font-size: clamp(2.2rem,calc(11.3 * var(--cw)),3.65rem);
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: -.055em;
@@ -1488,13 +1493,13 @@ button:focus-visible {
   width: max-content;
   max-width: 84%;
   line-height: 1.42;
-  font-size: clamp(.98rem,5.08cqw,1.57rem);
+  font-size: clamp(.98rem,calc(5.08 * var(--cw)),1.57rem);
   overflow-wrap: anywhere;
 }
 
 .family-house h3 {
   margin: 0 0 .45em;
-  font-size: clamp(.9rem,4.07cqw,1.31rem);
+  font-size: clamp(.9rem,calc(4.07 * var(--cw)),1.31rem);
   font-weight: 400;
   letter-spacing: .16em;
   line-height: 1.25;
@@ -1573,7 +1578,7 @@ button:focus-visible {
   top: 74.3%;
   left: 33%;
   width: 34%;
-  height: min(14%,9.7cqw);
+  height: min(14%,calc(9.7 * var(--cw)));
 }
 
 .procession-bank,.procession-road {
@@ -1584,7 +1589,7 @@ button:focus-visible {
 }
 
 .procession-road {
-  perspective: max(410px,110cqw);
+  perspective: max(410px,calc(110 * var(--cw)));
 }
 
 .procession-stage :is(.procession-bank,.carrier,.palanquin-curtain) {
@@ -1883,7 +1888,7 @@ button:focus-visible {
 }
 
 .wedding-event {
-  --road-height: 17cqw;
+  --road-height: calc(17 * var(--cw));
 }
 
 .event-title {
@@ -1891,7 +1896,7 @@ button:focus-visible {
   top: 5.85%;
   inset-inline: 4%;
   text-align: center;
-  font-size: clamp(1.48rem,8.7cqw,2.85rem);
+  font-size: clamp(1.48rem,calc(8.7 * var(--cw)),2.85rem);
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -.035em;
@@ -1913,7 +1918,7 @@ button:focus-visible {
   border: 0;
   border-bottom: 1px solid transparent;
   background: transparent;
-  font-size: clamp(.88rem,4.2cqw,1.22rem);
+  font-size: clamp(.88rem,calc(4.2 * var(--cw)),1.22rem);
   line-height: 1.08;
   letter-spacing: .085em;
   text-transform: uppercase;
@@ -1947,7 +1952,7 @@ button:focus-visible {
 }
 
 .ceremony-kind {
-  font-size: clamp(1.25rem,6.3cqw,2.05rem);
+  font-size: clamp(1.25rem,calc(6.3 * var(--cw)),2.05rem);
   line-height: 1.1;
   margin-bottom: .47em;
 }
@@ -1960,7 +1965,7 @@ button:focus-visible {
 
 .ceremony-day {
   flex: none;
-  font-size: clamp(4.55rem,25.5cqw,8.15rem);
+  font-size: clamp(4.55rem,calc(25.5 * var(--cw)),8.15rem);
   line-height: .79;
   letter-spacing: -.062em;
   padding-bottom: .055em;
@@ -1969,7 +1974,7 @@ button:focus-visible {
 .ceremony-date-info {
   border-left: 1px solid var(--line-medium);
   padding-left: 5%;
-  font-size: clamp(.79rem,3.76cqw,1.2rem);
+  font-size: clamp(.79rem,calc(3.76 * var(--cw)),1.2rem);
   line-height: 1.38;
   text-transform: uppercase;
 }
@@ -1981,7 +1986,7 @@ button:focus-visible {
 .ceremony-date-info time {
   display: block;
   margin-top: .06em;
-  font-size: clamp(1.37rem,6.2cqw,2rem);
+  font-size: clamp(1.37rem,calc(6.2 * var(--cw)),2rem);
   line-height: 1.07;
 }
 
@@ -1995,7 +2000,7 @@ button:focus-visible {
   inset-inline: 5%;
   text-align: center;
   font-style: italic;
-  font-size: clamp(1.02rem,4.9cqw,1.55rem);
+  font-size: clamp(1.02rem,calc(4.9 * var(--cw)),1.55rem);
 }
 
 .reception-page .event-tabs {
@@ -2003,7 +2008,7 @@ button:focus-visible {
 }
 
 .reception-date {
-  --reception-date-gap: clamp(12px, 4.5cqw, 24px);
+  --reception-date-gap: clamp(12px, calc(4.5 * var(--cw)), 24px);
   top: 31.2%;
   inset-inline: 6%;
   display: flex;
@@ -2022,20 +2027,20 @@ button:focus-visible {
 }
 
 .reception-weekday {
-  font-size: clamp(.76rem,3.7cqw,1.14rem);
+  font-size: clamp(.76rem,calc(3.7 * var(--cw)),1.14rem);
   line-height: 1.1;
   letter-spacing: .13em;
   text-transform: uppercase;
 }
 
 .reception-calendar-date {
-  font-size: clamp(.98rem,5.35cqw,1.65rem);
+  font-size: clamp(.98rem,calc(5.35 * var(--cw)),1.65rem);
   line-height: 1.08;
   letter-spacing: .025em;
 }
 
 .reception-hour {
-  font-size: clamp(3.45rem,22.7cqw,7.25rem);
+  font-size: clamp(3.45rem,calc(22.7 * var(--cw)),7.25rem);
   line-height: .86;
   letter-spacing: -.05em;
 }
@@ -2066,7 +2071,7 @@ button:focus-visible {
 .event-eave {
   position: absolute;
   right: -3%;
-  bottom: 10.25cqw;
+  bottom: calc(10.25 * var(--cw));
   width: auto;
   height: 80%;
   max-width: 27%;
@@ -2078,7 +2083,7 @@ button:focus-visible {
   position: absolute;
   width: 66%;
   left: 13.5%;
-  bottom: 8.7cqw;
+  bottom: calc(8.7 * var(--cw));
   transform-origin: 72% 100%;
   filter: drop-shadow(2px 4px 4px var(--paper-shadow-soft));
 }
@@ -2102,7 +2107,7 @@ button:focus-visible {
 
 .reception-banquet {
   position: absolute;
-  inset: auto 14% 3cqw;
+  inset: auto 14% calc(3 * var(--cw));
   aspect-ratio: 2.04;
 }
 
@@ -2151,7 +2156,7 @@ button:focus-visible {
   top: 46%;
   left: -1%;
   width: 102%;
-  height: min(34cqw,35%);
+  height: min(calc(34 * var(--cw)),35%);
   opacity: var(--backdrop-ink);
 }
 
@@ -2163,7 +2168,7 @@ button:focus-visible {
 
 .event-place h3 {
   margin: 0 0 .21em;
-  font-size: clamp(1.43rem,7.25cqw,2.28rem);
+  font-size: clamp(1.43rem,calc(7.25 * var(--cw)),2.28rem);
   font-weight: 400;
   line-height: 1.13;
   letter-spacing: -.024em;
@@ -2172,7 +2177,7 @@ button:focus-visible {
 .event-place p {
   min-height: 1.22em;
   margin: 0 auto;
-  font-size: clamp(.9rem,3.87cqw,1.12rem);
+  font-size: clamp(.9rem,calc(3.87 * var(--cw)),1.12rem);
   line-height: 1.25;
   max-width: 32em;
   text-wrap: pretty;
@@ -2187,7 +2192,7 @@ button:focus-visible {
   border: 0;
   padding: 0 .45em;
   min-height: 44px;
-  font-size: clamp(.9rem,4.05cqw,1.16rem);
+  font-size: clamp(.9rem,calc(4.05 * var(--cw)),1.16rem);
 }
 
 .event-directions svg {
@@ -2205,7 +2210,7 @@ button:focus-visible {
 }
 
 .wedding-event .page-nav button {
-  font-size: clamp(.82rem,3.3cqw,1.01rem);
+  font-size: clamp(.82rem,calc(3.3 * var(--cw)),1.01rem);
 }
 
 .scene-bridge-fold {
@@ -2279,7 +2284,7 @@ button:focus-visible {
 }
 
 .story-title {
-  font-size: clamp(1.55rem,8.75cqw,2.8rem);
+  font-size: clamp(1.55rem,calc(8.75 * var(--cw)),2.8rem);
   font-weight: 400;
   letter-spacing: -.038em;
   line-height: 1.1;
@@ -2294,7 +2299,7 @@ button:focus-visible {
 
 .schedule-heading p {
   margin-top: .5em;
-  font-size: clamp(1.03rem,5.1cqw,1.5rem);
+  font-size: clamp(1.03rem,calc(5.1 * var(--cw)),1.5rem);
   font-style: italic;
   line-height: 1.18;
 }
@@ -2318,13 +2323,13 @@ button:focus-visible {
 }
 
 .schedule-rows li {
-  min-height: 6.65cqh;
+  min-height: calc(6.65 * var(--ch));
   display: grid;
   grid-template-columns: minmax(3.05em,.75fr) minmax(max-content,1fr);
   gap: .85em;
   align-items: center;
   border-bottom: 1px solid var(--line-faint);
-  font-size: clamp(.95rem,4.9cqw,1.55rem);
+  font-size: clamp(.95rem,calc(4.9 * var(--cw)),1.55rem);
   line-height: 1.12;
   white-space: nowrap;
 }
@@ -2345,7 +2350,7 @@ button:focus-visible {
   position: absolute;
   z-index: 1;
   inset: auto 0 9.5%;
-  height: 61cqw;
+  height: calc(61 * var(--cw));
   pointer-events: none;
 }
 
@@ -2359,7 +2364,7 @@ button:focus-visible {
 
 .schedule-bride {
   left: -7%;
-  top: 16cqw;
+  top: calc(16 * var(--cw));
   width: 43%;
   z-index: 3;
   transform-origin: 89% 60%;
@@ -2367,7 +2372,7 @@ button:focus-visible {
 
 .schedule-groom {
   left: 62%;
-  top: -13cqw;
+  top: calc(-13 * var(--cw));
   width: 43%;
   z-index: 3;
   transform-origin: 19% 84%;
@@ -2387,7 +2392,7 @@ button:focus-visible {
 .clasp-paper {
   width: 51%;
   left: 24%;
-  top: 23.5cqw;
+  top: calc(23.5 * var(--cw));
   z-index: 2;
 }
 
@@ -2429,14 +2434,14 @@ button:focus-visible {
 }
 
 .story-page .page-nav button {
-  font-size: clamp(1rem,4cqw,1.2rem);
+  font-size: clamp(1rem,calc(4 * var(--cw)),1.2rem);
 }
 
 .album-page {
   display: grid;
   grid-template-rows: auto minmax(0,1fr) auto;
-  row-gap: clamp(10px,1.8cqh,18px);
-  padding: 6cqh 7.8% 1.2cqh;
+  row-gap: clamp(10px,calc(1.8 * var(--ch)),18px);
+  padding: calc(6 * var(--ch)) 7.8% calc(1.2 * var(--ch));
 }
 
 .album-title {
@@ -2449,7 +2454,7 @@ button:focus-visible {
 
 .album-mount {
   --gallery-gap: 12px;
-  --strip-height: clamp(51px, 23cqw, 93px);
+  --strip-height: clamp(51px, calc(23 * var(--cw)), 93px);
   --album-action-height: 44px;
   container-type: size;
   display: flex;
@@ -2465,7 +2470,7 @@ button:focus-visible {
   position: relative;
   isolation: isolate;
   flex: none;
-  width: min(96cqw,calc((100cqh - var(--strip-height) - var(--album-action-height) - 2 * var(--gallery-gap)) * .8));
+  width: min(calc(96 * var(--cw)),calc((calc(100 * var(--ch)) - var(--strip-height) - var(--album-action-height) - 2 * var(--gallery-gap)) * .8));
   aspect-ratio: 4 / 5;
   transform-origin: 50% 88%;
 }
@@ -2492,7 +2497,7 @@ button:focus-visible {
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: clamp(4px,1.45cqw,6px);
+  padding: clamp(4px,calc(1.45 * var(--cw)),6px);
   box-shadow: inset 0 0 0 1px var(--line-faint);
 }
 
@@ -2527,7 +2532,7 @@ button:focus-visible {
   flex: none;
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: clamp(5px,2.1cqw,10px);
+  gap: clamp(5px,calc(2.1 * var(--cw)),10px);
   width: 100%;
   height: var(--strip-height);
   perspective: 460px;
@@ -2536,7 +2541,7 @@ button:focus-visible {
 .album-tile {
   position: relative;
   min-height: 0;
-  padding: clamp(2px,1.06cqw,5px);
+  padding: clamp(2px,calc(1.06 * var(--cw)),5px);
   transform-origin: center bottom;
   box-shadow: 0 2px 4px var(--paper-shadow-soft),inset 0 0 0 1px var(--line-faint);
 }
@@ -2559,7 +2564,7 @@ button:focus-visible {
   color: var(--ink-on-wine);
   border: 1px solid var(--wine-red);
   border-radius: 4px;
-  font-size: clamp(1rem,5.3cqw,1.28rem);
+  font-size: clamp(1rem,calc(5.3 * var(--cw)),1.28rem);
 }
 
 .album-more:hover {
@@ -2575,7 +2580,7 @@ button:focus-visible {
   padding: clamp(8px,2.5vw,16px);
   margin: auto;
   width: min(calc(100vw - 24px),650px);
-  max-height: calc(100svh - 24px);
+  max-height: calc(calc(100 * var(--screen-h)) - 24px);
   color: var(--ink);
   background: var(--ivory-surface);
   box-shadow: 3px 4px 0 var(--wine-red),0 12px 34px var(--dialog-shadow);
@@ -2621,7 +2626,7 @@ button:focus-visible {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: min(68svh,100svh - 150px,740px);
+  height: min(calc(68 * var(--screen-h)),calc(100 * var(--screen-h)) - 150px,740px);
   background: var(--cream);
   touch-action: pan-y pinch-zoom;
 }
@@ -2640,16 +2645,16 @@ button:focus-visible {
   }
   .schedule-art {
     bottom: 9%;
-    height: 54cqw;
+    height: calc(54 * var(--cw));
   }
   .schedule-groom {
-    top: -17.5cqw;
+    top: calc(-17.5 * var(--cw));
   }
   .schedule-bride {
-    top: 11.5cqw;
+    top: calc(11.5 * var(--cw));
   }
   .clasp-paper {
-    top: 19cqw;
+    top: calc(19 * var(--cw));
   }
 }
 
@@ -2671,7 +2676,7 @@ button:focus-visible {
 }
 
 .guest-heading p {
-  font-size: clamp(1.01rem,4.65cqw,1.48rem);
+  font-size: clamp(1.01rem,calc(4.65 * var(--cw)),1.48rem);
   line-height: 1.28;
   margin-top: .55em;
   font-style: italic;
@@ -2682,7 +2687,7 @@ button:focus-visible {
   inset: 8% 4% 11%;
   display: grid;
   grid-template-rows: auto minmax(0,1fr);
-  gap: 2cqh;
+  gap: calc(2 * var(--ch));
   place-items: center;
   text-align: center;
 }
@@ -2690,11 +2695,11 @@ button:focus-visible {
 .memory-copy {
   display: grid;
   justify-items: center;
-  gap: 2.4cqh;
+  gap: calc(2.4 * var(--ch));
   width: 100%;
 }
 
-.memory-copy .story-title { font-size: min(8.2cqw, 5.5cqh); }
+.memory-copy .story-title { font-size: min(calc(8.2 * var(--cw)), calc(5.5 * var(--ch))); }
 .memory-art { width: 100%; height: 100%; }
 .paper-layer { filter: drop-shadow(1px 4px 3px #57371d44); }
 
@@ -2707,10 +2712,10 @@ button:focus-visible {
   margin: 0;
   padding: 0 0 0 1.35em;
   display: grid;
-  gap: 1.9cqh;
+  gap: calc(1.9 * var(--ch));
   text-align: left;
   list-style: none;
-  font-size: min(5.4cqw, 3.25cqh);
+  font-size: min(calc(5.4 * var(--cw)), calc(3.25 * var(--ch)));
   line-height: 1.26;
 }
 .milestones li { position: relative; }
@@ -2731,17 +2736,17 @@ button:focus-visible {
   position: absolute;
   left: calc(-1.02em + 2px);
   top: calc(.82em + 5px);
-  height: calc(100% + var(--step-gap, 1.9cqh) - .44em - 6px);
+  height: calc(100% + var(--step-gap, calc(1.9 * var(--ch))) - .44em - 6px);
   border-left: 1px solid #b45b47;
 }
 .milestones p { font-size: max(14px,.76em); margin-top: .22em; font-style: italic; }
-.count-date, .save-date, .wedding-message { font-size: min(5cqw, 3cqh); }
+.count-date, .save-date, .wedding-message { font-size: min(calc(5 * var(--cw)), calc(3 * var(--ch))); }
 .count-date { letter-spacing: .07em; }
 .clock-face {
   display: grid;
   grid-template-columns: repeat(4,1fr);
   width: 96%;
-  font-size: min(10cqw,6cqh);
+  font-size: min(calc(10 * var(--cw)),calc(6 * var(--ch)));
 }
 .clock-face[hidden], .wedding-message:empty, .save-date[hidden] { display: none; }
 .clock-face span { font-size: max(.39em,14px); }
@@ -2761,7 +2766,7 @@ button:focus-visible {
 .save-date:is(:hover,:focus-visible) { outline: 1px solid var(--champagne); outline-offset: 3px; }
 .paper-calendar {
   position: relative;
-  width: min(77cqw, 37cqh);
+  width: min(calc(77 * var(--cw)), calc(37 * var(--ch)));
   background: #fff6e6 url(assets/giay-soi-nga.webp) center / cover;
   box-shadow: 0 2px 0 #d5c5a7,0 5px 0 #fff8ed,0 7px 0 #deceb3,2px 12px 18px #51392440;
   container-type: inline-size;
@@ -2771,7 +2776,7 @@ button:focus-visible {
   padding: 5% 0 3%;
   background: var(--wine-surface);
   color: var(--ink-on-wine);
-  font-size: 6.4cqw;
+  font-size: calc(6.4 * var(--cw));
 }
 .paper-calendar::before,.paper-calendar::after {
   content: "";
@@ -2790,16 +2795,16 @@ button:focus-visible {
   grid-template-columns: repeat(7,1fr);
   padding: 4% 7% 0;
   text-align: center;
-  font: 4.5cqw/1 Georgia,serif;
+  font: calc(4.5 * var(--cw))/1 Georgia,serif;
 }
-.calendar-days span { position: relative; line-height: 9cqw; }
-.calendar-days span:nth-child(-n+7) { font-size: 3.6cqw; color: #986b34; }
+.calendar-days span { position: relative; line-height: calc(9 * var(--cw)); }
+.calendar-days span:nth-child(-n+7) { font-size: calc(3.6 * var(--cw)); color: #986b34; }
 .calendar-days .chosen-day { color: #a33225; font-weight: bold; }
 .chosen-day::before {
   content: "";
   position: absolute;
   inset: 0 3%;
-  border: .62cqw solid currentColor;
+  border: calc(.62 * var(--cw)) solid currentColor;
   border-radius: 50%;
   rotate: -14deg;
   box-shadow: 1px 1px 0 #a3322580;
@@ -2809,8 +2814,8 @@ button:focus-visible {
 .wish-page {
   display: grid;
   grid-template-rows: auto minmax(0,1fr) auto;
-  row-gap: clamp(10px,1.8cqh,18px);
-  padding: 6cqh 8% 1.2cqh;
+  row-gap: clamp(10px,calc(1.8 * var(--ch)),18px);
+  padding: calc(6 * var(--ch)) 8% calc(1.2 * var(--ch));
 }
 
 .wish-heading,.wish-page .page-nav {
@@ -2828,11 +2833,11 @@ button:focus-visible {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: clamp(10px,1.8cqh,18px);
+  gap: clamp(10px,calc(1.8 * var(--ch)),18px);
 }
 
 .wish-stage {
-  --wish-board-width: min(113cqw, 445px);
+  --wish-board-width: min(calc(113 * var(--cw)), 445px);
   position: relative;
   isolation: isolate;
   flex: 0 1 auto;
@@ -2864,11 +2869,11 @@ button:focus-visible {
   position: relative;
   height: 100%;
   margin: 0;
-  padding: clamp(9px,3.5cqw,16px) clamp(13px,5.15cqw,23px) clamp(25px,9cqw,39px);
+  padding: clamp(9px,calc(3.5 * var(--cw)),16px) clamp(13px,calc(5.15 * var(--cw)),23px) clamp(25px,calc(9 * var(--cw)),39px);
   display: flex;
   flex-direction: column;
   justify-content: safe center;
-  gap: clamp(5px,2.35cqw,9px);
+  gap: clamp(5px,calc(2.35 * var(--cw)),9px);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -2888,12 +2893,12 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   flex: none;
-  gap: clamp(4px,2cqw,9px);
+  gap: clamp(4px,calc(2 * var(--cw)),9px);
 }
 
 .wish-quote-mark {
   flex: none;
-  font-size: clamp(1.7rem,8.7cqw,2.5rem);
+  font-size: clamp(1.7rem,calc(8.7 * var(--cw)),2.5rem);
   line-height: .73;
   height: .63em;
 }
@@ -2901,7 +2906,7 @@ button:focus-visible {
 .wish-card blockquote {
   margin: 0;
   padding-bottom: .16em;
-  font-size: clamp(1rem,5.55cqw,1.36rem);
+  font-size: clamp(1rem,calc(5.55 * var(--cw)),1.36rem);
   line-height: 1.26;
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -2913,7 +2918,7 @@ button:focus-visible {
   align-items: baseline;
   gap: .52em;
   max-width: 72%;
-  font-size: clamp(.89rem,4.85cqw,1.13rem);
+  font-size: clamp(.89rem,calc(4.85 * var(--cw)),1.13rem);
   font-style: italic;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -2930,12 +2935,12 @@ button:focus-visible {
 .wish-writing {
   --brush-tip-x: .55%;
   --brush-tip-y: 75.7%;
-  --ink-size: clamp(25px, 10cqw, 36px);
+  --ink-size: clamp(25px, calc(10 * var(--cw)), 36px);
   position: absolute;
   z-index: 2;
   top: 81%;
   left: 74%;
-  width: clamp(101px,37cqw,147px);
+  width: clamp(101px,calc(37 * var(--cw)),147px);
   pointer-events: none;
 }
 
@@ -3004,7 +3009,7 @@ button:focus-visible {
 }
 
 .wish-pages button {
-  inline-size: clamp(20px,8cqw,40px);
+  inline-size: clamp(20px,calc(8 * var(--cw)),40px);
 }
 
 .wish-pages button:before {
@@ -3026,7 +3031,7 @@ button:focus-visible {
   background: var(--wine-surface);
   border: 1px solid var(--wine-red);
   border-radius: 4px;
-  font-size: clamp(1.03rem,5.4cqw,1.35rem);
+  font-size: clamp(1.03rem,calc(5.4 * var(--cw)),1.35rem);
   white-space: nowrap;
 }
 
@@ -3047,7 +3052,7 @@ button:focus-visible {
 .wish-dialog {
   border: 1px solid var(--line-medium);
   width: min(calc(100vw - 24px),424px);
-  max-height: calc(100svh - 24px);
+  max-height: calc(calc(100 * var(--screen-h)) - 24px);
   padding: clamp(.95rem,4.8vw,1.35rem);
   color: var(--ink);
   background: var(--ivory-surface);
@@ -3136,7 +3141,7 @@ button:focus-visible {
 .reply-page,.gift-page {
   display: flex;
   flex-direction: column;
-  padding: 8.8cqh 7.1cqw .45rem;
+  padding: calc(8.8 * var(--ch)) calc(7.1 * var(--cw)) .45rem;
 }
 
 .reply-page .guest-heading,.gift-page .guest-heading {
@@ -3144,15 +3149,15 @@ button:focus-visible {
 }
 
 .reply-heading .story-title {
-  font-size: clamp(1.7rem,8.8cqw,2.8rem);
+  font-size: clamp(1.7rem,calc(8.8 * var(--cw)),2.8rem);
 }
 
 .gift-heading .story-title {
-  font-size: clamp(1.8rem,9.25cqw,2.95rem);
+  font-size: clamp(1.8rem,calc(9.25 * var(--cw)),2.95rem);
 }
 
 .gift-heading p {
-  font-size: clamp(1rem,4.2cqw,1.33rem);
+  font-size: clamp(1rem,calc(4.2 * var(--cw)),1.33rem);
   text-wrap: balance;
 }
 
@@ -3176,14 +3181,14 @@ button:focus-visible {
 
 .reply-panel {
   width: min(100%,22rem);
-  margin: clamp(1.65rem,5.5cqh,3.5rem) auto 0;
+  margin: clamp(1.65rem,calc(5.5 * var(--ch)),3.5rem) auto 0;
   transform-origin: center bottom;
 }
 
 .reply-form {
   display: grid;
   gap: .48rem;
-  padding: clamp(.62rem,3.5cqw,1rem) clamp(.75rem,4cqw,1.2rem);
+  padding: clamp(.62rem,calc(3.5 * var(--cw)),1rem) clamp(.75rem,calc(4 * var(--cw)),1.2rem);
   background: var(--ivory-surface);
   border: 1px solid var(--paper-white);
   box-shadow: 0 2px 7px var(--paper-shadow-soft);
@@ -3207,7 +3212,7 @@ button:focus-visible {
   gap: .43em;
   min-height: 44px;
   cursor: pointer;
-  font-size: clamp(.95rem,4.3cqw,1.28rem);
+  font-size: clamp(.95rem,calc(4.3 * var(--cw)),1.28rem);
   line-height: 1.15;
 }
 
@@ -3246,7 +3251,7 @@ button:focus-visible {
 }
 
 .reply-message label {
-  font-size: clamp(.9rem,3.9cqw,1.12rem);
+  font-size: clamp(.9rem,calc(3.9 * var(--cw)),1.12rem);
   line-height: 1.2;
 }
 
@@ -3283,7 +3288,7 @@ button:focus-visible {
   resize: vertical;
   padding: .4em .55em;
   background: var(--control-fill);
-  font-size: clamp(1rem,4.1cqw,1.15rem);
+  font-size: clamp(1rem,calc(4.1 * var(--cw)),1.15rem);
 }
 
 .reply-message textarea:focus-visible {
@@ -3299,7 +3304,7 @@ button:focus-visible {
   border-radius: .32em;
   background: var(--wine-red);
   color: var(--ink-on-wine);
-  font-size: clamp(1.04rem,5.3cqw,1.58rem);
+  font-size: clamp(1.04rem,calc(5.3 * var(--cw)),1.58rem);
   line-height: 1.1;
 }
 
@@ -3314,7 +3319,7 @@ button:focus-visible {
 .reply-note,.reply-feedback {
   margin: .7rem auto 0;
   text-align: center;
-  font-size: clamp(.77rem,3.3cqw,1.02rem);
+  font-size: clamp(.77rem,calc(3.3 * var(--cw)),1.02rem);
   line-height: 1.27;
   text-wrap: balance;
 }
@@ -3337,8 +3342,8 @@ button:focus-visible {
   display: grid;
   grid-template-rows: minmax(0,1fr);
   place-items: center;
-  margin-inline: -7.1cqw;
-  padding: clamp(.75rem,2cqh,1.1rem) 0 .8rem;
+  margin-inline: calc(-7.1 * var(--cw));
+  padding: clamp(.75rem,calc(2 * var(--ch)),1.1rem) 0 .8rem;
   pointer-events: none;
 }
 
@@ -3346,7 +3351,7 @@ button:focus-visible {
   --reply-couple-base: 11%;
   position: relative;
   width: 100%;
-  height: min(100%,100cqw,47cqh);
+  height: min(100%,calc(100 * var(--cw)),calc(47 * var(--ch)));
 }
 
 .reply-art>img,.reply-ground>img,.reply-eave {
@@ -3374,7 +3379,7 @@ button:focus-visible {
 
 .reply-porch-step {
   right: 0;
-  bottom: calc(var(--reply-couple-base) - 2.25cqw);
+  bottom: calc(var(--reply-couple-base) - calc(2.25 * var(--cw)));
   width: 37%;
   height: auto;
   filter: var(--art-tone) drop-shadow(0 2px 2px var(--paper-shadow-soft));
@@ -3435,14 +3440,14 @@ button:focus-visible {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 8%;
-  margin: 9.3cqh 1% 2cqh;
+  margin: calc(9.3 * var(--ch)) 1% calc(2 * var(--ch));
 }
 
 .gift-envelope {
   display: grid;
   justify-items: center;
   align-content: start;
-  row-gap: 3.1cqh;
+  row-gap: calc(3.1 * var(--ch));
   min-width: 0;
   padding: 0;
   border: 0;
@@ -3453,7 +3458,7 @@ button:focus-visible {
 .gift-envelope span {
   padding: 0 .04em .32em;
   border-bottom: 1px solid currentColor;
-  font-size: clamp(.9rem,4.4cqw,1.28rem);
+  font-size: clamp(.9rem,calc(4.4 * var(--cw)),1.28rem);
   line-height: 1.12;
   letter-spacing: .15em;
   text-transform: uppercase;
@@ -3477,6 +3482,7 @@ button:focus-visible {
 
 .gift-dialog {
   width: min(calc(100% - 2.4rem),26rem);
+  max-height: min(85vh,35rem);
   max-height: min(85dvh,35rem);
   padding: 1.6rem;
   color: var(--ink);
@@ -3543,26 +3549,26 @@ button:focus-visible {
 
 @container (max-height: 745px) {
   .reply-page {
-    padding-top: 7cqh;
+    padding-top: calc(7 * var(--ch));
   }
 }
 
 @media(max-width:590px) {
   .reply-panel {
-    margin-top: clamp(1.25rem,4cqh,2.25rem);
+    margin-top: clamp(1.25rem,calc(4 * var(--ch)),2.25rem);
   }
   .reply-scene {
-    padding-top: clamp(.5rem,1.5cqh,.875rem);
+    padding-top: clamp(.5rem,calc(1.5 * var(--ch)),.875rem);
   }
   .reply-art {
-    height: min(100%,100cqw,49cqh);
+    height: min(100%,calc(100 * var(--cw)),calc(49 * var(--ch)));
   }
   .reply-house {
     display: block;
     position: absolute;
     right: 0;
     bottom: 12%;
-    height: min(88%,92cqw);
+    height: min(88%,calc(92 * var(--cw)));
     aspect-ratio: 636 / 1050;
   }
   .reply-eave {
@@ -3598,23 +3604,23 @@ button:focus-visible {
 }
 
 .thanks-heading .story-title {
-  font-size: clamp(2.1rem,13.5cqw,4.3rem);
+  font-size: clamp(2.1rem,calc(13.5 * var(--cw)),4.3rem);
   font-weight: 400;
   letter-spacing: -.045em;
 }
 
 .thanks-message,.thanks-farewell {
   color: var(--ink);
-  font-size: clamp(1rem,5.45cqw,1.68rem);
+  font-size: clamp(1rem,calc(5.45 * var(--cw)),1.68rem);
   line-height: 1.47;
 }
 
 .thanks-message {
-  margin-top: 4.45cqh;
+  margin-top: calc(4.45 * var(--ch));
 }
 
 .thanks-farewell {
-  margin-top: .7cqh;
+  margin-top: calc(.7 * var(--ch));
   font-style: italic;
 }
 
@@ -3639,8 +3645,8 @@ button:focus-visible {
 }
 
 .thanks-figures {
-  inset: auto auto 5.5cqw 4%;
-  width: min(78%,29.6cqh);
+  inset: auto auto calc(5.5 * var(--cw)) 4%;
+  width: min(78%,calc(29.6 * var(--ch)));
   height: auto;
   transform-origin: 50% 100%;
   filter: var(--art-tone) drop-shadow(2px 4px 2.8px var(--paper-shadow-soft));
@@ -3654,7 +3660,7 @@ button:focus-visible {
   align-items: baseline;
   gap: .5em;
   color: var(--ink);
-  font-size: clamp(1.15rem,6.4cqw,1.96rem);
+  font-size: clamp(1.15rem,calc(6.4 * var(--cw)),1.96rem);
   font-style: italic;
   line-height: 1.14;
   text-align: center;
@@ -3684,7 +3690,7 @@ button:focus-visible {
     top: 10%;
   }
   .thanks-message {
-    margin-top: 3.3cqh;
+    margin-top: calc(3.3 * var(--ch));
   }
 }
 
@@ -3701,12 +3707,12 @@ button:focus-visible {
 }
 
 .hero:has(#portrait[hidden]) .hero-names {
-  margin-block-start: 8cqh;
+  margin-block-start: calc(8 * var(--ch));
 }
 
 .reception-lunar {
   margin: 0;
-  font-size: clamp(.7rem,3.2cqw,1rem);
+  font-size: clamp(.7rem,calc(3.2 * var(--cw)),1rem);
   font-style: italic;
   letter-spacing: .02em;
   white-space: normal;
@@ -3731,7 +3737,7 @@ button:focus-visible {
 }
 
 .hero-names {
-  font-size: clamp(1.7rem,10.2cqw,3.3rem);
+  font-size: clamp(1.7rem,calc(10.2 * var(--cw)),3.3rem);
 }
 
 .hero-actions .replay {
@@ -3746,7 +3752,7 @@ button:focus-visible {
 }
 
 .hero-actions .hero-next {
-  font-size: clamp(1rem,4.6cqw,1.3rem);
+  font-size: clamp(1rem,calc(4.6 * var(--cw)),1.3rem);
   padding: 0 .25em;
   gap: .4em;
   text-decoration: underline;
@@ -3759,7 +3765,7 @@ button:focus-visible {
 }
 
 .event-place h3 {
-  font-size: clamp(1.15rem,5.6cqw,1.8rem);
+  font-size: clamp(1.15rem,calc(5.6 * var(--cw)),1.8rem);
 }
 
 .schedule-details {
@@ -3788,13 +3794,13 @@ button:focus-visible {
 
 @media(max-width:590px) {
   .reception-banquet {
-    inset: auto 22% 13cqw;
+    inset: auto 22% calc(13 * var(--cw));
   }
   .reception-backdrop {
     top: 40%;
     left: 9%;
     width: 82%;
-    height: min(27cqw,28%);
+    height: min(calc(27 * var(--cw)),28%);
   }
   .event-place {
     top: 75.5%;

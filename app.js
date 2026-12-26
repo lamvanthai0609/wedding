@@ -13,7 +13,7 @@
   const shouldSkipMotion = () =>
     reducedMotion.matches ||
     typeof invitation.animate != "function" ||
-    typeof CSS.registerProperty != "function";
+    window.simpleInvitationMotion;
   let revision = 0;
   function animateElement(target, keyframes, duration, delay = 0, easing = easeOut) {
     const animation = (typeof target == "string" ? document.querySelector(target) : target).animate(
@@ -726,6 +726,9 @@
     const runId = ++revision;
     if (shouldSkipMotion()) {
       settlePhase("hero", heroNames);
+      if (!reducedMotion.matches && hero.animate) {
+        hero.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+      }
       return;
     }
     invitation.focus({
@@ -815,7 +818,11 @@
     phase: () => invitation.dataset.phase,
     open: () => openInvitation(),
   };
-  captureMode
-    ? (document.documentElement.classList.add("thiep-capture"), settlePhase("welcome"))
-    : unfoldInvitation();
+  function start() {
+    captureMode
+      ? (document.documentElement.classList.add("thiep-capture"), settlePhase("welcome"))
+      : unfoldInvitation();
+  }
+  if (window.invitationReady) document.addEventListener("thiep:rendered", start, { once: true });
+  else start();
 })();

@@ -10,8 +10,12 @@
       content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng mình."
     />
     <title>Wending — Văn Thái &amp; Ngọc Thuý</title>
-    <script src="config/wedding-config.js"></script>
     <meta charset="utf-8" />
+    <script src="config/wedding-config.js"></script>
+    <script src="config/google.js"></script>
+    <script src="google-api.js"></script>
+    <script src="guest.js"></script>
+    <script src="config/wedding-runtime.js"></script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#747d44" />
     <link
@@ -26,13 +30,75 @@
     <link rel="stylesheet" href="responsive.css" />
     <script src="theme.js" defer></script>
     <link rel="stylesheet" href="book.css" />
+    <link rel="stylesheet" href="crane-intro.css" />
+    <script src="compatibility.js" defer></script>
     <script src="book.js" defer></script>
     <script src="app.js" defer=""></script>
     <script src="journey.js" defer=""></script>
     <link rel="preload" as="image" href="assets/giay-soi-nga.webp" />
-    <link rel="preload" as="image" href="assets/911f344ab8493611.webp" />
+    <link rel="preload" as="image" href="assets-green/forest-paper.webp" />
   </head>
   <body>
+    <aside id="connection-note" role="status" hidden>
+      <span></span>
+      <button type="button">Thử lại</button>
+    </aside>
+    <section id="crane-intro" aria-label="Mở thiệp cưới">
+      <svg class="crane-scene" viewBox="0 0 720 288" aria-hidden="true">
+        <defs>
+          <linearGradient id="plumage" x2=".2" y2="1">
+            <stop stop-color="#fffef8"/><stop offset=".56" stop-color="#fff9e9"/><stop offset="1" stop-color="#d9c5a5"/>
+          </linearGradient>
+          <linearGradient id="flight-ink" x2=".4" y2="1">
+            <stop stop-color="#273c36"/><stop offset="1" stop-color="#68735c"/>
+          </linearGradient>
+          <g id="crane-pair-half">
+            <path d="M192 156Q122 176 56 196l-19 2m147-35Q117 188 75 207l-17 4" fill="none" stroke="#70614a" stroke-width="2.4" stroke-linecap="round"/>
+            <g class="crane-far-wing">
+              <path fill="#cebe9e" d="M211 168C200 122 217 55 132 11Q142 37 163 57L137 38Q145 57 170 77L145 64Q152 83 169 96Q141 91 148 97L189 159Z"/>
+            </g>
+            <path fill="url(#flight-ink)" d="M212 142Q151 139 99 183L135 173L117 192Q143 184 158 176L145 191L212 166Z"/>
+            <path fill="url(#plumage)" stroke="#bda477" stroke-width="1.1" d="M125 173Q181 114 238 139Q256 139 268 105L283 111Q264 184 201 181Q176 178 161 168Z"/>
+            <g class="crane-bow">
+              <path fill="url(#plumage)" stroke="#bda477" stroke-width="1.1" d="M244 138C263 122 259 82 294 67Q322 54 342 87L329 93Q313 72 295 86C281 97 280 129 254 155"/>
+              <path fill="#304238" d="M254 155C284 126 275 91 302 80Q319 73 337 88L328 95Q310 77 297 90C281 106 286 129 254 155"/>
+              <path fill="#b23222" d="M308 64Q328 62 340 84Q322 70 308 73Z"/>
+              <path fill="#866333" d="M335 79L359 118L329 94Z"/>
+              <path fill="#dab165" d="M335 79L359 118L333 87Z"/>
+              <circle cx="326" cy="80" r="2.9" fill="#332a20" stroke="#fff6d8"/>
+            </g>
+            <g class="crane-wing">
+              <path fill="url(#flight-ink)" d="M230 149Q208 74 139 59Q81 46 42 13Q52 43 95 61Q49 48 27 35Q44 63 92 77Q64 75 36 64Q52 89 99 94L52 91Q71 110 109 111L76 115Q102 132 136 128L110 139Q129 148 172 141Z"/>
+              <path fill="url(#plumage)" stroke="#b59e73" d="M238 156Q235 81 147 57Q103 47 73 29Q80 47 120 64L80 52Q95 72 130 82L93 74Q108 94 144 99L108 96Q126 114 161 115L132 117Q152 131 180 132L158 136Q184 152 206 151Z"/>
+              <path fill="none" stroke="#c4a97b" stroke-linecap="round" d="M225 139Q198 80 120 64M211 135Q177 97 130 82M198 135Q168 112 144 99M201 111Q171 77 136 68"/>
+            </g>
+          </g>
+          <path id="crane-thread" pathLength="1" d="M25 230C139 182 197 299 341 241C379 226 358 206 350 218C338 231 369 251 383 259"/>
+          <g id="crane-xi" fill="none" stroke="currentColor" stroke-width="4">
+            <path d="M-29-24H0M-15-30V-17M-27-17H-3M-25-10H-5V-2H-25ZM-23 0L-20 8M-8 0L-11 8M-31 8H0M-26 15H-4V26H-26Z"/>
+          </g>
+        </defs>
+        <circle cx="360" cy="145" r="125" fill="#e4c58b" opacity=".19"/>
+        <circle cx="360" cy="145" r="132" fill="none" stroke="#bb904a" opacity=".65"/>
+        <g class="crane-seal" color="#ac3425">
+          <g transform="translate(360 165)">
+            <circle r="42" fill="#fff4dd" stroke="#c49751"/>
+            <circle r="39" fill="none" stroke="#c49751" stroke-width=".7"/>
+            <use href="#crane-xi"/><use href="#crane-xi" transform="scale(-1 1)"/>
+          </g>
+        </g>
+        <g class="crane-silk" fill="none" stroke="#b34230" stroke-width="2" stroke-linecap="round">
+          <use href="#crane-thread"/><use href="#crane-thread" transform="translate(720 0) scale(-1 1)"/>
+        </g>
+        <g class="crane-flight"><use href="#crane-pair-half"/></g>
+        <g transform="translate(720 0) scale(-1 1)"><g class="crane-flight"><use href="#crane-pair-half"/></g></g>
+      </svg>
+      <div class="crane-caption">
+        <p class="crane-title">Trân trọng kính mời</p>
+        <p id="crane-status" role="status">Đang mở thiệp…</p>
+        <button type="button" id="crane-retry" hidden>Thử lại</button>
+      </div>
+    </section>
     <script>
       (function () {
         var ua = navigator.userAgent || "";
@@ -324,7 +390,6 @@
           id="wedding-music"
           preload="none"
           loop=""
-          src="./assets/moi-duyen-vang.mp3"
         ></audio>
         <div class="quick-navigation" hidden="">
           <button
@@ -728,37 +793,37 @@
               <div class="porch-stage" data-gesture="">
                 <img
                   class="porch-road"
-                  src="assets/6c65bc241218ef29.webp"
+                  data-art-src="assets/6c65bc241218ef29.webp"
                   alt=""
                 />
                 <div class="porch-lantern-glow"></div>
                 <img
                   class="porch-eave"
                   data-paper-tone=""
-                  src="assets/6a4a68a1313eaeb3.webp"
+                  data-art-src="assets/6a4a68a1313eaeb3.webp"
                   alt=""
                 />
                 <div class="porch-door-light"></div>
                 <div class="porch-doorway">
                   <img
                     class="porch-jamb porch-jamb-left"
-                    src="assets/74b3ed78a4104906.webp"
+                    data-art-src="assets/74b3ed78a4104906.webp"
                     alt=""
                   />
                   <img
                     class="porch-jamb porch-jamb-right"
-                    src="assets/74b3ed78a4104906.webp"
+                    data-art-src="assets/74b3ed78a4104906.webp"
                     alt=""
                   />
                   <img
                     class="porch-lintel"
-                    src="assets/0ff382f077c3432a.webp"
+                    data-art-src="assets/0ff382f077c3432a.webp"
                     alt=""
                   />
                   <div class="porch-leaf">
                     <img
                       data-paper-tone="deep"
-                      src="assets/e70ae34fcd6b2e84.webp"
+                      data-art-src="assets/e70ae34fcd6b2e84.webp"
                       alt=""
                     />
                   </div>
@@ -766,12 +831,12 @@
                 <img
                   class="porch-lantern"
                   data-paper-tone="deep"
-                  src="assets/d35a39081a5b839c.webp"
+                  data-art-src="assets/d35a39081a5b839c.webp"
                   alt=""
                 />
                 <img
                   class="porch-couple"
-                  src="assets/433eafc0df4d923b.webp"
+                  data-art-src="assets/433eafc0df4d923b.webp"
                   alt=""
                 />
               </div>
@@ -807,33 +872,33 @@
             <div class="procession-stage" data-gesture="" aria-hidden="true">
               <img
                 class="procession-bank"
-                src="assets/d43163949b272c5e.webp"
+                data-art-src="assets/d43163949b272c5e.webp"
                 alt=""
                 data-piece="nen-cau"
               />
               <div class="procession-road">
                 <img
                   data-paper-tone="deep"
-                  src="assets/158f674eefe31760.webp"
+                  data-art-src="assets/158f674eefe31760.webp"
                   alt=""
                   data-piece="loi-ruoc-01"
                 />
                 <img
                   data-paper-tone="deep"
-                  src="assets/0045350fd4d39f5c.webp"
+                  data-art-src="assets/0045350fd4d39f5c.webp"
                   alt=""
                   data-piece="loi-ruoc-02"
                 />
                 <img
                   data-paper-tone="deep"
-                  src="assets/69ad9e0603cce1b6.webp"
+                  data-art-src="assets/69ad9e0603cce1b6.webp"
                   alt=""
                   data-piece="loi-ruoc-03"
                 />
               </div>
               <img
                 class="procession-scenery procession-home procession-home-left"
-                src="assets/f7cfcc38504dc3f3.webp"
+                data-art-src="assets/f7cfcc38504dc3f3.webp"
                 alt=""
                 width="560"
                 height="415"
@@ -841,7 +906,7 @@
               />
               <img
                 class="procession-scenery procession-home procession-home-right"
-                src="assets/0a681b7d3adde724.webp"
+                data-art-src="assets/0a681b7d3adde724.webp"
                 alt=""
                 width="580"
                 height="441"
@@ -849,7 +914,7 @@
               />
               <img
                 class="procession-scenery procession-trees procession-tree-left"
-                src="assets/journey/cau-nha-gai.webp"
+                data-art-src="assets/journey/cau-nha-gai.webp"
                 alt=""
                 width="219"
                 height="452"
@@ -857,7 +922,7 @@
               />
               <img
                 class="procession-scenery procession-trees procession-tree-right"
-                src="assets/journey/cau-nha-trai.webp"
+                data-art-src="assets/journey/cau-nha-trai.webp"
                 alt=""
                 width="253"
                 height="478"
@@ -865,7 +930,7 @@
               />
               <img
                 class="procession-scenery procession-bridge"
-                src="assets/a060d5a2224074c5.webp"
+                data-art-src="assets/a060d5a2224074c5.webp"
                 alt=""
                 width="600"
                 height="175"
@@ -875,7 +940,7 @@
                 <span class="procession-shadow"></span>
                 <img
                   class="carrier carrier-back"
-                  src="assets/d838128850ed8b7d.webp"
+                  data-art-src="assets/d838128850ed8b7d.webp"
                   alt=""
                   data-piece="nguoi-khieng-sau"
                 />
@@ -883,7 +948,7 @@
                   <img
                     class="palanquin-pole"
                     data-paper-tone="deep"
-                    src="assets/journey/don-khieng.webp"
+                    data-art-src="assets/journey/don-khieng.webp"
                     alt=""
                     data-piece="don-khieng"
                   />
@@ -891,7 +956,7 @@
                     <img
                       class="palanquin"
                       data-paper-tone="deep"
-                      src="assets/71e5d732b536caa2.webp"
+                      data-art-src="assets/71e5d732b536caa2.webp"
                       alt=""
                       width="430"
                       height="480"
@@ -899,13 +964,13 @@
                     />
                     <img
                       class="palanquin-curtain curtain-left"
-                      src="assets/d2c0e57a01eb0476.webp"
+                      data-art-src="assets/d2c0e57a01eb0476.webp"
                       alt=""
                       data-piece="rem-trai"
                     />
                     <img
                       class="palanquin-curtain curtain-right"
-                      src="assets/554c755c617eb70c.webp"
+                      data-art-src="assets/554c755c617eb70c.webp"
                       alt=""
                       data-piece="rem-phai"
                     />
@@ -913,7 +978,7 @@
                 </div>
                 <img
                   class="carrier carrier-front"
-                  src="assets/6b8da86f64af8676.webp"
+                  data-art-src="assets/6b8da86f64af8676.webp"
                   alt=""
                   data-piece="nguoi-khieng-truoc"
                 />
@@ -1003,7 +1068,7 @@
                   height="647"
                 >
                   <image
-                    href="assets/d942ff0b7e846f23.webp"
+                    data-art-src="assets/d942ff0b7e846f23.webp"
                     width="209"
                     height="647"
                     filter="url(#green-paper)"
@@ -1018,7 +1083,7 @@
                   data-fold-road=""
                 >
                   <image
-                    href="assets/e7f11e91b17974b9.webp"
+                    data-art-src="assets/e7f11e91b17974b9.webp"
                     width="670"
                     height="156"
                     filter="url(#green-paper)"
@@ -1032,7 +1097,7 @@
                     height="456"
                   >
                     <image
-                      href="assets/events/voan.webp"
+                      data-art-src="assets/events/voan.webp"
                       width="534"
                       height="456"
                       filter="url(#ceremony-tone-cream)"
@@ -1071,12 +1136,12 @@
                     </defs>
                     <g filter="url(#blue-fabric)">
                       <image
-                        href="assets/aefba078b05cb5f0.webp"
+                        data-art-src="assets/aefba078b05cb5f0.webp"
                         width="631"
                         height="565"
                       ></image>
                       <image
-                        href="assets/1d6c2abb0a3a26a2.webp"
+                        data-art-src="assets/1d6c2abb0a3a26a2.webp"
                         x="208"
                         y="145"
                         width="100"
@@ -1204,7 +1269,7 @@
               <div class="reception-art event-art" aria-hidden="true">
                 <img
                   class="reception-backdrop"
-                  src="assets/3af82ee9cf3fbade.webp"
+                  data-art-src="assets/3af82ee9cf3fbade.webp"
                   alt=""
                   width="1250"
                   height="307"
@@ -1213,7 +1278,7 @@
                   <img
                     class="banquet-legs"
                     data-paper-tone="deep"
-                    src="assets/a6fb22b4f48766ec.webp"
+                    data-art-src="assets/a6fb22b4f48766ec.webp"
                     alt=""
                     width="383"
                     height="334"
@@ -1221,28 +1286,28 @@
                   <img
                     class="banquet-tabletop"
                     data-paper-tone="deep"
-                    src="assets/00b347e2a585277a.webp"
+                    data-art-src="assets/00b347e2a585277a.webp"
                     alt=""
                     width="880"
                     height="322"
                   />
                   <img
                     class="banquet-card"
-                    src="assets/b89c538b7ac129c8.webp"
+                    data-art-src="assets/b89c538b7ac129c8.webp"
                     alt=""
                     width="430"
                     height="194"
                   />
                   <img
                     class="banquet-setting banquet-setting-left"
-                    src="assets/508953f1cfecc7bd.webp"
+                    data-art-src="assets/508953f1cfecc7bd.webp"
                     alt=""
                     width="430"
                     height="226"
                   />
                   <img
                     class="banquet-setting banquet-setting-right"
-                    src="assets/03618c2ff761404f.webp"
+                    data-art-src="assets/03618c2ff761404f.webp"
                     alt=""
                     width="430"
                     height="217"
@@ -1370,13 +1435,13 @@
                 <img
                   class="reach-paper reach-bride"
                   data-paper-tone=""
-                  src="assets/0c2935df6833a59b.webp"
+                  data-art-src="assets/0c2935df6833a59b.webp"
                   alt=""
                 />
                 <img
                   class="sleeve-paper sleeve-bride"
                   data-paper-tone=""
-                  src="assets/437b30a899e992db.webp"
+                  data-art-src="assets/437b30a899e992db.webp"
                   alt=""
                 />
               </div>
@@ -1384,32 +1449,32 @@
                 <img
                   class="reach-paper reach-groom"
                   data-paper-tone=""
-                  src="assets/c2705bef85a93bb0.webp"
+                  data-art-src="assets/c2705bef85a93bb0.webp"
                   alt=""
                 />
                 <img
                   class="sleeve-paper sleeve-groom"
                   data-paper-tone="deep"
-                  src="assets/bf718fb424edab66.webp"
+                  data-art-src="assets/bf718fb424edab66.webp"
                   alt=""
                 />
               </div>
               <img
                 class="clasp-paper"
                 data-paper-tone=""
-                src="assets/a54421965d5c3b01.webp"
+                data-art-src="assets/a54421965d5c3b01.webp"
                 alt=""
               />
               <img
                 class="clasp-paper clasp-in-cuff clasp-in-groom-cuff"
                 data-paper-tone=""
-                src="assets/a54421965d5c3b01.webp"
+                data-art-src="assets/a54421965d5c3b01.webp"
                 alt=""
               />
               <img
                 class="clasp-paper clasp-in-cuff clasp-in-bride-cuff"
                 data-paper-tone=""
-                src="assets/a54421965d5c3b01.webp"
+                data-art-src="assets/a54421965d5c3b01.webp"
                 alt=""
               />
             </div>
@@ -1447,7 +1512,7 @@
               <div class="album-print">
                 <button class="main-photo" type="button" data-album-photo="0">
                   <img
-                    src="./assets/story/anh-01.webp"
+                    data-art-src="./assets/story/anh-01.webp"
                     width="1040"
                     height="1300"
                     alt="Cùng bước qua ngưỡng cửa"
@@ -1456,35 +1521,35 @@
                 <img
                   class="photo-corner corner-top"
                   data-paper-tone=""
-                  src="assets/66cbd172542e4a2a.webp"
+                  data-art-src="assets/66cbd172542e4a2a.webp"
                   alt=""
                 />
                 <img
                   class="photo-corner corner-bottom"
                   data-paper-tone=""
-                  src="assets/66cbd172542e4a2a.webp"
+                  data-art-src="assets/66cbd172542e4a2a.webp"
                   alt=""
                 />
               </div>
               <div class="album-strip" data-count="4">
                 <button class="album-tile" type="button" data-album-photo="1">
-                  <img src="./assets/story/anh-02.webp" alt="Cười bên nhau" />
+                  <img data-art-src="./assets/story/anh-02.webp" alt="Cười bên nhau" />
                 </button>
                 <button class="album-tile" type="button" data-album-photo="2">
                   <img
-                    src="./assets/story/anh-03.webp"
+                    data-art-src="./assets/story/anh-03.webp"
                     alt="Khoảnh khắc trao nhẫn"
                   />
                 </button>
                 <button class="album-tile" type="button" data-album-photo="3">
                   <img
-                    src="./assets/story/anh-04.webp"
+                    data-art-src="./assets/story/anh-04.webp"
                     alt="Dạo bước qua sân"
                   />
                 </button>
                 <button class="album-tile" type="button" data-album-photo="4">
                   <img
-                    src="./assets/story/anh-05.webp"
+                    data-art-src="./assets/story/anh-05.webp"
                     alt="Nắm tay bước vào nhà"
                   />
                 </button>
@@ -1616,7 +1681,7 @@
                 </g>
                 <image
                   class="paper-layer"
-                  href="assets/story/ve-chung-mot-nha.png"
+                  data-art-src="assets/story/ve-chung-mot-nha.webp"
                   x="52"
                   y="112"
                   width="210"
@@ -1735,7 +1800,7 @@
                 <img
                   class="wish-board-art"
                   data-paper-tone="deep"
-                  src="assets/8b5891207f761211.webp"
+                  data-art-src="assets/8b5891207f761211.webp"
                   alt=""
                   width="1024"
                   height="820"
@@ -1774,7 +1839,7 @@
                   </svg>
                   <img
                     class="wish-brush"
-                    src="assets/cedbb54e029a84cb.webp"
+                    data-art-src="assets/cedbb54e029a84cb.webp"
                     alt=""
                     width="720"
                     height="595"
@@ -1856,6 +1921,7 @@
                 id="rsvpForm"
                 data-form="rsvp"
               >
+                <input type="hidden" name="guestName" />
                 <fieldset class="reply-options">
                   <legend class="reply-visually-hidden">Tham dự lễ cưới</legend>
                   <label
@@ -1922,7 +1988,7 @@
                   <img
                     class="reply-eave"
                     data-paper-tone=""
-                    src="assets/45d73b6d83023a86.webp"
+                    data-art-src="assets/45d73b6d83023a86.webp"
                     alt=""
                     width="636"
                     height="1050"
@@ -1931,14 +1997,14 @@
                     <img
                       class="reply-lantern-paper"
                       data-paper-tone="deep"
-                      src="assets/f000461a3d0305d6.webp"
+                      data-art-src="assets/f000461a3d0305d6.webp"
                       alt=""
                       width="440"
                       height="860"
                     />
                     <img
                       class="reply-lantern-hy"
-                      src="assets/f45a1fb09a780840.svg"
+                      data-art-src="assets/f45a1fb09a780840.svg"
                       alt=""
                     />
                   </div>
@@ -1946,7 +2012,7 @@
                 <div class="reply-ground">
                   <img
                     class="reply-road"
-                    src="assets/1e869ce0f771b5ff.webp"
+                    data-art-src="assets/1e869ce0f771b5ff.webp"
                     alt=""
                     width="1100"
                     height="157"
@@ -1954,7 +2020,7 @@
                   <img
                     class="reply-porch-step"
                     data-paper-tone=""
-                    src="assets/813d39eeecb87440.webp"
+                    data-art-src="assets/813d39eeecb87440.webp"
                     alt=""
                     width="893"
                     height="117"
@@ -1962,14 +2028,14 @@
                 </div>
                 <img
                   class="reply-figures reply-guests"
-                  src="assets/8212be7aa8935a79.webp"
+                  data-art-src="assets/8212be7aa8935a79.webp"
                   alt=""
                   width="431"
                   height="686"
                 />
                 <img
                   class="reply-figures reply-couple"
-                  src="assets/bde236f7e347ffb7.webp"
+                  data-art-src="assets/bde236f7e347ffb7.webp"
                   alt=""
                   width="587"
                   height="672"
@@ -2018,7 +2084,7 @@
                 <span>Nhà trai</span>
                 <img
                   data-paper-tone="deep"
-                  src="assets/b0abb8961184f671.webp"
+                  data-art-src="assets/b0abb8961184f671.webp"
                   width="400"
                   height="719"
                   alt=""
@@ -2035,7 +2101,7 @@
                 <span>Nhà gái</span>
                 <img
                   data-paper-tone=""
-                  src="assets/155be08f15d39f45.webp"
+                  data-art-src="assets/155be08f15d39f45.webp"
                   width="412"
                   height="716"
                   alt=""
@@ -2083,7 +2149,7 @@
               <img
                 class="thanks-step"
                 data-paper-tone=""
-                src="assets/d9148926409ecae6.webp"
+                data-art-src="assets/d9148926409ecae6.webp"
                 width="908"
                 height="467"
                 alt=""
@@ -2091,7 +2157,7 @@
               <img
                 class="thanks-figures"
                 data-paper-tone=""
-                src="assets/6c6b165f3dd6248b.webp"
+                data-art-src="assets/6c6b165f3dd6248b.webp"
                 width="830"
                 height="952"
                 alt=""

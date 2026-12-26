@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/nha-trai/:id([a-f0-9]{20})",
+      "destination": "/invite.html"
+    },
+    {
+      "source": "/nha-gai/:id([a-f0-9]{20})",
+      "destination": "/invite.html"
+    }
+  ]
+}

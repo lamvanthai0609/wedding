@@ -1,35 +1,107 @@
+/* Measured units replace container units only on browsers without native support. */
+@supports not ((width: 1cqw) and (height: 1cqh)) {
+  :root { --cw: 1vw; --ch: var(--screen-h); }
+  :is(.invitation, .album-mount, .wish-content) > * {
+    --cw: var(--box-width, 1vw);
+    --ch: var(--box-height, var(--screen-h));
+  }
+  /* Without size containment the illustrated board can expand its own grid track. */
+  .wish-content, .album-mount { min-width: 0; }
+  .paper-calendar > * { --cw: var(--box-width); }
+  @media (min-width: 768px) {
+    :is(.event-art, .schedule-art, .reply-art, .thanks-stage) > * { --cw: var(--box-width); }
+    .reply-scene > * { --ch: var(--box-height); }
+  }
+  @media (min-width: 900px) and (orientation: landscape) {
+    :is(.scene, .procession-stage) > * { --cw: var(--box-width); }
+  }
+  @media (max-height: 745px) {
+    .reply-page { padding-top: calc(7 * var(--ch)); }
+  }
+  @media (max-height: 735px) {
+    .thanks-heading { top: 10%; }
+    .thanks-message { margin-top: calc(3.3 * var(--ch)); }
+  }
+}
+@supports not (color: color-mix(in srgb, white, black)) {
+  :root {
+    --line-faint: #444d2347;
+    --line-medium: #444d2387;
+    --control-fill: #fffaf152;
+    --control-hover: #fffaf1b8;
+    --paper-shadow-soft: #663a2c42;
+    --paper-shadow-strong: #663a2c5e;
+    --dialog-shadow: #0c291f4a;
+    --dialog-backdrop: #0c291f8f;
+  }
+}
+.simple-invitation .paper-surface { --floor-perspective: 0; }
+.simple-invitation .paper-back { --back-perspective: 0; }
+.simple-invitation .card-shadow { --floor-reach: calc(.125 * var(--sheet-length)); }
+.simple-invitation .crane-scene :is(.crane-far-wing, .crane-wing, .crane-bow) { animation: none; }
+.simple-invitation .crane-scene { filter: none; }
+.fallback-dialog:not([open]) { display: none; }
+.fallback-dialog[open] {
+  display: block;
+  position: fixed;
+  z-index: 1000;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  overflow: auto;
+  box-shadow: 0 0 0 100vmax var(--dialog-backdrop);
+}
+.modal-active { overflow: hidden; }
+.modal-active .invitation-book { pointer-events: none; }
+
 /* The figures share a narrow coordinate system even when the paper is wider. */
+/* A single envelope must leave room for the footer even on short phones. */
+#gifts[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+#gifts[data-count="1"] img { max-width: calc(26 * var(--ch)); }
+.gift-page .page-nav { flex: none; }
+@media (max-width: 590px) and (orientation: portrait) {
+  /* Safari's toolbar can make the visible screen shorter than the book. */
+  .gift-page .page-nav { margin-bottom: max(0px, calc(100 * (var(--ch) - var(--screen-h)))); }
+}
+.gift-page .gift-envelopes { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.gift-page .gift-envelope { min-height: 0; grid-template-rows: auto minmax(0, 1fr); }
+.gift-page .gift-envelope img { min-height: 0; max-height: 100%; object-fit: contain; object-position: top; }
+#guest.long-name { font-size: min(calc(5.2 * var(--cw)), calc(3.4 * var(--ch))); margin-top: .3em; text-wrap: balance; }
+[data-side] .guest-block .eyebrow { letter-spacing: .1em; }
+[data-side] .reply-heading p { overflow-wrap: anywhere; }
+[data-side] .porch-guest-long { font-size: min(calc(7 * var(--cw)), calc(4.6 * var(--ch))); }
 .spread-title, .spread-date, .wish-composer { display: none; }
 
 @media (min-width: 768px) {
-  body { align-items: center; --book-width: min(92vw, 67svh, 820px); }
+  body { align-items: center; --book-width: min(92vw, calc(67 * var(--screen-h)), 820px); }
   .invitation-book { width: var(--book-width); }
   .invitation {
-    height: clamp(680px, 95svh, 1220px);
+    height: clamp(680px, calc(95 * var(--screen-h)), 1220px);
     box-shadow: 0 2px 2px #45382333, 0 18px 48px #49362230;
   }
   .paper-props {
-    width: min(100%, 42cqh);
+    width: min(100%, calc(42 * var(--ch)));
     inset-inline: 0;
     margin-inline: auto;
   }
-  .paper-camera { --piece-unit: min(1cqw, .47cqh); }
-  .quick-navigation { top: 1.4cqh; right: 1.7%; }
-  .quick-menu { inline-size: 13rem; max-block-size: min(77cqh, 36rem); }
+  .paper-camera { --piece-unit: min(var(--cw), calc(.47 * var(--ch))); }
+  .quick-navigation { top: calc(1.4 * var(--ch)); right: 1.7%; }
+  .quick-menu { inline-size: 13rem; max-block-size: min(calc(77 * var(--ch)), 36rem); }
   .quick-menu button { min-height: 36px; font-size: 1rem; }
   .page-nav { inset-inline: 6%; bottom: 1.8%; }
-  .page-nav button { font-size: clamp(1rem, 2cqh, 1.28rem); }
+  .page-nav button { font-size: clamp(1rem, calc(2 * var(--ch)), 1.28rem); }
   .open { max-width: 19rem; }
   .event-art { container-type: inline-size; }
-  .event-road { --road-height: 17cqw; }
+  .event-road { --road-height: calc(17 * var(--cw)); }
 }
 
 /* A horizontal spread with the binding centered between the two leaves. */
 @media (min-width: 900px) and (orientation: landscape) {
-  body { --book-width: min(94vw, max(900px, 150svh), 1440px); }
+  body { --book-width: min(94vw, max(900px, calc(150 * var(--screen-h))), 1440px); }
   .invitation {
-    height: clamp(660px, min(92svh, 82vw), 990px);
-    --title-size: clamp(2rem, min(4cqw, 6.7cqh), 3.7rem);
+    height: clamp(660px, min(calc(92 * var(--screen-h)), 82vw), 990px);
+    --title-size: clamp(2rem, min(calc(4 * var(--cw)), calc(6.7 * var(--ch))), 3.7rem);
   }
   .invitation-back { inset: 0 4px 5px 0; }
   .invitation::after {
@@ -67,36 +139,36 @@
   @keyframes reveal-title { from { opacity: 0; } to { opacity: 1; } }
   .spread-title .eyebrow { color: #edcf99; letter-spacing: .32em; }
   .spread-title h1 {
-    margin: 6cqh 0 0;
+    margin: calc(6 * var(--ch)) 0 0;
     font-weight: 400;
     line-height: 1.09;
-    font-size: min(5.85cqw, 9cqh);
+    font-size: min(calc(5.85 * var(--cw)), calc(9 * var(--ch)));
     letter-spacing: -.035em;
     text-wrap: balance;
   }
   .spread-title em {
     display: block;
-    margin: 1.4cqh 0;
+    margin: calc(1.4 * var(--ch)) 0;
     font-size: .59em;
     color: #e4c383;
   }
   .spread-title em::before, .spread-title em::after {
     content: "";
     display: inline-block;
-    width: 5cqw;
+    width: calc(5 * var(--cw));
     margin: 0 .55em;
     border-top: 1px solid #d5b57b85;
     vertical-align: middle;
   }
   .guest-block { inset: 61% 54% auto 4%; }
-  #guest { font-size: min(3.6cqw, 5.4cqh); margin-top: .32em; }
+  #guest { font-size: min(calc(3.6 * var(--cw)), calc(5.4 * var(--ch))); margin-top: .32em; }
   .open { top: 81%; left: 25%; width: 24%; min-height: 52px; }
   .scene {
     inset: 0 0 0 50%;
     container-type: size;
     overflow: clip;
   }
-  .paper-camera { width: 91cqw; }
+  .paper-camera { width: calc(91 * var(--cw)); }
   .paper-back .welcome-heading { display: none; }
   .paper-back::before {
     content: "";
@@ -113,9 +185,9 @@
     transition: opacity .48s;
   }
   .portrait-display { inset: 8% 55% 10% 5%; }
-  .portrait-mount { padding: .55cqw; }
+  .portrait-mount { padding: calc(.55 * var(--cw)); }
   .hero-meta { inset: 24% 4% auto 54%; justify-content: center; }
-  .hero-names { inset: 37% 3% auto 53%; text-align: center; font-size: min(5.5cqw,9cqh); }
+  .hero-names { inset: 37% 3% auto 53%; text-align: center; font-size: min(calc(5.5 * var(--cw)),calc(9 * var(--ch))); }
   .hero-names span { white-space: normal; }
   .hero-names span+span { margin: .19em 0 0; }
   .hero-engraving { left: 50%; width: 21%; }
@@ -129,7 +201,7 @@
   .porch-page { padding: 0; }
   .porch-copy { position: absolute; inset: 29% 50% auto 0; padding-inline: 4%; }
   .porch-art { position: absolute; inset: 6% 0 12% 50%; }
-  .porch-stage { height: min(48cqw, 72cqh); }
+  .porch-stage { height: min(calc(48 * var(--cw)), calc(72 * var(--ch))); }
 
   .event-title, .schedule-heading {
     inset: 12% 52% auto 2%;
@@ -140,14 +212,14 @@
     inset: 27% 57% auto 7%;
     column-gap: 12%;
   }
-  .event-tabs button { font-size: min(1.85cqw,1.35rem); }
-  .reception-invite { font-size: min(2.2cqw, 3.1cqh); inset: 21% 52% auto 2%; }
+  .event-tabs button { font-size: min(calc(1.85 * var(--cw)),1.35rem); }
+  .reception-invite { font-size: min(calc(2.2 * var(--cw)), calc(3.1 * var(--ch))); inset: 21% 52% auto 2%; }
   .event-when { inset: 39% 53% auto 3%; text-align: center; }
   .ceremony-date-set { justify-content: center; text-align: left; }
-  .ceremony-day { font-size: min(10cqw, 13cqh); }
-  .reception-hour { font-size: min(8cqw, 12cqh); }
+  .ceremony-day { font-size: min(calc(10 * var(--cw)), calc(13 * var(--ch))); }
+  .reception-hour { font-size: min(calc(8 * var(--cw)), calc(12 * var(--ch))); }
   .event-place { inset: 69% 54% auto 4%; }
-  .event-place h3 { font-size: min(2.3cqw, 3.5cqh); }
+  .event-place h3 { font-size: min(calc(2.3 * var(--cw)), calc(3.5 * var(--ch))); }
   .ceremony-art, .reception-art { inset: 9% 0 19% 50%; overflow: clip; }
   .reception-art { bottom: 22%; }
   .reception-backdrop { top: auto; bottom: 22%; }
@@ -157,7 +229,7 @@
     position: absolute;
     inset: 82% 0 auto 50%;
     text-align: center;
-    font-size: min(2.5cqw, 4cqh);
+    font-size: min(calc(2.5 * var(--cw)), calc(4 * var(--ch)));
     letter-spacing: .14em;
     font-variant-numeric: lining-nums;
   }
@@ -166,14 +238,14 @@
     inset: 20% auto auto 4%;
     width: 42%;
     text-align: center;
-    font-size: min(2.4cqw, 3.3cqh);
+    font-size: min(calc(2.4 * var(--cw)), calc(3.3 * var(--ch)));
     line-height: 1.28;
   }
   .family-bride { left: 54%; }
   .procession-stage {
     inset: auto 0 11%;
-    width: min(100%, 90cqh);
-    height: 45cqh;
+    width: min(100%, calc(90 * var(--ch)));
+    height: calc(45 * var(--ch));
     margin: auto;
     container-type: inline-size;
   }
@@ -181,7 +253,7 @@
     font-size: var(--title-size);
   }
   .schedule-details { inset: 39% 56% 13% 6%; overflow: auto; }
-  .schedule-rows li { font-size: min(2.2cqw, 3.45cqh); min-height: 8cqh; }
+  .schedule-rows li { font-size: min(calc(2.2 * var(--cw)), calc(3.45 * var(--ch))); min-height: calc(8 * var(--ch)); }
   .schedule-art {
     container-type: inline-size;
     inset: 31% 0 auto 50%;
@@ -195,7 +267,7 @@
   .album-mount button { pointer-events: auto; }
   .album-print {
     position: absolute;
-    width: min(40cqw, 60cqh);
+    width: min(calc(40 * var(--cw)), calc(60 * var(--ch)));
     inset: 45% auto auto 25%;
     translate: -50% -50%;
   }
@@ -203,10 +275,10 @@
     position: absolute;
     inset: 24% auto auto 75%;
     translate: -50% 0;
-    width: min(37cqw, 51cqh);
-    height: 49cqh;
+    width: min(calc(37 * var(--cw)), calc(51 * var(--ch)));
+    height: calc(49 * var(--ch));
     grid-template: repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr));
-    gap: 1.5cqh;
+    gap: calc(1.5 * var(--ch));
   }
   .album-more { position: absolute; top: 78%; left: 75%; translate: -50% 0; }
   .memory-layout {
@@ -215,19 +287,19 @@
     grid-template-rows: 100%;
     gap: 0;
   }
-  .memory-copy { padding-inline: 7%; gap: 5cqh; }
-  .memory-copy .story-title { font-size: min(3.6cqw, 6cqh); }
-  .milestones { --step-gap: 4cqh; gap: var(--step-gap); font-size: min(1.95cqw, 3.4cqh); }
+  .memory-copy { padding-inline: 7%; gap: calc(5 * var(--ch)); }
+  .memory-copy .story-title { font-size: min(calc(3.6 * var(--cw)), calc(6 * var(--ch))); }
+  .milestones { --step-gap: calc(4 * var(--ch)); gap: var(--step-gap); font-size: min(calc(1.95 * var(--cw)), calc(3.4 * var(--ch))); }
   .memory-art { width: 94%; height: 94%; }
-  .paper-calendar { width: min(33cqw, 50cqh); }
-  .clock-face { font-size: min(4.3cqw, 7.4cqh); }
-  .count-date, .save-date { font-size: min(1.65cqw, 3cqh); }
+  .paper-calendar { width: min(calc(33 * var(--cw)), calc(50 * var(--ch))); }
+  .clock-face { font-size: min(calc(4.3 * var(--cw)), calc(7.4 * var(--ch))); }
+  .count-date, .save-date { font-size: min(calc(1.65 * var(--cw)), calc(3 * var(--ch))); }
   .wish-page { display: block; padding: 0; }
   .wish-heading { position: absolute; inset: 12% 5% auto 55%; }
-  .wish-heading .story-title { font-size: min(3.4cqw,5cqh); }
+  .wish-heading .story-title { font-size: min(calc(3.4 * var(--cw)),calc(5 * var(--ch))); }
   .wish-content { position: absolute; inset: 6% 54% 12% 4%; }
   .wish-stage {
-    --wish-board-width: min(94cqw, 84cqh);
+    --wish-board-width: min(calc(94 * var(--cw)), calc(84 * var(--ch)));
     height: var(--wish-board-width);
   }
   .wish-open { display: none; }
@@ -240,16 +312,16 @@
     font-size: 1.18rem;
     padding: 6px;
   }
-  .wish-form textarea { height: 18cqh; }
+  .wish-form textarea { height: calc(18 * var(--ch)); }
   .reply-page { padding: 0; }
   .reply-page .reply-heading { position: absolute; inset: 9% 52% auto 2%; }
-  .reply-heading .story-title { font-size: min(3.6cqw, 6cqh); }
+  .reply-heading .story-title { font-size: min(calc(3.6 * var(--cw)), calc(6 * var(--ch))); }
   .reply-panel {
     position: absolute;
     inset: 27% auto auto 25%;
     translate: -50% 0;
     margin: 0;
-    width: min(40cqw, 29rem);
+    width: min(calc(40 * var(--cw)), 29rem);
     max-height: 60%;
     overflow: auto;
     padding: 4px;
@@ -261,35 +333,35 @@
     padding: 0;
     container-type: inline-size;
   }
-  .reply-art { height: min(100cqw, 75cqh); }
-  .gift-page { padding: 7cqh 0 0; }
-  .gift-envelopes { gap: 0; margin: 5cqh 0 0; }
-  .gift-envelope { row-gap: 2cqh; }
-  .gift-envelope img { width: min(27cqw, 29cqh); }
+  .reply-art { height: min(calc(100 * var(--cw)), calc(75 * var(--ch))); }
+  .gift-page { padding: calc(7 * var(--ch)) 0 0; }
+  .gift-envelopes { gap: 0; margin: calc(5 * var(--ch)) 0 0; }
+  .gift-envelope { row-gap: calc(2 * var(--ch)); }
+  .gift-envelope img { width: min(calc(27 * var(--cw)), calc(29 * var(--ch))); }
   .thanks-heading { inset: 20% 55% auto 5%; }
-  .thanks-heading .story-title { font-size: min(6cqw,9cqh); }
-  .thanks-message, .thanks-farewell { font-size: min(2.25cqw,3.4cqh); }
-  .thanks-signature { inset: 73% 52% auto 2%; font-size: min(2.7cqw,4cqh); }
+  .thanks-heading .story-title { font-size: min(calc(6 * var(--cw)),calc(9 * var(--ch))); }
+  .thanks-message, .thanks-farewell { font-size: min(calc(2.25 * var(--cw)),calc(3.4 * var(--ch))); }
+  .thanks-signature { inset: 73% 52% auto 2%; font-size: min(calc(2.7 * var(--cw)),calc(4 * var(--ch))); }
   .thanks-stage { inset: 10% 4% 18% 54%; container-type: inline-size; }
-  .thanks-figures { width: min(75%, 45cqh); }
+  .thanks-figures { width: min(75%, calc(45 * var(--ch))); }
 }
 
 /* Fit the two illustrated pages within a short viewport. */
 @media (max-height: 715px) {
   .invitation:has(:is(#chuyen-chung-minh,#dem-nguoc):not([hidden])) {
     min-height: 0;
-    height: 100svh;
+    height: calc(100 * var(--screen-h));
   }
   .memory-layout { inset-block: max(46px, 8%) 12%; }
-  .paper-calendar { width: min(70cqw, 35cqh); }
+  .paper-calendar { width: min(calc(70 * var(--cw)), calc(35 * var(--ch))); }
 }
 
 @media (orientation: landscape) and (max-height: 715px) {
   .invitation-book:has(:is(#chuyen-chung-minh,#dem-nguoc):not([hidden])) {
-    width: min(94vw, 150svh);
+    width: min(94vw, calc(150 * var(--screen-h)));
   }
   .invitation:has(:is(#chuyen-chung-minh,#dem-nguoc):not([hidden])) {
-    height: min(94svh, 100svh - 36px);
+    height: min(calc(94 * var(--screen-h)), calc(100 * var(--screen-h)) - 36px);
   }
   .memory-layout {
     inset: 6% 0 max(52px,12%);
@@ -297,15 +369,15 @@
     grid-template-rows: 100%;
     gap: 0;
   }
-  .memory-copy { padding-inline: 5%; gap: 3cqh; }
-  .memory-copy .story-title { font-size: min(4.1cqw,6cqh); }
-  .milestones { --step-gap: 2cqh; gap: var(--step-gap); font-size: max(14px,3.6cqh); }
+  .memory-copy { padding-inline: 5%; gap: calc(3 * var(--ch)); }
+  .memory-copy .story-title { font-size: min(calc(4.1 * var(--cw)),calc(6 * var(--ch))); }
+  .milestones { --step-gap: calc(2 * var(--ch)); gap: var(--step-gap); font-size: max(14px,calc(3.6 * var(--ch))); }
   .milestones p { font-size: max(12px,.8em); }
   .memory-art { width: 88%; }
-  .paper-calendar { width: min(31cqw,46cqh); }
-  .clock-face { font-size: min(4cqw,6cqh); }
+  .paper-calendar { width: min(calc(31 * var(--cw)),calc(46 * var(--ch))); }
+  .clock-face { font-size: min(calc(4 * var(--cw)),calc(6 * var(--ch))); }
   .clock-face b { font-size: 1.75em; }
-  .count-date, .save-date, .wedding-message { font-size: max(14px,3cqh); }
+  .count-date, .save-date, .wedding-message { font-size: max(14px,calc(3 * var(--ch))); }
 }
 
 /* Portrait tablets keep one page. Limit illustration sizes by available height. */
@@ -315,17 +387,17 @@
   .hero-names span+span { margin-left: 0; }
   .portrait-display { inset-inline: 12%; }
   .ceremony-date { top: 22%; }
-  .ceremony-day { font-size: min(20cqw, 11cqh); }
-  .ceremony-kind { font-size: min(5cqw, 3cqh); }
-  .family-house { font-size: min(4.2cqw, 2.45cqh); }
+  .ceremony-day { font-size: min(calc(20 * var(--cw)), calc(11 * var(--ch))); }
+  .ceremony-kind { font-size: min(calc(5 * var(--cw)), calc(3 * var(--ch))); }
+  .family-house { font-size: min(calc(4.2 * var(--cw)), calc(2.45 * var(--ch))); }
   .family-bride { top: 69%; }
-  .ceremony-art .event-couple { width: min(51%, 31cqh); left: 28%; }
+  .ceremony-art .event-couple { width: min(51%, calc(31 * var(--ch))); left: 28%; }
   .event-place { top: 77%; }
   .reception-banquet { inset-inline: 20%; }
-  .schedule-art { width: min(100%, 50cqh); left: auto; height: 31cqh; container-type: inline-size; }
-  .reply-panel { width: min(85%, 28rem); margin-top: 3cqh; }
+  .schedule-art { width: min(100%, calc(50 * var(--ch))); left: auto; height: calc(31 * var(--ch)); container-type: inline-size; }
+  .reply-panel { width: min(85%, 28rem); margin-top: calc(3 * var(--ch)); }
   .reply-scene { container-type: size; }
-  .reply-art { width: min(100%, 104cqh); height: 100%; container-type: inline-size; }
-  .gift-envelope img { width: min(100%, 27cqh); }
+  .reply-art { width: min(100%, calc(104 * var(--ch))); height: 100%; container-type: inline-size; }
+  .gift-envelope img { width: min(100%, calc(27 * var(--ch))); }
   .thanks-stage { inset-inline: 16%; container-type: inline-size; }
 }

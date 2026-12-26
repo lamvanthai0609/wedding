@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Quản lý thiệp cưới</title>
+  <link rel="stylesheet" href="admin.css" />
+  <script src="config/wedding-config.js"></script>
+  <script src="config/google.js"></script>
+  <script src="google-api.js"></script>
+  <script src="admin-files.js" defer></script>
+  <script src="admin.js" defer></script>
+  <body>
+    <section id="login">
+      <p id="restoring" role="status" hidden>Đang khôi phục phiên đăng nhập…</p>
+      <form id="signin" hidden>
+        <small>VĂN THÁI & NGỌC THÚY</small>
+        <h1>Quản lý thiệp cưới</h1>
+        <label>Tài khoản<input name="user" autocomplete="username" required /></label>
+        <div>
+          <label for="password">Mật khẩu</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+            <button id="show-password" type="button" aria-label="Hiện mật khẩu" aria-controls="password">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path id="eye-slash" d="M3 3L21 21"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="remember-option" hidden>
+          <label><input name="remember" type="checkbox" aria-describedby="remember-note" />Ghi nhớ đăng nhập</label>
+          <p class="note" id="remember-note">Tối đa 2 giờ. Chỉ chọn trên thiết bị riêng.</p>
+        </div>
+        <p id="error" role="alert"></p>
+        <button class="primary" type="submit">Đăng nhập</button>
+      </form>
+    </section>
+    <div id="app" hidden>
+      <aside>
+        <small>THIỆP CƯỚI</small>
+        <h2 id="brand"></h2>
+        <nav></nav>
+        <button id="logout">Đăng xuất</button>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <small>QUẢN LÝ THIỆP</small>
+            <h1></h1>
+          </div>
+          <div class="row">
+            <button id="preview">Xem trước</button><button id="save">Lưu nháp</button
+            ><button class="primary" id="publish">Xuất gói web</button>
+          </div>
+        </header>
+        <p id="status" role="status">
+          Bản nháp chỉ lưu trên trình duyệt này. Xuất gói web để cập nhật thiệp trên hosting.
+        </p>
+        <section id="panel"></section>
+      </main>
+    </div>
+    <dialog id="edit">
+      <form id="person">
+        <h2>Khách mời</h2>
+        <label
+          >Bên mời<select name="side">
+            <option value="groom">Nhà trai</option>
+            <option value="bride">Nhà gái</option>
+          </select></label
+        >
+        <label
+          >Xưng hô<input
+            name="prefix"
+            list="titles"
+            maxlength="24"
+            placeholder="Bạn, Anh, Gia đình chị…"
+        /></label>
+        <datalist id="titles">
+          <option>Bạn</option>
+          <option>Anh</option>
+          <option>Chị</option>
+          <option>Gia đình anh</option>
+          <option>Vợ chồng</option>
+        </datalist>
+        <label>Tên khách<input name="name" required maxlength="60" autocomplete="off" /></label>
+        <label
+          >Lời mời riêng trên thiệp<textarea
+            name="message"
+            rows="3"
+            maxlength="160"
+            placeholder="Để trống để dùng lời mời chung"
+          ></textarea>
+        </label>
+        <p class="note">Nếu đổi bên mời, đường dẫn của khách cũng sẽ thay đổi.</p>
+        <div class="row">
+          <button type="button" id="cancel">Hủy</button><button class="primary">Lưu khách</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="viewer">
+      <div class="row">
+        <button id="wide">Máy tính</button><button id="narrow">Điện thoại</button
+        ><button id="close">Đóng</button>
+      </div>
+      <div id="stage"></div>
+    </dialog>
+    <dialog id="export">
+      <h2>Xuất bản thiệp</h2>
+      <p>
+        Giải nén ZIP vào thư mục gốc của website hiện tại. Thay hai thư mục nha-trai và nha-gai bằng bản
+        mới để xóa cả các link khách cũ. Đăng lại website lên hosting.
+      </p>
+      <p>
+        Gói này chứa cấu hình và từng trang khách. Giữ riêng bản sao lưu danh sách khách, không đưa file
+        sao lưu lên web.
+      </p>
+      <div class="row">
+        <button id="dismiss">Đóng</button><button id="zip" class="primary">Tải gói ZIP</button>
+      </div>
+    </dialog>
+  </body>
+</html>

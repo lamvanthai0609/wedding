@@ -1,0 +1,106 @@
+#crane-intro { display: none; }
+#connection-note:not([hidden]) {
+  position: fixed;
+  inset: 8px 54px auto;
+  margin: auto;
+  max-width: 480px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  background: #fff9ec;
+  color: #414725;
+  border: 1px solid #c7af7e;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font: 14px/1.35 Georgia, serif;
+  box-shadow: 0 3px 9px #42290018;
+  z-index: 90;
+}
+#connection-note button { white-space: nowrap; background: none; border: none; text-decoration: underline; }
+html[data-loading]:not([data-loading="leaving"]) body > :not(#crane-intro) { visibility: hidden !important; }
+html[data-loading] #crane-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  overflow: hidden auto;
+  padding: 16px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #fffaf290, #ede3c870), #faf1df var(--ivory) center/580px;
+  color: var(--ink);
+}
+#crane-intro::before, #crane-intro::after {
+  content: "";
+  position: absolute;
+  width: min(28vw, 34vh);
+  aspect-ratio: 1/2;
+  background: url(assets-green/tre-sen.webp) left top / 200% auto no-repeat;
+  pointer-events: none;
+  opacity: .48;
+}
+#crane-intro::before { top: -2%; left: -1%; transform-origin: 0 0; }
+#crane-intro::after { bottom: -2%; right: -1%; background-position: right bottom; }
+.crane-scene {
+  width: min(88vw, 78vh, 700px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 2px #6d441a22);
+}
+.crane-caption { position: relative; z-index: 1; max-width: min(86vw, 460px); }
+.crane-caption p { margin: 0; }
+.crane-title { font: 400 clamp(25px, 4vw, 44px)/1.4 "Bon Voyage", Georgia, serif; }
+#crane-status { margin-top: 10px; font: italic clamp(15px, 1.35vw, 19px)/1.5 Georgia, serif; }
+#crane-retry {
+  margin-top: 16px;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 26px;
+  color: #fff9ed;
+  background: var(--ink);
+  font: 17px Georgia, serif;
+  cursor: pointer;
+}
+html[data-loading="error"] .crane-title { display: none; }
+html[data-loading="error"] .crane-scene { width: min(65vw, 45vh, 420px); }
+@media (max-width: 580px) {
+  .crane-scene { width: min(96vw, 78vh); }
+  .crane-title { margin-top: 18px !important; }
+  #crane-intro::before, #crane-intro::after { width: min(44vw, 27vh); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-loading="pending"] #crane-intro::before { animation: bamboo-breeze 6s ease-in-out infinite alternate; }
+  .crane-flight { animation: fly-together 1.55s cubic-bezier(.22,.68,.26,1) both; }
+  .crane-bow { transform-origin: 252px 140px; animation: greet 1.55s ease-in-out both; }
+  .crane-wing, .crane-far-wing {
+    transform-origin: 224px 146px;
+    animation: feather-beat 1.65s ease-in-out infinite;
+  }
+  .crane-far-wing { animation-delay: -.14s; }
+  .crane-seal { transform-origin: 360px 165px; animation: stamp .65s 1s ease-out both; }
+  .crane-silk { stroke-dasharray: 1; animation: tie-knot 1.4s .15s ease-out both; }
+  [data-loading="pending"] #crane-status { animation: breathe 1.6s ease-in-out alternate infinite; }
+  [data-loading="error"] #crane-intro * { animation: none; }
+}
+@keyframes fly-together {
+  from { transform: translate(-55%, 14%); }
+  55% { transform: translate(-8%, -6%); }
+  to { transform: translate(0); }
+}
+@keyframes greet {
+  0%, 55% { transform: rotate(-23deg); }
+  90% { transform: rotate(2deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes feather-beat {
+  0%, 100% { transform: rotate(0) scaleY(1); }
+  48% { transform: rotate(-9deg) scaleY(.76); }
+}
+@keyframes stamp {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes tie-knot { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes breathe { from { opacity: .6; } to { opacity: 1; } }
